@@ -254,10 +254,10 @@ a:hover{color:var(--blue-h)}
                   <span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s2);margin-top:4px;font-size:13px;color:var(--muted)"><span data-badge="" data-badge-ic="{{ f.tIc }}" style="--bi:url(icones/preenchido/{{ f.tIc }}.svg?v=2);--bd:block;--bpl:8px;display:inline-flex;align-items:center;gap:5px;flex:none;height:24px;padding:0 8px 0 var(--bpl);border-radius:var(--r-sm);font-size:12px;font-weight:600;white-space:nowrap;background:{{ f.tBg }};color:{{ f.tFg }}" style-before="content:'';display:var(--bd,none);width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/14px 14px no-repeat;mask:var(--bi) center/14px 14px no-repeat">{{ f.tipo }}</span><span>{{ f.pref }}</span></span>
                 </div>
                 </div>
-                <!-- o badge do médico vai sem ícone e com o nome inteiro; se não couber ao lado do Encaixar, desce para a linha de baixo -->
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)">
-                  <button onClick="{{ f.onFit }}" style="flex:none;white-space:nowrap;min-height:36px;padding:var(--s1) var(--s4);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:14px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Encaixar às {{ f.slot }}</button>
-                  <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;flex:none;height:28px;padding:0 10px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ f.docBg }};color:{{ f.docFg }}">{{ f.doc }}</span>
+                <!-- o badge do médico vai sem ícone e com o nome inteiro; no celular vem antes do Encaixar, na mesma linha (folgas mais curtas para caber); se não couber, quebra -->
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) {{ encGap }}">
+                  <button onClick="{{ f.onFit }}" style="flex:none;white-space:nowrap;min-height:36px;padding:var(--s1) {{ encPad }};border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:14px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Encaixar às {{ f.slot }}</button>
+                  <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;order:{{ encOrd }};flex:none;height:28px;padding:0 {{ encPadB }};border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ f.docBg }};color:{{ f.docFg }}">{{ f.doc }}</span>
                 </div>
               </div>
             </sc-for>
@@ -511,6 +511,8 @@ class Component extends DCLogic {
     // navegação: na visão Dia anda pelos dias da semana carregada (16 a 21); semana e mês só têm a atual
     const canPrev = view === 'dia' && dia > 0, canNext = view === 'dia' && dia < WEEK.length - 1;
     return {
+      // Encaixes no celular: o badge do médico antes do Encaixar, na mesma linha
+      encOrd: isMobile ? '-1' : '0', encGap: isMobile ? 'var(--s2)' : 'var(--s3)', encPad: isMobile ? '14px' : 'var(--s4)', encPadB: isMobile ? '8px' : '10px',
       rootRef: this.rootRef,
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
