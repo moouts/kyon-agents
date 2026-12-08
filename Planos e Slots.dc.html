@@ -85,8 +85,8 @@ a:hover{color:var(--blue-h)}
         <sc-for list="{{ summary }}" as="s" hint-placeholder-count="3">
           <div data-rv="{{ s.delay }}" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
             <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ s.v }}</span>
-            <!-- inadimplentes num badge vermelho com ícone; os outros em texto -->
-            <span data-badge="{{ s.badge }}" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;{{ s.kStyle }}"><span aria-hidden="true" style="display:{{ s.icD }};width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/circle-alert.svg) center/16px 16px no-repeat;mask:url(icones/preenchido/circle-alert.svg) center/16px 16px no-repeat"></span>{{ s.k }}</span>
+            <!-- rótulos em badge com ícone, 4px abaixo do lugar (top, sem mexer no resto): contratados e por mês em cinza, inadimplentes em vermelho -->
+            <span data-badge="{{ s.badge }}" data-badge-ic="none" style="position:relative;top:4px;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;{{ s.kStyle }}"><span aria-hidden="true" style="display:block;width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ s.ic }};mask:{{ s.ic }}"></span>{{ s.k }}</span>
           </div>
         </sc-for>
       </div>
@@ -238,8 +238,8 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      summary: [[String(contracted.length), clinic === 'todas' ? 'slots contratados na rede' : 'slots contratados nesta policlínica'],[brl(monthly),'por mês em slots'],[String(overdue), overdue === 1 ? 'slot inadimplente' : 'slots inadimplentes']].map(([v, k], i) => { const b = i === 2; return { v, k, delay: String(i * .06), badge: b ? '' : null, icD: b ? 'block' : 'none',
-        kStyle: b ? 'height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:var(--danger-bg);color:var(--danger-text)' : 'font-size:15px;color:var(--text)' }; }),
+      summary: [[String(contracted.length), clinic === 'todas' ? 'slots contratados na rede' : 'slots contratados nesta policlínica'],[brl(monthly),'por mês em slots'],[String(overdue), overdue === 1 ? 'slot inadimplente' : 'slots inadimplentes']].map(([v, k], i) => { const b = i === 2; return { v, k, delay: String(i * .06), badge: '', ic: 'url(icones/preenchido/' + ['layers','currency','circle-alert'][i] + '.svg?v=2) center/16px 16px no-repeat',
+        kStyle: b ? 'background:var(--danger-bg);color:var(--danger-text)' : 'background:var(--ice);color:var(--muted)' }; }),
       filters: filters.map(([k, label]) => {
         const on = k === filter;
         return { label, count: String(k === 'todos' ? byClinic.length : byClinic.filter(s => s[3] === k).length), bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countBg: on ? 'var(--blue)' : 'var(--ice)', countFg: on ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', onClick: () => this.setState({ filter: k }) };
