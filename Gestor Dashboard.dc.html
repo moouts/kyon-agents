@@ -112,7 +112,7 @@ a:hover{color:var(--blue-h)}
           <!-- foto de perfil da clínica em bolinha (sem foto no protótipo: iniciais na tinta fixa do nome) -->
           <span aria-hidden="true" style="width:{{ ctxAv }};height:{{ ctxAv }};flex:none;border-radius:50%;display:grid;place-items:center;font-size:{{ ctxAvFs }};font-weight:600;letter-spacing:-.01em;background:{{ ctx.avBg }};color:{{ ctx.avFg }}">{{ ctx.ini }}</span>
           <div style="display:flex;flex-direction:column;gap:var(--s1);min-width:0">
-            <span style="font-size:13px;color:var(--muted)">Contexto ativo</span>
+            <span data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 6px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:var(--ok-bg);color:var(--ok-text)"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/circle-check.svg) center/15px 15px no-repeat;mask:url(icones/preenchido/circle-check.svg) center/15px 15px no-repeat"></span>Contexto ativo</span>
             <h2 style="margin:0;font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ ctx.name }}</h2>
             <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--s2);font-size:15px;color:var(--muted)">{{ ctx.meta }}<span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:{{ ctx.planBg }};color:{{ ctx.planFg }}">{{ ctx.plan }}</span></span>
           </div>
@@ -131,9 +131,10 @@ a:hover{color:var(--blue-h)}
             </sc-for>
           </div>
         </sc-if>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--s3);padding-top:var(--s5);border-top:1px solid var(--line)">
+        <!-- cada número centrado sob o rótulo; no computador as quatro colunas na largura do conteúdo, a primeira na borda esquerda e a última na direita, com folgas iguais; no celular 2 × 2 -->
+        <div style="{{ factsBox }};gap:var(--s4) var(--s3);padding-top:var(--s5);border-top:1px solid var(--line)">
           <sc-for list="{{ ctxFacts }}" as="f" hint-placeholder-count="4">
-            <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
               <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:{{ f.ic }};mask:{{ f.ic }}"></span>{{ f.k }}</span>
               <span style="font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ f.v }}</span>
             </div>
@@ -152,7 +153,8 @@ a:hover{color:var(--blue-h)}
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
                 <div style="display:flex;flex-direction:column;line-height:1.35;min-width:0">
                   <span style="font-size:17px;font-weight:500;color:{{ c.ink }}">{{ c.name }}</span>
-                  <span style="font-size:13px;color:{{ c.sub }}">{{ c.city }}</span>
+                  <!-- cidade num badge cinza com o pino (no card ativo, branco translúcido) -->
+                  <span data-badge="" data-badge-ic="none" style="align-self:flex-start;margin-top:6px;max-width:100%;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 6px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ c.cityBg }};color:{{ c.cityFg }}"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(icones/map-pin.svg) center/15px 15px no-repeat;mask:url(icones/map-pin.svg) center/15px 15px no-repeat"></span>{{ c.city }}</span>
                 </div>
                 <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ c.plan }}</span>
               </div>
@@ -243,6 +245,7 @@ class Component extends DCLogic {
       ctx: { name: c.name, meta: `${c.city.replace(', ', '/')}, CNPJ ${c.cnpj}, plano`, plan: c.plan, planBg: PLAN[c.plan][0], planFg: PLAN[c.plan][1], ini: iniClinica(c.name), avBg: corClinica(c.name)[0], avFg: corClinica(c.name)[1] },
       // Nova policlínica sobe 6px a partir de 768px, sem mexer no resto do cabeçalho
       novaTop: isMobile ? '0' : '-6px',
+      factsBox: isMobile ? 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr))' : 'display:flex;flex-wrap:wrap;justify-content:space-between',
       ctxAv: isMobile ? '48px' : '64px', ctxAvFs: isMobile ? '17px' : '21px',
       ctxFacts: [['Médicos', String(c.doctors)], ['Slots em uso', `${c.used} de ${c.slots}`], ['Consultas no mês', c.consultas.toLocaleString('pt-BR')], ['Receita estimada', c.rev ? 'R$ ' + c.rev.toLocaleString('pt-BR') : 'Em teste']].map(([k, v], j) => ({ k, v, ic: 'url(icones/' + ['stethoscope', 'layers', 'calendar-check', 'trending-up'][j] + '.svg) center/15px 15px no-repeat' })),
       atalhosSangra: w < 768 ? '-20px' : '0', atalhosResp: w < 768 ? '20px' : '0',
@@ -259,6 +262,7 @@ class Component extends DCLogic {
         // contexto ativo: card no azul da barrinha, sem anel; textos, badge e barra em branco
         ring: i === ctx ? 'none' : 'var(--sombra-card)',
         cardBg: i === ctx ? 'var(--blue)' : 'var(--surface)',
+        cityBg: i === ctx ? 'color-mix(in oklab, var(--on-accent) 20%, transparent)' : 'var(--ice)', cityFg: i === ctx ? 'var(--on-accent)' : 'var(--muted)',
         ink: i === ctx ? 'var(--on-accent)' : 'var(--ink)',
         sub: i === ctx ? 'color-mix(in oklab, var(--on-accent) 78%, transparent)' : 'var(--muted)',
         track: i === ctx ? 'color-mix(in oklab, var(--on-accent) 26%, transparent)' : 'var(--ice)',
