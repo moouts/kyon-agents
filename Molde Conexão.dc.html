@@ -121,14 +121,14 @@ a:hover{color:var(--blue-h)}
                 <button onClick="{{ it.reveal }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ it.revealLabel }}</button>
               </div>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)">
-                <button onClick="{{ it.test }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ it.testLabel }}</button>
+                <button onClick="{{ it.test }}" style="height:46px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ it.testLabel }}</button>
                 <sc-if value="{{ it.hasTest }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:{{ it.testColor }}">{{ it.testResult }}</span></sc-if>
               </div>
             </div>
           </sc-if>
           <div style="display:flex;flex-wrap:wrap;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--line);margin-top:auto">
             <sc-for list="{{ it.actions }}" as="a" hint-placeholder-count="3">
-              <button onClick="{{ a.onClick }}" style="display:inline-flex;align-items:center;gap:{{ actGap }};height:42px;padding:{{ actPad }};border:0;border-radius:var(--r-pill);background:{{ a.bg }};color:{{ a.fg }};font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s;--hov:{{ a.hover }}" style-hover="background:var(--hov)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.icMask }};mask:{{ a.icMask }}"></span>{{ a.label }}</button>
+              <button onClick="{{ a.onClick }}" style="display:inline-flex;align-items:center;gap:{{ actGap }};height:46px;padding:{{ actPad }};border:0;border-radius:var(--r-pill);background:{{ a.bg }};color:{{ a.fg }};font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s;--hov:{{ a.hover }}" style-hover="background:var(--hov)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.icMask }};mask:{{ a.icMask }}"></span>{{ a.label }}</button>
             </sc-for>
           </div>
         </article>
