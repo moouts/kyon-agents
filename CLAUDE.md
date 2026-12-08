@@ -224,3 +224,5 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Tablet/iPad: os cards de número ficam um por linha (Molde Lista `kpiCols`, Policlínicas; Planos e Slots `resumoCols`).
 - Portfólio, Receita por plano: "6 policlínicas" no canto superior direito do card, na linha do título.
 - Topo largo com o menu aberto (tablet/iPad, apps): sino, fio e seletor de clínica somem junto com a busca (fade, `buscaOp`/`buscaVis`), ficando só o logo Kyon Agents, a conta e o X. A caixa do logo (`[data-logo-caixa]`) tem 217,991px (logo de 201,991 + 16), para o "Agents" não cortar.
+- Celular com o menu aberto: lupa e sino do topo compacto somem (fade, `iconesOpC`/`iconesVisC`), ficando só o logo Kyon Agents inteiro e o X.
+- Gestor Dashboard no celular: subtítulo numa linha só (15px, menor nas telas mais estreitas, `subFs`); Trocar contexto alinhado à coluna do texto do card Contexto ativo (bolinha de 48px + 16px, `trocaMl`).
