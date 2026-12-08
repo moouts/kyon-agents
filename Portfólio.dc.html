@@ -136,7 +136,7 @@ a:hover{color:var(--blue-h)}
         <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
           <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
-              <span>Policlínica</span><span style="text-align:center">Plano</span><span style="text-align:center">Slots</span><span style="text-align:center">Consultas</span><span style="text-align:center">Ocupação</span><span style="text-align:center">Receita</span><span>Situação</span>
+              <span>Policlínica</span><span style="text-align:center">Plano</span><span style="text-align:center">Slots</span><span style="text-align:center">Consultas</span><span style="text-align:center">Ocupação</span><span style="text-align:center">Receita</span><span style="text-align:right">Situação</span>
             </div>
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
               <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
@@ -146,7 +146,7 @@ a:hover{color:var(--blue-h)}
                 <span style="text-align:center;font-variant-numeric:tabular-nums">{{ r.consultas }}</span>
                 <span style="display:flex;align-items:center;justify-content:center;gap:var(--s3)"><span style="flex:0 1 112px;height:6px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><span data-bar="" style="display:block;height:100%;width:{{ r.occ }};border-radius:var(--r-pill);background:var(--blue);transform-origin:left center"></span></span><span style="width:36px;text-align:right;font-variant-numeric:tabular-nums">{{ r.occ }}</span></span>
                 <span style="text-align:center;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ r.rev }}</span>
-                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></span>
+                <span style="text-align:right"><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></span>
               </div>
             </sc-for>
           </div>
