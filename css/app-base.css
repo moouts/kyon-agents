@@ -81,7 +81,7 @@ img[data-tema="claro"]{display:block}
 /* Kyon Pay no título (escuro): símbolo original e "Pay" branco, composição do kyon-pay-curta.png */
 [data-pay-escuro]{display:none}
 :root[data-theme="dark"] [data-pay-escuro]{display:inline-block}
-:root[data-theme="dark"] img[src^="marca/kyon-med-fundo-claro.png"]{content:url(../marca/kyon-med-fundo-escuro.png?v=20261121c)}
+:root[data-theme="dark"] img[src^="marca/kyon-agents-fundo-claro.png"]{content:url(../marca/kyon-agents-fundo-escuro.png?v=20261121c)}
 :root[data-theme="dark"] img[src^="marca/kyon-pay-fundo-claro.png"]{content:url(../marca/kyon-pay-fundo-escuro.png?v=20261121c)}
 :root[data-theme="dark"] img[src="ilustracoes/agenda.svg"]{content:url(../ilustracoes/escuro/agenda.svg)}
 :root[data-theme="dark"] img[src="ilustracoes/estoque.svg"]{content:url(../ilustracoes/escuro/estoque.svg)}
@@ -352,9 +352,9 @@ html:has(#menu-movel) body,html:has([data-menu-dialog]) body{overflow:visible!im
    para a esquerda, então ele fica parado e só a janela abre. Só transform e opacidade (roda no compositor, não trava quando o
    menu está montando); a borda da janela é um degradê de 16px. O símbolo some só depois de coberto e volta antes de o logo sair. */
 [data-logo-troca] [data-logo-caixa]{position:absolute;top:0;left:0;width:180.74px;height:28.018px;overflow:hidden;pointer-events:none;opacity:0;
-  transform:translate3d(-130.64px,0,0);-webkit-mask-image:linear-gradient(90deg,#000 164.74px,transparent);mask-image:linear-gradient(90deg,#000 164.74px,transparent);
+  transform:translate3d(-167.891px,0,0);-webkit-mask-image:linear-gradient(90deg,#000 201.991px,transparent);mask-image:linear-gradient(90deg,#000 201.991px,transparent);
   transition:transform .24s cubic-bezier(.4,0,.2,1),opacity 0s linear .24s}
-[data-logo-troca] [data-logo-mov]{position:absolute;top:0;left:0;width:164.74px;height:28.018px;transform:translate3d(130.64px,0,0);transition:transform .24s cubic-bezier(.4,0,.2,1)}
+[data-logo-troca] [data-logo-mov]{position:absolute;top:0;left:0;width:201.991px;height:28.018px;transform:translate3d(167.891px,0,0);transition:transform .24s cubic-bezier(.4,0,.2,1)}
 [data-logo-troca] [data-logo-nome]{pointer-events:none}
 [data-logo-troca] [data-logo-nome="escuro"],:root[data-theme="dark"] [data-logo-troca] [data-logo-nome="claro"]{display:none!important}
 :root[data-theme="dark"] [data-logo-troca] [data-logo-nome="escuro"]{display:block!important}
