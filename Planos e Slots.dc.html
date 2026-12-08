@@ -85,22 +85,24 @@ a:hover{color:var(--blue-h)}
         <sc-for list="{{ summary }}" as="s" hint-placeholder-count="3">
           <div data-rv="{{ s.delay }}" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
             <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ s.v }}</span>
-            <span style="font-size:15px;color:var(--text)">{{ s.k }}</span>
+            <!-- inadimplentes num badge vermelho com ícone; os outros em texto -->
+            <span data-badge="{{ s.badge }}" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;{{ s.kStyle }}"><span aria-hidden="true" style="display:{{ s.icD }};width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/circle-alert.svg) center/16px 16px no-repeat;mask:url(icones/preenchido/circle-alert.svg) center/16px 16px no-repeat"></span>{{ s.k }}</span>
           </div>
         </sc-for>
       </div>
 
       <section style="display:flex;flex-direction:column;gap:var(--s4)">
-        <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
-          <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+        <!-- filtros numa linha: pílulas em carrossel arrastável (com o mouse) e o seletor de policlínica à direita, na mesma largura -->
+        <div data-rv="" style="display:flex;flex-wrap:{{ filtWrap }};align-items:center;gap:var(--s3)">
+          <div role="tablist" aria-label="Estado dos slots" onPointerDown="{{ arrastaIni }}" onClickCapture="{{ arrastaClique }}" style="flex:1 1 0;min-width:0;display:flex;flex-wrap:nowrap;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:2px 0;{{ pilBox }}">
             <sc-for list="{{ filters }}" as="f" hint-placeholder-count="8">
-              <button onClick="{{ f.onClick }}" style="height:36px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s;--hov:{{ f.hover }}" style-hover="background:var(--hov)">
+              <button onClick="{{ f.onClick }}" style="flex:none;white-space:nowrap;height:36px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s;--hov:{{ f.hover }}" style-hover="background:var(--hov)">
                 <span>{{ f.label }}</span><span style="font-variant-numeric:tabular-nums;color:{{ f.countFg }}">{{ f.count }}</span>
               </button>
             </sc-for>
           </div>
-          <span style="position:relative;display:block">
-            <select onChange="{{ onClinic }}" value="{{ clinic }}" style="height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+          <span style="position:relative;display:block;flex:none;{{ selBox }}">
+            <select onChange="{{ onClinic }}" value="{{ clinic }}" style="width:248px;max-width:100%;{{ selW }}height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
               <sc-for list="{{ clinicOptions }}" as="o" hint-placeholder-count="7"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
             </select>
             <span style="position:absolute;right:14px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
@@ -207,6 +209,18 @@ class Component extends DCLogic {
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
   }
+  // mouse: arrastar rola o carrossel das pílulas (no toque a rolagem já é nativa); um arrasto não vira clique na pílula
+  arrastaIni = e => {
+    const el = e.currentTarget;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || el.scrollWidth <= el.clientWidth) return;
+    const x0 = e.clientX, s0 = el.scrollLeft;
+    this._arrastou = false;
+    const mv = ev => { const dx = ev.clientX - x0; if (Math.abs(dx) > 4) this._arrastou = true; if (this._arrastou) el.scrollLeft = s0 - dx; };
+    const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', mv);
+    window.addEventListener('pointerup', up);
+  };
+  arrastaClique = e => { if (this._arrastou) { e.stopPropagation(); e.preventDefault(); this._arrastou = false; } };
   renderVals() {
     const { w, menuOpen, filter, clinic } = this.state;
     const isMobile = w < 768;
@@ -224,12 +238,16 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      summary: [[String(contracted.length), clinic === 'todas' ? 'slots contratados na rede' : 'slots contratados nesta policlínica'],[brl(monthly),'por mês em slots'],[String(overdue), overdue === 1 ? 'slot inadimplente' : 'slots inadimplentes']].map(([v, k], i) => ({ v, k, delay: String(i * .06) })),
+      summary: [[String(contracted.length), clinic === 'todas' ? 'slots contratados na rede' : 'slots contratados nesta policlínica'],[brl(monthly),'por mês em slots'],[String(overdue), overdue === 1 ? 'slot inadimplente' : 'slots inadimplentes']].map(([v, k], i) => { const b = i === 2; return { v, k, delay: String(i * .06), badge: b ? '' : null, icD: b ? 'block' : 'none',
+        kStyle: b ? 'height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:var(--danger-bg);color:var(--danger-text)' : 'font-size:15px;color:var(--text)' }; }),
       filters: filters.map(([k, label]) => {
         const on = k === filter;
         return { label, count: String(k === 'todos' ? byClinic.length : byClinic.filter(s => s[3] === k).length), bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countFg: on ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ filter: k }) };
       }),
       clinic, onClinic: e => this.setState({ clinic: e.target.value }),
+      // celular: carrossel de borda a borda e o seletor na linha de baixo, na largura toda
+      filtWrap: isMobile ? 'wrap' : 'nowrap', pilBox: isMobile ? 'flex-basis:100%' : '', selBox: isMobile ? 'flex:1 1 100%' : '', selW: isMobile ? 'width:100%;' : '',
+      arrastaIni: this.arrastaIni, arrastaClique: this.arrastaClique,
       clinicOptions: [{ value: 'todas', label: 'Todas as policlínicas' }].concat(CLINICS.map(c => ({ value: c, label: c }))),
       slots: list.map(([code, type, cl, state, who, note], i) => {
         const [bg, fg, action] = ST[state];
