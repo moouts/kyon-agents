@@ -81,7 +81,7 @@ a:hover{color:var(--blue-h)}
           <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="4"><span style="height:4px;border-radius:var(--r-pill);background:{{ b }}"></span></sc-for></div>
         </div>
         <div style="padding:var(--s5) var(--s6) var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
-          <span role="alert" style="font-size:14px;font-weight:500;color:var(--danger-text)">{{ flowErr }}</span>
+          <span role="alert" style="display:flex;align-items:center;gap:var(--s2);font-size:14px;font-weight:500;color:var(--danger-text)"><span aria-hidden="true" style="display:{{ flowErrIc }};width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/circle-alert.svg) center/16px 16px no-repeat;mask:url(icones/preenchido/circle-alert.svg) center/16px 16px no-repeat"></span>{{ flowErr }}</span>
           <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
             <div style="display:grid;grid-template-columns:{{ twoCols }};gap:var(--s4)">
               <sc-for list="{{ f1 }}" as="f" hint-placeholder-count="4">
@@ -206,7 +206,7 @@ class Component extends DCLogic {
       cards: ALL.map(([title, city, badge, tone, med, cons, rec, sl, since]) => ({ title, meta: city, badge, tone, action: 'Abrir', href: 'Policlínica.dc.html?' + new URLSearchParams({ c: title, cidade: city, slot: sl, desde: since }), facts: [{ k: 'Médicos', v: String(med) }, { k: 'Consultas no mês', v: cons }, { k: 'Receita estimada', v: rec }, { k: 'Slot', v: sl }, { k: 'Na carteira desde', v: since }] })),
       empty: { title: 'Nenhuma clínica na carteira ainda', text: 'Cada slot contratado habilita a gestão de uma policlínica. Cadastre a primeira e convide o responsável dela.', cta: 'Nova clínica' },
       flow, openFlow: () => this.setState({ flow: true, step: 1, slot: 0, form: { ...BLANK }, err: {} }), closeFlow: () => this.setState({ flow: false }), stop: e => e.stopPropagation(), dlgRef: this.dlgRef,
-      flowErr: Object.values(err).filter(Boolean).join(' '),
+      flowErr: Object.values(err).filter(Boolean).join(' '), flowErrIc: Object.values(err).some(Boolean) ? 'block' : 'none',
       place: isMobile ? 'end stretch' : 'center', fpad: isMobile ? '0' : '24px', fmax: isMobile ? '100%' : '640px', fmaxh: isMobile ? '92svh' : 'calc(100svh - 48px)', fradius: isMobile ? '24px 24px 0 0' : '24px',
       footPadB: isMobile ? 'calc(14px + env(safe-area-inset-bottom))' : '14px',
       step, stepTitle: ['Dados da clínica', free ? 'Slot' : 'Slot', 'Responsável e acesso', 'Revisão'][step - 1],

@@ -182,7 +182,7 @@ a:hover{color:var(--blue-h)}
               <label style="display:flex;align-items:center;gap:var(--s3);min-height:40px;font-size:15px;color:var(--text);cursor:pointer"><input type="checkbox" checked="{{ kp.on }}" onChange="{{ kp.toggle }}" style="width:20px;height:20px;accent-color:var(--blue);cursor:pointer"></input>{{ kp.label }}</label>
             </sc-for>
           </fieldset>
-          <span id="api-key-err" role="alert" style="font-size:13px;color:var(--danger-text)">{{ kErr }}</span>
+          <span id="api-key-err" role="alert" style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--danger-text)"><span aria-hidden="true" style="display:{{ kErrIc }};width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/circle-alert.svg) center/15px 15px no-repeat;mask:url(icones/preenchido/circle-alert.svg) center/15px 15px no-repeat"></span>{{ kErr }}</span>
           <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">
             <button onClick="{{ closeModal }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Cancelar</button>
             <button onClick="{{ createKey }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Gerar chave</button>
@@ -338,7 +338,7 @@ class Component extends DCLogic {
       keyForm: !!modal && modal.step === 'form', keyDone: !!modal && modal.step === 'done',
       modalTitle: modal && modal.step === 'done' ? `Chave gerada: ${modal.name}` : 'Gerar chave de API',
       kName: this.state.kName, onKName: e => this.setState({ kName: e.target.value, kErr: '' }), onKNameKey: e => { if (e.key === 'Enter') { e.preventDefault(); this.createKey(); } },
-      kNameBad: this.state.kErr && !this.state.kName.trim() ? 'true' : 'false', kNameBorder: this.state.kErr && !this.state.kName.trim() ? 'var(--danger)' : 'var(--line)', kErr: this.state.kErr,
+      kNameBad: this.state.kErr && !this.state.kName.trim() ? 'true' : 'false', kNameBorder: this.state.kErr && !this.state.kName.trim() ? 'var(--danger)' : 'var(--line)', kErrIc: this.state.kErr ? 'block' : 'none', kErr: this.state.kErr,
       kPerms: KEY_PERMS.map((label, i) => ({ label, on: !!this.state.kSel[i], toggle: () => this.setState(s => ({ kSel: { ...s.kSel, [i]: !s.kSel[i] }, kErr: '' })) })),
       createKey: () => this.createKey(),
       newKey: modal && modal.key || '', newPerms: modal && modal.perms ? modal.perms.toLowerCase() : '',
