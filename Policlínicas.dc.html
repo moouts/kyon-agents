@@ -65,7 +65,7 @@ a:hover{color:var(--blue-h)}
     </sc-if>
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }}">
       <span role="status" aria-live="polite" style="display:block;font-size:15px;font-weight:500;color:var(--ok-text)">{{ toast }}</span>
-      <dc-import name="Molde Lista" illus="pacientes" title="Policlínicas" sub="As clínicas da sua carteira. Cada slot contratado habilita a gestão de uma policlínica." state="{{ estado }}" layout="cards" primary="Nova clínica" on-primary="{{ openFlow }}" counters="{{ counters }}" pills="{{ pills }}" search="Nome ou cidade" cards="{{ cards }}" empty="{{ empty }}" hint-size="100%,760px"></dc-import>
+      <dc-import name="Molde Lista" illus="pacientes" title="Policlínicas" sub="As clínicas da sua carteira. Cada slot contratado habilita a gestão de uma policlínica." state="{{ estado }}" layout="cards" primary="Nova clínica" on-primary="{{ openFlow }}" counters="{{ counters }}" pills="{{ pills }}" search="Nome ou cidade" pills-baixo="{{ true }}" linha-min="{{ 0 }}" recolhe-abaixo="{{ 0 }}" busca-min="{{ 150 }}" cards="{{ cards }}" empty="{{ empty }}" hint-size="100%,760px"></dc-import>
     </main>
   </div>
 

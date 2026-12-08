@@ -75,7 +75,7 @@ a:hover{color:var(--blue-h)}
           </h1>
           <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Visão consolidada da carteira em novembro de 2026.</p>
         </div>
-        <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 var(--s6);border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+        <button data-tfa=".45" style="position:relative;top:{{ btnTop }};display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 var(--s6);border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
           <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>Exportar relatório
         </button>
       </div>
@@ -85,7 +85,7 @@ a:hover{color:var(--blue-h)}
           <div data-rv="{{ k.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
             <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</span>
-            <span style="font-size:13px;color:{{ k.noteFg }}">{{ k.note }}</span>
+            <span data-badge="" data-badge-ic="none" style="align-self:flex-start;margin-top:var(--s1);display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:{{ k.noteBg }};color:{{ k.noteFg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ k.noteIc }};mask:{{ k.noteIc }}"></span>{{ k.note }}</span>
           </div>
         </sc-for>
       </div>
@@ -116,7 +116,7 @@ a:hover{color:var(--blue-h)}
           <div style="display:flex;flex-direction:column;gap:var(--s4)">
             <sc-for list="{{ plans }}" as="p" hint-placeholder-count="4">
               <div style="display:flex;flex-direction:column;gap:var(--s2)">
-                <div style="display:flex;justify-content:space-between;gap:var(--s3);font-size:15px"><span style="color:var(--text)">{{ p.label }}</span><span style="color:var(--ink);font-variant-numeric:tabular-nums">{{ p.v }}</span></div>
+                <div style="display:flex;justify-content:space-between;gap:var(--s3);font-size:15px"><span style="display:inline-flex;align-items:center;gap:var(--s2);min-width:0;color:var(--text)"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:{{ p.bg }};color:{{ p.fg }}">{{ p.plan }}</span>{{ p.qtd }}</span><span style="color:var(--ink);font-variant-numeric:tabular-nums">{{ p.v }}</span></div>
                 <div style="height:8px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><div data-bar="{{ p.delay }}" style="height:100%;width:{{ p.w }};border-radius:var(--r-pill);background:var(--blue);opacity:{{ p.op }};transform-origin:left center"></div></div>
               </div>
             </sc-for>
@@ -141,7 +141,7 @@ a:hover{color:var(--blue-h)}
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
               <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
                 <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted)">{{ r.city }}</span></span>
-                <span>{{ r.plan }}</span>
+                <span style="display:flex;min-width:0"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:{{ r.pbg }};color:{{ r.pfg }}">{{ r.plan }}</span></span>
                 <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.slots }}</span>
                 <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.consultas }}</span>
                 <span style="display:flex;align-items:center;gap:var(--s3)"><span style="flex:1;height:6px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><span data-bar="" style="display:block;height:100%;width:{{ r.occ }};border-radius:var(--r-pill);background:var(--blue);transform-origin:left center"></span></span><span style="width:36px;text-align:right;font-variant-numeric:tabular-nums">{{ r.occ }}</span></span>
@@ -156,7 +156,7 @@ a:hover{color:var(--blue-h)}
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
               <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.name }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></div>
-                <span style="font-size:15px;color:var(--muted)">{{ r.plan }} · {{ r.slots }} slots, ocupação de {{ r.occ }}</span>
+                <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--s2);font-size:15px;color:var(--muted)"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:{{ r.pbg }};color:{{ r.pfg }}">{{ r.plan }}</span>{{ r.slots }} slots, ocupação de {{ r.occ }}</span>
                 <span style="font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ r.rev }}</span>
               </div>
             </sc-for>
@@ -178,6 +178,8 @@ const C = [
 ];
 const STATUS = { ok: ['Em dia','var(--ok-bg)','var(--ok-text)'], late: ['1 slot inadimplente','var(--danger-bg)','var(--danger-text)'], trial: ['Teste até 04/12','var(--new-bg)','var(--blue-h)'] };
 const MONTHS = [['Jun',61200],['Jul',64800],['Ago',67100],['Set',70400],['Out',74600],['Nov',78000]];
+// plano em badge colorido, sem ícone (mesmas cores do Gestor Dashboard)
+const PLAN_COR = { Growth: ['var(--new-bg)','var(--blue-h)'], Scale: ['var(--new-bg)','var(--blue-h)'], Starter: ['var(--ice)','var(--text)'], 'Teste grátis': ['var(--warn-bg)','var(--warn)'] };
 const PLANS = [['Growth · 3 policlínicas',45100],['Scale · 1 policlínica',27600],['Starter · 1 policlínica',5300],['Teste grátis · 1 policlínica',0]];
 const SORTS = [['rev','Maior receita'],['cons','Mais consultas'],['occ','Menor ocupação']];
 
@@ -214,20 +216,26 @@ class Component extends DCLogic {
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      // Exportar relatório sobe 6px a partir de 768px, sem mexer no resto do cabeçalho
+      btnTop: isMobile ? '0' : '-6px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       kpis: [
-        ['Receita estimada mensal', 'R$ ' + Math.round(78000 * t).toLocaleString('pt-BR'), '+4,6% em relação a outubro', 'var(--ok)'],
-        ['Consultas no mês', Math.round(3141 * t).toLocaleString('pt-BR'), 'Em 6 policlínicas', 'var(--muted)'],
-        ['Ocupação média', Math.round(81 * t) + '%', 'Meta da rede: 80%', 'var(--muted)'],
-        ['Em atraso', 'R$ ' + Math.round(378 * t).toLocaleString('pt-BR'), '2 slots inadimplentes', 'var(--danger)']
-      ].map(([label, value, note, noteFg], i) => ({ label, value, note, noteFg, delay: String(i * .06) })),
+        // rodapé de cada número num badge com ícone: verde (alta), cinza (contexto), vermelho (atraso)
+        ['Receita estimada mensal', 'R$ ' + Math.round(78000 * t).toLocaleString('pt-BR'), '+4,6% em relação a outubro', 'ok', 'trending-up'],
+        ['Consultas no mês', Math.round(3141 * t).toLocaleString('pt-BR'), 'Em 6 policlínicas', 'cinza', 'preenchido/building-2'],
+        ['Ocupação média', Math.round(81 * t) + '%', 'Meta da rede: 80%', 'cinza', 'preenchido/chart-column'],
+        ['Em atraso', 'R$ ' + Math.round(378 * t).toLocaleString('pt-BR'), '2 slots inadimplentes', 'danger', 'preenchido/circle-alert']
+      ].map(([label, value, note, tom, ic], i) => ({ label, value, note,
+        noteBg: { ok: 'var(--ok-bg)', cinza: 'var(--ice)', danger: 'var(--danger-bg)' }[tom],
+        noteFg: { ok: 'var(--ok-text)', cinza: 'var(--muted)', danger: 'var(--danger-text)' }[tom],
+        noteIc: 'url(icones/' + ic + '.svg) center/16px 16px no-repeat', delay: String(i * .06) })),
       chartCols: w >= 1100 ? 'minmax(0,1.4fr) minmax(0,1fr)' : 'minmax(0,1fr)',
       months: MONTHS.map(([label, v], i) => ({ label, v: 'R$ ' + (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil', h: Math.round(v / max * 150) + 'px', op: i === MONTHS.length - 1 ? 1 : .55, delay: String(i * .06) })),
-      plans: PLANS.map(([label, v], i) => ({ label, v: 'R$ ' + v.toLocaleString('pt-BR'), w: Math.round(v / 45100 * 100) + '%', op: 1 - i * .2, delay: String(i * .06) })),
+      plans: PLANS.map(([label, v], i) => ({ plan: label.split(' · ')[0], qtd: label.split(' · ')[1], bg: PLAN_COR[label.split(' · ')[0]][0], fg: PLAN_COR[label.split(' · ')[0]][1], v: 'R$ ' + v.toLocaleString('pt-BR'), w: Math.round(v / 45100 * 100) + '%', op: 1 - i * .2, delay: String(i * .06) })),
       sorts: SORTS.map(([k, label]) => ({ label, bg: k === sort ? 'var(--new-bg)' : 'var(--surface)', fg: k === sort ? 'var(--blue-h)' : 'var(--text)', hover: k === sort ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ sort: k }) })),
       cols: 'minmax(0,1.8fr) 104px 64px 88px minmax(120px,1fr) 104px 168px',
-      rows: sorted.map(([name, city, plan, used, total, cons, occ, rev, st]) => ({ name, city, plan, slots: `${used}/${total}`, consultas: cons.toLocaleString('pt-BR'), occ: occ + '%', rev: rev ? 'R$ ' + rev.toLocaleString('pt-BR') : 'R$ 0', status: STATUS[st][0], bg: STATUS[st][1], fg: STATUS[st][2] }))
+      rows: sorted.map(([name, city, plan, used, total, cons, occ, rev, st]) => ({ name, city, plan, pbg: PLAN_COR[plan][0], pfg: PLAN_COR[plan][1], slots: `${used}/${total}`, consultas: cons.toLocaleString('pt-BR'), occ: occ + '%', rev: rev ? 'R$ ' + rev.toLocaleString('pt-BR') : 'R$ 0', status: STATUS[st][0], bg: STATUS[st][1], fg: STATUS[st][2] }))
     };
   }
 }
