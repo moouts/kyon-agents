@@ -73,7 +73,7 @@ a:hover{color:var(--blue-h)}
       </div>
       <span role="status" aria-live="polite" style="font-size:15px;font-weight:500;color:var(--ok-text)">{{ toast }}</span>
       <div style="display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:14px;color:var(--muted)">
-        <sc-for list="{{ legend }}" as="l" hint-placeholder-count="4"><span><span style="font-weight:600;color:var(--ink)">{{ l.k }}</span> · {{ l.v }}</span></sc-for>
+        <sc-for list="{{ legend }}" as="l" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;gap:var(--s2)"><span data-badge="" data-badge-ic="none" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 7px;border-radius:var(--r-sm);font-size:13px;font-weight:600;background:{{ l.bg }};color:{{ l.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ l.ic }};mask:{{ l.ic }}"></span>{{ l.k }}</span>{{ l.v }}</span></sc-for>
       </div>
 
       <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
@@ -95,13 +95,14 @@ a:hover{color:var(--blue-h)}
             </div>
             <sc-for list="{{ people }}" as="p" hint-placeholder-count="5">
               <div role="row" style="display:grid;grid-template-columns:{{ gridCols }};gap:var(--s3);align-items:center;min-height:68px;padding:var(--s2) var(--s6);border-top:1px solid var(--line)">
-                <span role="cell" style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ p.name }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.meta }}</span></span>
+                <span role="cell" style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ p.name }}</span><span style="display:flex;align-items:center;gap:6px;min-width:0"><sc-if value="{{ p.voce }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="flex:none;display:inline-flex;align-items:center;height:22px;padding:0 var(--s2);border-radius:var(--r-sm);font-size:12px;font-weight:600;background:var(--new-bg);color:var(--blue-h)">Você</span></sc-if><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">{{ p.meta }}</span></span></span>
                 <sc-for list="{{ p.cells }}" as="c" hint-placeholder-count="5">
                   <span role="cell" style="position:relative;display:block">
-                    <select aria-label="{{ c.aria }}" title="{{ c.title }}" disabled="{{ c.locked }}" value="{{ c.v }}" onChange="{{ c.set }}" style="width:100%;height:42px;padding:0 var(--s8) 0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:500;appearance:none;-webkit-appearance:none;cursor:{{ c.cur }};outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)">
+                    <select aria-label="{{ c.aria }}" title="{{ c.title }}" disabled="{{ c.locked }}" value="{{ c.v }}" onChange="{{ c.set }}" style="width:100%;height:42px;padding:0 27px 0 31px;border:1px solid {{ c.bd }};border-radius:var(--r-md);background:{{ c.bg }};color:{{ c.fg }};font-size:13px;font-weight:{{ c.fw }};appearance:none;-webkit-appearance:none;cursor:{{ c.cur }};outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)">
                       <option value="Sem acesso">Sem acesso</option><option value="Leitura">Leitura</option><option value="Operação">Operação</option><option value="Administração">Administração</option>
                     </select>
-                    <span style="position:absolute;right:10px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+                    <span aria-hidden="true" style="position:absolute;left:11px;top:13.5px;width:15px;height:15px;pointer-events:none;background:{{ c.fg }};-webkit-mask:{{ c.ic }};mask:{{ c.ic }}"></span>
+                    <span style="position:absolute;right:9px;top:14px;width:14px;height:14px;pointer-events:none;background:{{ c.chev }};-webkit-mask:url(icones/chevron-down.svg) center/14px 14px no-repeat;mask:url(icones/chevron-down.svg) center/14px 14px no-repeat"></span>
                   </span>
                 </sc-for>
               </div>
@@ -114,11 +115,11 @@ a:hover{color:var(--blue-h)}
         <div style="display:flex;flex-direction:column;gap:var(--s3)">
           <sc-for list="{{ people }}" as="p" hint-placeholder-count="4">
             <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2)">
-              <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:17px;font-weight:600;color:var(--ink)">{{ p.name }}</span><span style="font-size:13px;color:var(--muted)">{{ p.meta }}</span></span>
+              <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:17px;font-weight:600;color:var(--ink)">{{ p.name }}</span><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><sc-if value="{{ p.voce }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="flex:none;display:inline-flex;align-items:center;height:22px;padding:0 var(--s2);border-radius:var(--r-sm);font-size:12px;font-weight:600;background:var(--new-bg);color:var(--blue-h)">Você</span></sc-if><span style="font-size:13px;color:var(--muted)">{{ p.meta }}</span></span></span>
               <sc-for list="{{ p.cells }}" as="c" hint-placeholder-count="5">
                 <label style="display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:var(--s3);align-items:center;min-height:48px;border-top:1px solid var(--line);padding-top:var(--s2)">
                   <span style="font-size:14px;color:var(--text)">{{ c.clinic }}</span>
-                  <select data-seta="" aria-label="{{ c.aria }}" title="{{ c.title }}" disabled="{{ c.locked }}" value="{{ c.v }}" onChange="{{ c.set }}" style="cursor:{{ c.cur }};height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:12px;background:{{ c.bg }};color:{{ c.fg }};font-size:16px;font-weight:500">
+                  <select data-seta="" aria-label="{{ c.aria }}" title="{{ c.title }}" disabled="{{ c.locked }}" value="{{ c.v }}" onChange="{{ c.set }}" style="cursor:{{ c.cur }};height:44px;padding:0 var(--s3);border:1px solid {{ c.bd }};border-radius:12px;background:{{ c.bg }};color:{{ c.fg }};font-size:16px;font-weight:{{ c.fw }}">
                     <option value="Sem acesso">Sem acesso</option><option value="Leitura">Leitura</option><option value="Operação">Operação</option><option value="Administração">Administração</option>
                   </select>
                 </label>
@@ -157,7 +158,8 @@ const PEOPLE = [
   ['Aline Costa','Implantação · aline@saldanha.com.br',['Sem acesso','Sem acesso','Operação','Operação','Sem acesso']],
   ['Lucas Prado','Convite pendente · lucas@saldanha.com.br',['Leitura','Sem acesso','Sem acesso','Sem acesso','Leitura']]
 ];
-const LV = { 'Sem acesso': ['var(--surface)','var(--muted)'], 'Leitura': ['var(--surface)','var(--ink)'], 'Operação': ['var(--new-bg)','var(--blue-h)'], 'Administração': ['var(--night)','var(--surface)'] };
+// [fundo, texto, ícone cheio, contorno, peso]: Administração e Operação no estilo dos badges (tinta clara, semibold, sem contorno)
+const LV = { 'Sem acesso': ['var(--surface)','var(--muted)','lock','var(--line)',500], 'Leitura': ['var(--surface)','var(--ink)','eye','var(--line)',500], 'Operação': ['var(--new-bg)','var(--blue-h)','calendar-check','transparent',600], 'Administração': ['var(--tinta-roxo-bg)','var(--tinta-roxo-fg)','shield-check','transparent',600] };
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, lv: {}, invite: false, email: '', emailErr: '', invLevel: 'Leitura', invited: [], toast: '' };
   emailRef = React.createRef();
@@ -217,15 +219,15 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       // Convidar pessoa sobe 16px a partir de 768px, sem mexer no resto do cabeçalho
       convTop: isMobile ? '0' : '-16px',
-      legend: [['Leitura','vê tudo, não altera'],['Operação','agenda, pacientes e conversas'],['Administração','tudo, inclusive equipe e financeiro']].map(([k, v]) => ({ k, v })),
+      legend: [['Leitura','vê tudo, não altera'],['Operação','agenda, pacientes e conversas'],['Administração','tudo, inclusive equipe e financeiro']].map(([k, v]) => { const t = { 'Leitura': ['var(--ice)','var(--text)'], 'Operação': ['var(--new-bg)','var(--blue-h)'], 'Administração': ['var(--tinta-roxo-bg)','var(--tinta-roxo-fg)'] }[k]; return { k, v, bg: t[0], fg: t[1], ic: 'url(icones/preenchido/' + LV[k][2] + '.svg) center/16px 16px no-repeat' }; }),
       isEmpty: empty, showMatrix: !empty && !isMobile, showList: !empty && isMobile,
-      clinics: CLINICS, gridCols: `minmax(200px,1.3fr) repeat(${CLINICS.length},minmax(140px,1fr))`, minW: (200 + CLINICS.length * 152 + 48) + 'px',
+      clinics: CLINICS, gridCols: `minmax(180px,1.1fr) repeat(${CLINICS.length},minmax(140px,1fr))`, minW: (180 + CLINICS.length * 148 + 48) + 'px',
       people: PEOPLE.concat(this.state.invited).map(([name, meta, levels], pi) => {
         // P6-06: o dono da carteira não pode tirar o próprio acesso
         const owner = /^Você · dono/.test(meta);
         return {
-          name, meta: owner ? meta + ' · seu acesso não pode ser reduzido' : meta,
-          cells: levels.map((l0, ci) => { const key = pi + ':' + ci, v = owner ? l0 : (lv[key] ?? l0); return { v, clinic: CLINICS[ci], aria: `${name} em ${CLINICS[ci]}`, locked: owner, cur: owner ? 'not-allowed' : 'pointer', title: owner ? 'Dono da carteira: acesso de Administração fixo' : '', bg: LV[v][0], fg: LV[v][1], set: e => { if (owner) return; const val = e.target.value; this.setState(s => ({ lv: { ...s.lv, [key]: val } })); } }; })
+          name, voce: owner, meta: owner ? 'dono da carteira · seu acesso não pode ser reduzido' : meta,
+          cells: levels.map((l0, ci) => { const key = pi + ':' + ci, v = owner ? l0 : (lv[key] ?? l0); return { v, clinic: CLINICS[ci], aria: `${name} em ${CLINICS[ci]}`, locked: owner, cur: owner ? 'not-allowed' : 'pointer', title: owner ? 'Dono da carteira: acesso de Administração fixo' : '', bg: LV[v][0], fg: LV[v][1], ic: 'url(icones/preenchido/' + LV[v][2] + '.svg) center/15px 15px no-repeat', bd: LV[v][3], fw: LV[v][4], chev: LV[v][3] === 'transparent' ? LV[v][1] : 'var(--muted)', set: e => { if (owner) return; const val = e.target.value; this.setState(s => ({ lv: { ...s.lv, [key]: val } })); } }; })
         };
       }),
       invite, openInvite: () => this.openInvite(), closeInvite: () => this.closeInvite(), stop: e => e.stopPropagation(),
