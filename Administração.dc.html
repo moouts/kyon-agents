@@ -483,6 +483,8 @@ class Component extends DCLogic {
     // abas em pílula que não cabem numa linha: uma linha só, rolando de lado (começa no início, cortada só à direita)
     const car = !isMobile && w < (this.state.abasCarW || 0);
     out.abCar = car ? '1' : '0';
+    // método da classe sozinho não chega ao template: o arrasto das abas vai pelo renderVals
+    out.arrastaIni = this.arrastaIni; out.arrastaClique = this.arrastaClique;
     out.abRow = car ? 'display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin-right:-32px;padding-right:32px;cursor:grab' : 'display:flex;flex-wrap:wrap;gap:var(--s2)';
     out.tabsPil = out.tabs.map(t => ({ ...t, dup: 'false', tab: '0' }));
     return out;

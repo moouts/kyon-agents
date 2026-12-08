@@ -76,7 +76,7 @@ a:hover{color:var(--blue-h)}
           </h1>
           <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Rede Vitta Saúde, 6 policlínicas em 3 estados.</p>
         </div>
-        <button data-tour="nova-clinica" data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+        <button data-tour="nova-clinica" data-tfa=".45" style="position:relative;top:{{ novaTop }};display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
           <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Nova policlínica
         </button>
       </div>
@@ -241,6 +241,8 @@ class Component extends DCLogic {
       ctxShort: c.short,
       k1: String(Math.round(6 * t)), k2: String(Math.round(48 * t)), k3: String(Math.round(11 * t)),
       ctx: { name: c.name, meta: `${c.city} · CNPJ ${c.cnpj}, plano`, plan: c.plan, planBg: PLAN[c.plan][0], planFg: PLAN[c.plan][1], ini: iniClinica(c.name), avBg: corClinica(c.name)[0], avFg: corClinica(c.name)[1] },
+      // Nova policlínica sobe 6px a partir de 768px, sem mexer no resto do cabeçalho
+      novaTop: isMobile ? '0' : '-6px',
       ctxAv: isMobile ? '48px' : '64px', ctxAvFs: isMobile ? '17px' : '21px',
       ctxFacts: [['Médicos', String(c.doctors)], ['Slots em uso', `${c.used} de ${c.slots}`], ['Consultas no mês', c.consultas.toLocaleString('pt-BR')], ['Receita estimada', c.rev ? 'R$ ' + c.rev.toLocaleString('pt-BR') : 'Em teste']].map(([k, v], j) => ({ k, v, ic: 'url(icones/' + ['stethoscope', 'layers', 'calendar-check', 'trending-up'][j] + '.svg) center/15px 15px no-repeat' })),
       atalhosSangra: w < 768 ? '-20px' : '0', atalhosResp: w < 768 ? '20px' : '0',
