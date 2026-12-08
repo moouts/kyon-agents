@@ -144,6 +144,19 @@ a:hover{color:var(--blue-h)}
     </div>
   </sc-if>
 
+  <!-- kpis: cards de número como os do Gestor Dashboard (rótulo, número grande e badge com ícone), logo abaixo do cabeçalho -->
+  <sc-if value="{{ hasKpis }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--s5)">
+      <sc-for list="{{ kpisV }}" as="k" hint-placeholder-count="3">
+        <div data-rv="{{ k.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+          <span style="position:relative;top:-3px;font-size:13px;color:var(--muted)">{{ k.label }}</span>
+          <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</span>
+          <sc-if value="{{ k.hasNote }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="none" style="align-self:flex-start;max-width:100%;display:inline-flex;align-items:center;gap:6px;height:28px;margin-top:var(--s1);padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:{{ k.bg }};color:{{ k.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ k.ic }};mask:{{ k.ic }}"></span>{{ k.note }}</span></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
   <sc-if value="{{ isData }}" hint-placeholder-val="{{ true }}">
     <div style="display:flex;flex-direction:column;gap:var(--s4);min-width:0">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);{{ barraLinha }}">
@@ -546,6 +559,11 @@ class Component extends DCLogic {
       buscaExtra: linhaUnica ? (buscaRecolhe ? 'order:2;margin-left:auto;flex:none' : 'order:2;margin-left:auto;flex:1 1000 220px;min-width:' + (p.buscaMin || 200) + 'px;max-width:320px') : '',
       buscaRecolhe: buscaRecolhe ? 'true' : 'false', buscaCheia: this.state.q ? 'true' : 'false',
       pillsLinha: linhaUnica ? '1' : '0',
+      hasKpis: st === 'dados' && !!(p.kpis || []).length,
+      kpisV: (p.kpis || []).map((k, i) => {
+        const T = { warn: ['var(--warn-bg)', 'var(--warn)'], ok: ['var(--ok-bg)', 'var(--ok-text)'], azul: ['var(--new-bg)', 'var(--blue-h)'], cinza: ['var(--ice)', 'var(--muted)'], danger: ['var(--danger-bg)', 'var(--danger-text)'] }[k.tone || 'cinza'];
+        return { label: k.label, value: k.value, note: k.note || '', hasNote: !!k.note, bg: T[0], fg: T[1], ic: 'url(icones/' + (k.ic || 'dot') + '.svg) center/16px 16px no-repeat', delay: String(i * .06) };
+      }),
       pillsBox: (linhaUnica ? 'order:1;flex:0 1 auto;min-width:0;' : !narrow && p.pillsBaixo ? 'order:2;flex-basis:100%;' : '') + (this.state.sangra ? 'flex:0 0 calc(100% + ' + 2 * this.state.sangra + 'px);max-width:none;margin:0 -' + this.state.sangra + 'px;padding:2px ' + this.state.sangra + 'px;scroll-padding:0 ' + this.state.sangra + 'px' : 'max-width:100%;padding:2px'),
       pills: pillList.map((x, i) => {
         const on = i === activePill;

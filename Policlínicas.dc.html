@@ -65,7 +65,7 @@ a:hover{color:var(--blue-h)}
     </sc-if>
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }}">
       <span role="status" aria-live="polite" style="display:block;font-size:15px;font-weight:500;color:var(--ok-text)">{{ toast }}</span>
-      <dc-import name="Molde Lista" illus="pacientes" title="Policlínicas" sub="As clínicas da sua carteira. Cada slot contratado habilita a gestão de uma policlínica." state="{{ estado }}" layout="cards" primary="Nova clínica" on-primary="{{ openFlow }}" counters="{{ counters }}" pills="{{ pills }}" search="Nome ou cidade" pills-baixo="{{ true }}" linha-min="{{ 0 }}" recolhe-abaixo="{{ 0 }}" busca-min="{{ 150 }}" cards="{{ cards }}" empty="{{ empty }}" hint-size="100%,760px"></dc-import>
+      <dc-import name="Molde Lista" illus="pacientes" title="Policlínicas" sub="As clínicas da sua carteira. Cada slot contratado habilita a gestão de uma policlínica." state="{{ estado }}" layout="cards" primary="Nova clínica" on-primary="{{ openFlow }}" kpis="{{ kpis }}" pills="{{ pills }}" search="Nome ou cidade" pills-baixo="{{ true }}" linha-min="{{ 0 }}" recolhe-abaixo="{{ 0 }}" busca-min="{{ 150 }}" cards="{{ cards }}" empty="{{ empty }}" hint-size="100%,760px"></dc-import>
     </main>
   </div>
 
@@ -195,7 +195,12 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       estado: this.props.estado ?? 'dados',
       // contadores e pills saem dos próprios cards
-      counters: [{ value: String(by('Ativa')), label: by('Ativa') === 1 ? 'clínica ativa' : 'clínicas ativas' }, { value: '44', label: 'médicos somados' }, { value: 'R$ 1,09 mi', label: 'de receita estimada no mês' }],
+      // três cards de número como os do Gestor Dashboard, abaixo do subtítulo (no lugar dos contadores ao lado do título)
+      kpis: [
+        { label: by('Ativa') === 1 ? 'Clínica ativa' : 'Clínicas ativas', value: String(by('Ativa')), note: 'de ' + ALL.length + ' na carteira', tone: 'ok', ic: 'preenchido/circle-check' },
+        { label: 'Médicos somados', value: '44', note: 'nas clínicas ativas', tone: 'azul', ic: 'stethoscope' },
+        { label: 'Receita estimada no mês', value: 'R$ 1,09 mi', note: '+6,2% sobre outubro', tone: 'ok', ic: 'trending-up' }
+      ],
       pills: [{ label: 'Todas', count: ALL.length, on: true }, { label: 'Ativas', count: by('Ativa') }, { label: 'Em teste', count: by('Em teste') }, { label: 'Aguardando pagamento', count: by('Aguardando pagamento') }, { label: 'Inadimplentes', count: by('Inadimplente') }, { label: 'Canceladas', count: by('Cancelada') }],
       toast: this.state.toast,
       cards: ALL.map(([title, city, badge, tone, med, cons, rec, sl, since]) => ({ title, meta: city, badge, tone, action: 'Abrir', href: 'Policlínica.dc.html', facts: [{ k: 'Médicos', v: String(med) }, { k: 'Consultas no mês', v: cons }, { k: 'Receita estimada', v: rec }, { k: 'Slot', v: sl }, { k: 'Na carteira desde', v: since }] })),
