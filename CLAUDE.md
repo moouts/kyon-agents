@@ -226,3 +226,5 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Topo largo com o menu aberto (tablet/iPad, apps): sino, fio e seletor de clínica somem junto com a busca (fade, `buscaOp`/`buscaVis`), ficando só o logo Kyon Agents, a conta e o X. A caixa do logo (`[data-logo-caixa]`) tem 217,991px (logo de 201,991 + 16), para o "Agents" não cortar.
 - Celular com o menu aberto: lupa e sino do topo compacto somem (fade, `iconesOpC`/`iconesVisC`), ficando só o logo Kyon Agents inteiro e o X.
 - Gestor Dashboard no celular: subtítulo numa linha só (15px, menor nas telas mais estreitas, `subFs`); Trocar contexto alinhado à coluna do texto do card Contexto ativo (bolinha de 48px + 16px, `trocaMl`).
+- Meu perfil (Administração) no celular: subtítulo numa linha só (`subFs`, menor nas telas estreitas); cards com 20px de respiro e campos com 12px por dentro (`pfPad`/`pfIn`), para o e-mail caber inteiro sem baixar a fonte de 16px (abaixo disso o iPhone dá zoom no campo).
+- Usuários e Permissões no celular: a descrição da legenda quebra dentro do card (`legWs`), que nunca passa da borda da tela.
