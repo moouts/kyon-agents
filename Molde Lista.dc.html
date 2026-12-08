@@ -146,7 +146,7 @@ a:hover{color:var(--blue-h)}
 
   <!-- kpis: cards de número como os do Gestor Dashboard (rótulo, número grande e badge com ícone), logo abaixo do cabeçalho -->
   <sc-if value="{{ hasKpis }}" hint-placeholder-val="{{ false }}">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--s5)">
+    <div style="display:grid;grid-template-columns:{{ kpiCols }};gap:var(--s5)">
       <sc-for list="{{ kpisV }}" as="k" hint-placeholder-count="3">
         <div data-rv="{{ k.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="position:relative;top:-3px;font-size:13px;color:var(--muted)">{{ k.label }}</span>
@@ -560,6 +560,8 @@ class Component extends DCLogic {
       buscaRecolhe: buscaRecolhe ? 'true' : 'false', buscaCheia: this.state.q ? 'true' : 'false',
       pillsLinha: linhaUnica ? '1' : '0',
       hasKpis: st === 'dados' && !!(p.kpis || []).length,
+      // tablet/iPad (barra de abas, fora dos apps): um card de número por linha
+      kpiCols: typeof window !== 'undefined' && window.innerWidth >= 768 && (window.kyonTablet ? window.kyonTablet(window.innerWidth) : window.innerWidth < 1024) ? '1fr' : 'repeat(auto-fit,minmax(min(100%,260px),1fr))',
       kpisV: (p.kpis || []).map((k, i) => {
         const T = { warn: ['var(--warn-bg)', 'var(--warn)'], ok: ['var(--ok-bg)', 'var(--ok-text)'], azul: ['var(--new-bg)', 'var(--blue-h)'], cinza: ['var(--ice)', 'var(--muted)'], danger: ['var(--danger-bg)', 'var(--danger-text)'] }[k.tone || 'cinza'];
         return { label: k.label, value: k.value, note: k.note || '', hasNote: !!k.note, bg: T[0], fg: T[1], ic: 'url(icones/' + (k.ic || 'dot') + '.svg) center/16px 16px no-repeat', delay: String(i * .06) };

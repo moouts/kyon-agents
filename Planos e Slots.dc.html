@@ -81,7 +81,7 @@ a:hover{color:var(--blue-h)}
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s5)">
+      <div style="display:grid;grid-template-columns:{{ resumoCols }};gap:var(--s5)">
         <sc-for list="{{ summary }}" as="s" hint-placeholder-count="3">
           <div data-rv="{{ s.delay }}" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
             <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ s.v }}</span>
@@ -224,6 +224,8 @@ class Component extends DCLogic {
   renderVals() {
     const { w, menuOpen, filter, clinic } = this.state;
     const isMobile = w < 768;
+    // tablet/iPad (barra de abas, fora dos apps): um card de resumo por linha
+    const tablet = !isMobile && typeof window !== 'undefined' && (window.kyonTablet ? window.kyonTablet(w) : w < 1024);
     const byClinic = SLOTS.filter(s => clinic === 'todas' || s[2] === clinic);
     const list = byClinic.filter(s => filter === 'todos' || s[3] === filter);
     // resumo derivado da lista exibida (segue a policlínica escolhida)
@@ -232,6 +234,7 @@ class Component extends DCLogic {
     const overdue = byClinic.filter(s => s[3] === 'Inadimplente').length;
     const filters = [['todos','Todos']].concat(STATES.map(s => [s, s]));
     return {
+      resumoCols: tablet ? '1fr' : 'repeat(auto-fit,minmax(min(100%,240px),1fr))',
       rootRef: this.rootRef,
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,

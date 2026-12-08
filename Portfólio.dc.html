@@ -109,9 +109,9 @@ a:hover{color:var(--blue-h)}
           </div>
         </section>
         <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
-          <div style="display:flex;flex-direction:column;gap:2px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Receita por plano</h2>
-            <span style="font-size:15px;color:var(--muted)">6 policlínicas</span>
+            <span style="flex:none;font-size:15px;color:var(--muted);white-space:nowrap">6 policlínicas</span>
           </div>
           <div style="display:flex;flex-direction:column;gap:var(--s4)">
             <sc-for list="{{ plans }}" as="p" hint-placeholder-count="4">
