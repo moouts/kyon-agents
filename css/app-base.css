@@ -351,7 +351,7 @@ html:has(#menu-movel) body,html:has([data-menu-dialog]) body{overflow:visible!im
    revelado da esquerda para a direita por uma janela que desliza: a caixa anda para a direita e o logo dentro dela anda o mesmo
    para a esquerda, então ele fica parado e só a janela abre. Só transform e opacidade (roda no compositor, não trava quando o
    menu está montando); a borda da janela é um degradê de 16px. O símbolo some só depois de coberto e volta antes de o logo sair. */
-[data-logo-troca] [data-logo-caixa]{position:absolute;top:0;left:0;width:180.74px;height:28.018px;overflow:hidden;pointer-events:none;opacity:0;
+[data-logo-troca] [data-logo-caixa]{position:absolute;top:0;left:0;width:217.991px;height:28.018px;overflow:hidden;pointer-events:none;opacity:0;
   transform:translate3d(-167.891px,0,0);-webkit-mask-image:linear-gradient(90deg,#000 201.991px,transparent);mask-image:linear-gradient(90deg,#000 201.991px,transparent);
   transition:transform .24s cubic-bezier(.4,0,.2,1),opacity 0s linear .24s}
 [data-logo-troca] [data-logo-mov]{position:absolute;top:0;left:0;width:201.991px;height:28.018px;transform:translate3d(167.891px,0,0);transition:transform .24s cubic-bezier(.4,0,.2,1)}
