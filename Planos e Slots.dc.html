@@ -120,9 +120,9 @@ a:hover{color:var(--blue-h)}
                 <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ s.type }}</span>
                 <span data-badge="" data-badge-ic="none" style="align-self:flex-start;max-width:100%;margin-top:6px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 7px;box-sizing:border-box;border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--ice);color:var(--muted)"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/hospital.svg?v=2) center/15px 15px no-repeat;mask:url(icones/preenchido/hospital.svg?v=2) center/15px 15px no-repeat"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.clinic }}</span></span>
               </div>
-              <div style="display:flex;align-items:baseline;gap:var(--s2)">
-                <span style="font-size:32px;line-height:1.1;font-weight:600;color:{{ s.priceFg }};letter-spacing:-.025em;font-variant-numeric:tabular-nums;text-decoration:{{ s.strike }}">{{ s.price }}</span>
-                <span style="font-size:17px;color:var(--muted)">/ por mês</span>
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s2)">
+                <span style="white-space:nowrap;font-size:32px;line-height:1.1;font-weight:600;color:{{ s.priceFg }};letter-spacing:-.025em;font-variant-numeric:tabular-nums;text-decoration:{{ s.strike }}">{{ s.price }}</span>
+                <span style="white-space:nowrap;font-size:17px;color:var(--muted)">/ por mês</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:2px;padding-top:var(--s4);border-top:1px solid var(--line);line-height:1.4">
                 <span style="font-size:15px;color:{{ s.whoFg }}">{{ s.who }}</span>
