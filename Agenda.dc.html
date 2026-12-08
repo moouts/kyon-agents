@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:var(--elev-lg);
+  --elev-xl:var(--elev-xl);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="agenda" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
+        <dc-import name="Sidebar" active="agenda" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
+
+      <!-- celular: Novo agendamento na mesma linha do título (como em Pacientes), o subtítulo embaixo ocupando a largura toda -->
+      <div style="{{ cabBox }}">
+        <div style="{{ cabTit }}">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Agenda</span></span>
+          </h1>
+          <p data-tfa="" style="{{ cabSub }}margin:0;font-size:clamp(14px, 4vw, 17px);color:var(--muted);display:flex;align-items:center;gap:var(--s2);white-space:nowrap"><span>{{ subtitle }}</span><sc-if value="{{ temFuro }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="circle-alert-badge" style="--bi:url(icones/preenchido/circle-alert-badge.svg?v=2);--bd:block;--bpl:7px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ furoLabel }}</span></sc-if></p>
+        </div>
+        <button data-tfa=".45" style="{{ cabBtn }}display:inline-flex;align-items:center;gap:var(--s2);min-height:52px;padding:{{ btnPad }};border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:normal;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+          <span style="width:20px;height:20px;flex:none;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Novo agendamento
+        </button>
+      </div>
+
+      <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:{{ navGap }};min-width:0;position:relative;top:{{ navTop }}">
+          <button aria-label="Dia anterior" onClick="{{ goPrev }}" disabled="{{ prevOff }}" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:{{ prevCur }};opacity:{{ prevOp }};transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
+            <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/chevron-left.svg) center/18px 18px no-repeat;mask:url(icones/chevron-left.svg) center/18px 18px no-repeat"></span>
+          </button>
+          <button aria-label="Próximo dia" onClick="{{ goNext }}" disabled="{{ nextOff }}" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:{{ nextCur }};opacity:{{ nextOp }};transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
+            <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/chevron-right.svg) center/18px 18px no-repeat;mask:url(icones/chevron-right.svg) center/18px 18px no-repeat"></span>
+          </button>
+          <button onClick="{{ goToday }}" style="min-height:42px;padding:{{ hojePad }};border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;opacity:{{ todayOp }};transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Hoje</button>
+          <!-- celular: Dia/Semana/Mês na mesma linha das setas e do Hoje, logo depois dele -->
+          <sc-if value="{{ segAqui }}" hint-placeholder-val="{{ false }}">
+          <div style="position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill);margin-left:auto">
+            <span style="position:absolute;top:4px;left:4px;width:{{ segW }};height:38px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft),width .22s var(--e-soft)"></span>
+            <sc-for list="{{ views }}" as="v" hint-placeholder-count="3">
+              <button onClick="{{ v.onClick }}" style="position:relative;width:{{ v.w }};height:38px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ v.color }};transition:color var(--t-micro)">{{ v.label }}</button>
+            </sc-for>
+          </div>
+          </sc-if>
+          <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-left:{{ dataML }};white-space:nowrap;{{ dataLinha }}">{{ rangeLabel }}</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
+          <sc-if value="{{ showDocSelect }}" hint-placeholder-val="{{ false }}">
+            <span style="position:relative;display:block">
+              <select onChange="{{ onDocSelect }}" value="{{ docValue }}" style="min-height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+                <sc-for list="{{ docOptions }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+              </select>
+              <span style="position:absolute;right:14px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+            </span>
+          </sc-if>
+          <sc-if value="{{ segLa }}" hint-placeholder-val="{{ true }}">
+          <div style="position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill)">
+            <span style="position:absolute;top:4px;left:4px;width:{{ segW }};height:38px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft),width .22s var(--e-soft)"></span>
+            <sc-for list="{{ views }}" as="v" hint-placeholder-count="3">
+              <button onClick="{{ v.onClick }}" style="position:relative;width:{{ v.w }};height:38px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ v.color }};transition:color var(--t-micro)">{{ v.label }}</button>
+            </sc-for>
+          </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:{{ layoutCols }};gap:var(--s6);align-items:start">
+
+        <div style="min-width:0;display:flex;flex-direction:column;gap:var(--s4)">
+
+          <sc-if value="{{ mobileDocs }}" hint-placeholder-val="{{ false }}">
+            <!-- médicos num carrossel sem fim: três cópias da lista, a rolagem volta para a do meio sem salto; corta nas bordas da tela -->
+            <div data-carrossel="" style="display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px">
+              <sc-for list="{{ docChips }}" as="dc" hint-placeholder-count="15">
+                <button onClick="{{ dc.onClick }}" aria-pressed="{{ dc.on }}" aria-hidden="{{ dc.dup }}" tabindex="{{ dc.tab }}" style="flex:none;height:46px;display:inline-flex;align-items:center;gap:8px;padding:{{ dc.pad }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;white-space:nowrap;background:{{ dc.bg }};color:{{ dc.fg }};transition:background .16s">
+                  <sc-if value="{{ dc.isAll }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/users.svg) center/20px 20px no-repeat;mask:url(icones/users.svg) center/20px 20px no-repeat"></span></sc-if>
+                  <sc-if value="{{ dc.isDoc }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:.02em;background:{{ dc.avBg }};color:{{ dc.avFg }}">{{ dc.ini }}</span></sc-if>
+                  {{ dc.label }}
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
+            <div style="overflow-x:{{ gridOv }};overscroll-behavior-x:contain;scroll-snap-type:{{ gridSnap }};scrollbar-width:thin;margin:{{ gridBleed }};padding:{{ gridBleedPad }}">
+            <div data-rv=".06" style="display:grid;grid-template-columns:{{ gridCols }};grid-template-rows:auto repeat(20,56px);column-gap:var(--s2);position:relative;min-width:{{ gridMinW }}">
+              <span style="grid-column:1;grid-row:1"></span>
+              <sc-for list="{{ heads }}" as="h" hint-placeholder-count="4">
+                <div style="grid-row:1;grid-column:{{ h.col }};background:var(--surface);border-radius:var(--r-fr);padding:var(--s3) var(--s4) var(--s3) {{ h.padL }};margin-bottom:var(--s3);display:flex;align-items:center;gap:var(--s3);min-width:0">
+                  <!-- dia: a bolinha do médico (iniciais na tinta dele até chegarem as fotos) antes do nome -->
+                  <sc-if value="{{ h.hasAv }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ h.avBg }};color:{{ h.avFg }};display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1;letter-spacing:.02em">{{ h.ini }}</span></sc-if>
+                  <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0">
+                  <span style="font-size:15px;font-weight:500;color:{{ h.color }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.title }}</span>
+                  <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.meta }}</span>
+                  </span>
+                </div>
+              </sc-for>
+              <!-- coluna das horas: uma faixa branca só, do topo dos cartões dos médicos até o fim da grade, com o canto dos cartões. Gruda à esquerda
+                   quando a grade rola de lado (tablet). As horas ficam por cima, sem fundo próprio, a 12px da borda. -->
+              <span aria-hidden="true" style="grid-column:1;grid-row:1 / -1;position:sticky;left:0;z-index:1;background:var(--surface);border-radius:var(--r-fr)"></span>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="20">
+                <span style="grid-column:1;grid-row:{{ r.row }};padding-left:var(--s3);font-size:13px;color:{{ r.color }};font-variant-numeric:tabular-nums;line-height:1;transform:translateY(-6px);position:sticky;left:0;z-index:2">{{ r.label }}</span>
+                <span onDragOver="{{ r.onOver }}" onDrop="{{ r.onDrop }}" style="grid-column:2 / -1;grid-row:{{ r.row }};border-top:{{ r.line }};position:relative;z-index:{{ r.z }}"></span>
+              </sc-for>
+              <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="12">
+                <sc-if value="{{ b.isHole }}" hint-placeholder-val="{{ false }}">
+                  <div data-warn-once="" style="grid-column:{{ b.col }};grid-row:{{ b.row }};margin:3px 0;border-radius:var(--r-md);background:var(--ice-2);border:1px dashed var(--hair);pointer-events:{{ b.pe }};padding:var(--s2) var(--s3);display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;overflow:hidden;line-height:1.3">
+                    <span style="font-size:13px;line-height:1.4;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Horário furado · {{ b.time }}</span>
+                    <span style="font-size:13px;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.patient }} faltou</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ b.isAppt }}" hint-placeholder-val="{{ true }}">
+                  <button draggable="{{ b.draggable }}" onDragStart="{{ b.onDragStart }}" onDragEnd="{{ b.onDragEnd }}" onClick="{{ b.onClick }}" style="position:relative;grid-column:{{ b.col }};grid-row:{{ b.row }};margin:3px 0;border:0;border-radius:var(--r-md);background:var(--surface);pointer-events:{{ b.pe }};transform:{{ b.dragT }};z-index:{{ b.z }};padding:var(--s2) var(--s3) var(--s2) 15px;display:flex;flex-direction:column;justify-content:flex-start;gap:1px;min-width:0;overflow:hidden;text-align:left;cursor:pointer;line-height:1.3;opacity:{{ b.op }};box-shadow:{{ b.ring }};transition:box-shadow .16s,transform var(--t-micro)" style-hover="box-shadow:0 0 0 1px var(--blue)">
+                    <span style="position:absolute;left:5px;top:8px;bottom:8px;width:3px;border-radius:3px;background:{{ b.bar }}"></span>
+                    <span style="font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-decoration:{{ b.strike }}">{{ b.patient }}</span>
+                    <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ b.time }} · {{ b.type }}</span>
+                    <sc-if value="{{ b.tall }}" hint-placeholder-val="{{ false }}">
+                      <span style="margin-top:var(--s2);display:inline-flex;align-self:flex-start;align-items:center;min-height:24px;padding:2px var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ b.bdgBg }};color:{{ b.bdgFg }};white-space:nowrap;line-height:1.3">{{ b.status }}</span>
+                    </sc-if>
+                  </button>
+                </sc-if>
+              </sc-for>
+              <sc-if value="{{ showNow }}" hint-placeholder-val="{{ true }}">
+                <span style="grid-column:1;grid-row:{{ nowRow }};align-self:start;margin-top:{{ nowOffset }};transform:translateY(-50%);padding-left:var(--s3);font-size:13px;font-weight:500;color:var(--blue);font-variant-numeric:tabular-nums;z-index:3;position:sticky;left:0;background:var(--surface);line-height:1.2">{{ nowLabel }}</span>
+                <span style="grid-column:{{ nowCols }};grid-row:{{ nowRow }};align-self:start;margin-top:{{ nowOffset }};height:2px;border-radius:2px;background:var(--blue);z-index:3;pointer-events:none"></span>
+              </sc-if>
+            </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isWeekList }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:var(--s4)">
+              <sc-for list="{{ weekList }}" as="wd" hint-placeholder-count="6">
+                <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5) 0 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+                  <div style="display:flex;justify-content:space-between;gap:var(--s3);padding:0 var(--s5) var(--s2)"><span style="font-size:17px;font-weight:600;color:{{ wd.color }}">{{ wd.title }}</span><span style="font-size:13px;color:var(--muted)">{{ wd.count }}</span></div>
+                  <sc-for list="{{ wd.items }}" as="it">
+                    <div style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--s3);padding:var(--s3) var(--s5);border-top:1px solid var(--line);font-size:15px">
+                      <span style="font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ it.time }}</span>
+                      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ it.patient }} <span style="color:var(--muted)">· {{ it.type }}</span></span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isMonth }}" hint-placeholder-val="{{ false }}">
+            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:{{ monthPad }};display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:{{ monthGap }};box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+              <sc-for list="{{ weekdays }}" as="wk" hint-placeholder-count="7">
+                <span style="font-size:13px;font-weight:500;color:var(--muted);padding:0 var(--s1) var(--s2)">{{ wk }}</span>
+              </sc-for>
+              <sc-for list="{{ month }}" as="m" hint-placeholder-count="35">
+                <button onClick="{{ m.onClick }}" style="min-height:{{ cellH }};border:0;border-radius:var(--r-md);background:{{ m.bg }};padding:{{ cellPad }};display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);text-align:left;cursor:{{ m.cursor }};min-width:0;box-shadow:{{ m.ring }};transition:background .16s;--hov:{{ m.hover }}" style-hover="background:var(--hov)">
+                  <span style="font-size:15px;font-weight:{{ m.weight }};color:{{ m.color }};font-variant-numeric:tabular-nums">{{ m.day }}</span>
+                  <sc-if value="{{ m.showInfo }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ m.info }}</span>
+                    <span style="width:100%;height:4px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden;margin-top:auto"><span style="display:block;height:100%;width:{{ m.occ }};border-radius:var(--r-pill);background:var(--blue);opacity:{{ m.occOp }}"></span></span>
+                  </sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);font-size:13px;color:var(--muted)">
+            <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--ok)"></span>Confirmada</span>
+            <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--warn)"></span>Sem confirmação ou na espera</span>
+            <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--blue)"></span>Em atendimento</span>
+            <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--hair)"></span>Finalizada</span>
+            <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--danger)"></span>Cancelada</span>
+            <!-- computador: horários livres ao lado da legenda -->
+            <sc-if value="{{ freeLegenda }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:32px;padding:4px var(--s3) 4px 10px;border-radius:var(--r-sm);font-size:14px;font-weight:500;line-height:1.3;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat"></span><span><b style="font-weight:600;font-variant-numeric:tabular-nums">{{ freeCount }}</b> {{ freeLabel }}</span></span></sc-if>
+          </div>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:var(--s5);min-width:0">
+          <!-- horários livres num badge amarelo com ícone -->
+          <sc-if value="{{ freeAside }}" hint-placeholder-val="{{ false }}"><span data-rv=".1" data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:32px;padding:4px var(--s3) 4px 10px;border-radius:var(--r-sm);font-size:14px;font-weight:500;line-height:1.3;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat"></span><span><b style="font-weight:600;font-variant-numeric:tabular-nums">{{ freeCount }}</b> {{ freeLabel }}</span></span></sc-if>
+
+          <section data-rv=".14" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
+              <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Encaixes</h2>
+              <span style="font-size:13px;color:var(--muted)">{{ fitCount }}</span>
+            </div>
+            <!-- celular: horários livres logo abaixo do título Encaixes, dentro do card -->
+            <sc-if value="{{ freeCard }}" hint-placeholder-val="{{ false }}"><div style="padding:0 var(--s6) var(--s4)"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:32px;padding:4px var(--s3) 4px 10px;border-radius:var(--r-sm);font-size:14px;font-weight:500;line-height:1.3;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat"></span><span><b style="font-weight:600;font-variant-numeric:tabular-nums">{{ freeCount }}</b> {{ freeLabel }}</span></span></div></sc-if>
+            <sc-for list="{{ fits }}" as="f" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4) var(--s6);border-top:1px solid var(--line)">
+                <!-- bolinhas como na Sala de Espera: a do médico primeiro, sobrepondo de leve a do paciente (iniciais até chegarem as fotos) -->
+                <div style="display:flex;align-items:center;gap:var(--s3);min-width:0">
+                <span aria-hidden="true" style="display:flex;flex:none">
+                  <span title="{{ f.doc }}" style="position:relative;z-index:1;width:44px;height:44px;flex:none;border-radius:50%;background:{{ f.docBg }};color:{{ f.docFg }};box-shadow:0 0 0 2px var(--surface);display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ f.docIni }}</span>
+                  <span style="width:44px;height:44px;flex:none;margin-left:-12px;border-radius:50%;background:{{ f.avBg }};color:{{ f.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ f.ini }}</span>
+                </span>
+                <div style="display:flex;flex-direction:column;line-height:1.4;min-width:0">
+                  <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ f.name }}</span>
+                  <span style="font-size:15px;color:var(--text)">{{ f.want }}</span>
+                  <!-- tipo do pedido num badge colorido com ícone, antes da preferência de horário -->
+                  <span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s2);margin-top:4px;font-size:13px;color:var(--muted)"><span data-badge="" data-badge-ic="{{ f.tIc }}" style="--bi:url(icones/preenchido/{{ f.tIc }}.svg?v=2);--bd:block;--bpl:8px;display:inline-flex;align-items:center;gap:5px;flex:none;height:24px;padding:0 8px 0 var(--bpl);border-radius:var(--r-sm);font-size:12px;font-weight:600;white-space:nowrap;background:{{ f.tBg }};color:{{ f.tFg }}" style-before="content:'';display:var(--bd,none);width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/14px 14px no-repeat;mask:var(--bi) center/14px 14px no-repeat">{{ f.tipo }}</span><span>{{ f.pref }}</span></span>
+                </div>
+                </div>
+                <!-- o badge do médico vai sem ícone e com o nome inteiro; se não couber ao lado do Encaixar, desce para a linha de baixo -->
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)">
+                  <button onClick="{{ f.onFit }}" style="flex:none;white-space:nowrap;min-height:36px;padding:var(--s1) var(--s4);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:14px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Encaixar às {{ f.slot }}</button>
+                  <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;flex:none;height:28px;padding:0 10px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ f.docBg }};color:{{ f.docFg }}">{{ f.doc }}</span>
+                </div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ fitsEmpty }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:var(--s4) var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--muted)">Nenhum pedido de encaixe pendente.</p>
+            </sc-if>
+          </section>
+
+          <section data-rv=".18" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
+              <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Lista de espera</h2>
+              <span style="font-size:14px;color:var(--muted)">4 pacientes</span>
+            </div>
+            <sc-for list="{{ waitlist }}" as="wl" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:center;padding:var(--s3) var(--s6);border-top:1px solid var(--line)">
+                <!-- bolinha do paciente (iniciais numa tinta fixa por nome até chegarem as fotos) antes do nome -->
+                <div style="display:flex;align-items:center;gap:var(--s3);min-width:0">
+                  <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;background:{{ wl.avBg }};color:{{ wl.avFg }};display:grid;place-items:center;font-size:14px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ wl.ini }}</span>
+                  <div style="display:flex;flex-direction:column;line-height:1.4;min-width:0">
+                    <span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ wl.name }}</span>
+                    <!-- especialidade em texto e o convênio (ou Particular) num badge com ícone, como na Consultas -->
+                    <span style="display:flex;align-items:center;gap:var(--s2);min-width:0;margin-top:2px"><span style="font-size:13px;color:var(--muted);white-space:nowrap">{{ wl.esp }}</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:5px;min-width:0;height:24px;padding:0 8px 0 7px;border-radius:var(--r-sm);font-size:12.5px;font-weight:500;white-space:nowrap;background:color-mix(in srgb, var(--ink) 6%, transparent);color:var(--ink)"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ wl.convMask }};mask:{{ wl.convMask }}"></span><span style="overflow:hidden;text-overflow:ellipsis">{{ wl.conv }}</span></span></span>
+                  </div>
+                </div>
+                <span style="font-size:14px;color:{{ wl.sinceFg }};white-space:nowrap">{{ wl.since }}</span>
+              </div>
+            </sc-for>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const DOCS = [
+  { name: 'Dra. Helena Prado', spec: 'Cardiologia', room: 'Sala 1' },
+  { name: 'Dr. Paulo Arantes', spec: 'Clínica médica', room: 'Sala 2' },
+  { name: 'Dra. Camila Rocha', spec: 'Endocrinologia', room: 'Sala 3' },
+  { name: 'Dr. Ricardo Tanaka', spec: 'Ortopedia', room: 'Sala 4' }
+];
+const BAR = { ok: 'var(--ok)', warn: 'var(--warn)', off: 'var(--danger)', new: 'var(--blue)', done: 'var(--hair)' };
+const BDG = { ok: ['var(--ok-bg)','var(--ok-text)','Confirmada'], warn: ['var(--warn-bg)','var(--warn)','Sem confirmação'], wait: ['var(--warn-bg)','var(--warn)','Na sala de espera'], off: ['var(--danger-bg)','var(--danger-text)','Cancelada'], new: ['var(--new-bg)','var(--blue-h)','Em atendimento'], done: ['var(--ice)','var(--muted)','Finalizada'] };
+// [doc, start, slots, patient, type, state]
+const DAY = [
+  [0,'08:00',1,'Rafael Mendes','Retorno','done'],[0,'08:30',1,'Ana Beatriz Lopes','Primeira consulta','done'],[0,'09:00',2,'Antônio Carlos Ribeiro','ECG e consulta','new'],[0,'10:00',1,'Joana Pires','Retorno','ok'],[0,'11:00',1,'Juliana Siqueira','Primeira consulta','warn'],[0,'14:00',2,'Ricardo Almeida','Teste ergométrico','ok'],[0,'16:00',1,'Sandra Melo','Retorno','ok'],
+  [1,'08:00',1,'Luciana Ferraz','Primeira consulta','done'],[1,'08:30',1,'Eduardo Lacerda','Retorno','hole'],[1,'09:00',1,'Carlos Eduardo Pinto','Retorno','done'],[1,'09:30',1,'Vera Lúcia Campos','Primeira consulta','new'],[1,'10:30',1,'Thiago Moreira','Retorno','ok'],[1,'11:30',1,'Lúcia Helena Prates','Retorno','off'],[1,'15:00',2,'Mário Sérgio Dias','Check-up','ok'],
+  [2,'08:30',1,'Priscila Andrade','Retorno','done'],[2,'09:30',1,'Beatriz Nogueira','Teleconsulta','wait'],[2,'10:30',2,'Renata Vasconcelos','Primeira consulta','ok'],[2,'13:30',1,'Fernanda Moura Lima','Check-up','ok'],[2,'14:00',1,'Gabriel Costa','Retorno','warn'],[2,'17:00',1,'Larissa Mota','Retorno','ok'],
+  [3,'08:00',2,'Henrique Batista','Infiltração','done'],[3,'10:00',1,'Marcos Vinícius Teixeira','Retorno','ok'],[3,'11:00',1,'Pedro Lucas Ramos','Primeira consulta','ok'],[3,'14:30',1,'Natália Freitas','Retorno','warn'],[3,'16:30',2,'Osvaldo Cunha','Primeira consulta','ok']
+];
+// tipo do pedido de encaixe: badge colorido com ícone cheio antes da preferência de horário
+const TIPO_ENC = [
+  { tipo: 'Primeira consulta', tIc: 'user-plus', tBg: 'var(--tinta-verde-bg)', tFg: 'var(--tinta-verde-fg)' },
+  { tipo: 'Retorno', tIc: 'calendar-sync', tBg: 'var(--tinta-roxo-bg)', tFg: 'var(--tinta-roxo-fg)' },
+  { tipo: 'Avaliação', tIc: 'stethoscope', tBg: 'var(--tinta-azul-bg)', tFg: 'var(--tinta-azul-fg)' }
+];
+const FITS = [
+  { name: 'Patrícia Gomes', want: 'Primeira consulta com cardiologia', pref: 'Pediu pelo WhatsApp há 12 min · prefere tarde', doc: 0, slot: '15:00', type: 'Encaixe', tipo: 0 },
+  { name: 'Gustavo Henrique Alves', want: 'Retorno para mostrar exames', pref: 'Qualquer horário hoje', doc: 1, slot: '13:00', type: 'Encaixe · retorno', tipo: 1 },
+  { name: 'Sônia Regina Batista', want: 'Avaliação de tireoide', pref: 'Depois das 15h', doc: 2, slot: '15:30', type: 'Encaixe', tipo: 2 }
+];
+const WAIT = [
+  ['Roberto Farias','Cardiologia · Unimed Nacional','há 9 dias',true],
+  ['Aline Castro','Endocrinologia · Particular','há 6 dias',true],
+  ['Paulo Sérgio Viana','Ortopedia · SulAmérica','há 3 dias',false],
+  ['Helena Antunes','Clínica médica · Bradesco Saúde','ontem',false]
+];
+const WEEK = [['Seg','16'],['Ter','17'],['Qua','18'],['Qui','19'],['Sex','20'],['Sáb','21']];
+const WEEK_LONG = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const HOJE = 4; // sexta, 20/11 (índice em WEEK)
+// agora: 09:32 → o primeiro horário que ainda não começou é 10:00 (índice 4 da grade)
+const NOW_MIN = 92, NOW_IDX = Math.ceil(NOW_MIN / 30);
+const POOL = ['Rafael Mendes','Joana Pires','Ricardo Almeida','Sandra Melo','Clara Bittencourt','Otávio Rezende','Marina Coelho','Wagner Lima','Débora Fontes','Igor Sampaio','Tereza Gouveia','Fábio Nunes','Lívia Carvalho','Roberta Paiva'];
+const TYPES = ['Retorno','Primeira consulta','ECG e consulta','Retorno','Teste ergométrico'];
+const toIdx = t => { const [h, m] = t.split(':').map(Number); return (h - 8) * 2 + (m >= 30 ? 1 : 0); };
+const toTime = i => `${String(8 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`;
+
+// semana do médico: a sexta (hoje) vem da mesma fonte da visão Dia (DAY + encaixes); os outros dias são gerados
+function weekAppts(doc, day = DAY) {
+  const out = [];
+  WEEK.forEach((d, di) => {
+    if (di === HOJE) { day.filter(a => a[0] === doc).forEach(a => out.push([di, a[1], a[2], a[3], a[4], a[5]])); return; }
+    const pattern = di === 5 ? [0, 1, 2, 4, 5] : [0, 1, 2, 3, 5, 6, 8, 12, 13, 14, 16, 17].filter((_, k) => (k + di + doc) % 4 !== 0);
+    pattern.forEach((s, k) => {
+      const past = di < 4 || (di === 4 && s < 3);
+      const state = past ? 'done' : (di === 4 && s === 3 ? 'new' : (k + di) % 5 === 0 ? 'warn' : 'ok');
+      out.push([di, toTime(s), 1, POOL[(k * 3 + di * 5 + doc) % POOL.length], TYPES[(k + di) % TYPES.length], state]);
+    });
+  });
+  return out;
+}
+// consultas de um dia da semana para os 4 médicos, no formato de DAY: [doc, start, slots, patient, type, state]
+const dayAppts = (di, day = DAY) => di === HOJE ? day : [0, 1, 2, 3].flatMap(doc => weekAppts(doc).filter(a => a[0] === di).map(a => [doc, a[1], a[2], a[3], a[4], a[5]]));
+// chave estável por consulta (dia, médico, horário original, paciente): não depende da posição na lista
+const iniciais = n => { const p = n.split(' ').filter(x => x.length > 2 || /^[A-ZÀ-Ú]/.test(x)); return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1] : '')[0] || '')).toUpperCase(); };
+const AV = [['var(--tinta-azul-bg)', 'var(--tinta-azul-fg)'], ['var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'], ['var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'], ['var(--tinta-laranja-bg)', 'var(--tinta-laranja-fg)'], ['var(--tinta-rosa-bg)', 'var(--tinta-rosa-fg)'], ['var(--tinta-ceu-bg)', 'var(--tinta-ceu-fg)']];
+const corAvatar = n => AV[[...n].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
+const apptKey = (di, doc, a) => `${di}-${doc}-${a[1]}-${a[3]}`;
+const noShow = a => a[5] !== 'hole';
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: 'dia', doc: 0, todos: false, dia: HOJE, added: [], fitsDone: [], selected: null };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    // carrossel dos médicos: três cópias; ao chegar perto de uma ponta volta uma cópia inteira, sem salto visível
+    this.onCarrossel = e => { const el = e.target; if (el && el.matches && el.matches('[data-carrossel]')) this.loopCarrossel(el); };
+    document.addEventListener('scroll', this.onCarrossel, true);
+    this.initCarrossel();
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+  }
+  // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
+  componentDidUpdate() { this.syncMenu(this.state.menuOpen); this.initCarrossel(); }
+  periodo(el) { const n = el.children.length / 3; return n >= 1 ? el.children[n].offsetLeft - el.children[0].offsetLeft : 0; }
+  initCarrossel() {
+    const el = document.querySelector('[data-carrossel]');
+    if (!el || el.__pronto) return;
+    const p = this.periodo(el);
+    if (!p) return;
+    el.__pronto = true;
+    el.scrollLeft = p - 20;   // a cópia do meio começa alinhada ao conteúdo (20px da borda)
+  }
+  loopCarrossel(el) {
+    const p = this.periodo(el);
+    if (!p) return;
+    if (el.scrollLeft < p * .5) el.scrollLeft += p;
+    else if (el.scrollLeft > p * 1.5) el.scrollLeft -= p;
+  }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); document.removeEventListener('scroll', this.onCarrossel, true); document.documentElement.style.overflow = document.body.style.overflow = '';
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+  }
+  block(col, [_, start, slots, patient, type, state], key, min, max) {
+    const moved = this.state.moved || {};
+    const i = moved[key] ?? toIdx(start);
+    const drag = this.state.drag;
+    const isDrag = drag && drag.key === key;
+    const isHole = state === 'hole';
+    const b = BDG[state] || BDG.ok;
+    const sel = this.state.selected === key;
+    return {
+      isHole, isAppt: !isHole, col: String(col), row: `${i + 2} / span ${slots}`,
+      time: moved[key] != null ? toTime(i) : start, patient, type, tall: slots > 1, status: b[2], bdgBg: b[0], bdgFg: b[1],
+      bar: BAR[state === 'wait' ? 'warn' : state] || BAR.ok,
+      op: state === 'done' ? .72 : 1, strike: state === 'off' ? 'line-through' : 'none',
+      ring: isDrag ? 'var(--elev-lg)' : sel ? '0 0 0 2px var(--blue)' : 'none',
+      // arrastar para remarcar: o bloco reduz e ganha sombra; o destino mostra uma linha de 2px
+      // finalizada e cancelada não se remarcam
+      draggable: state !== 'done' && state !== 'off' ? 'true' : 'false', dragT: isDrag ? 'scale(.98)' : 'none', z: isDrag ? '4' : 'auto',
+      pe: drag && !isDrag ? 'none' : 'auto',
+      onDragStart: e => { if (state === 'done' || state === 'off') { e.preventDefault(); return; } try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', key); } catch (x) {} this.setState({ drag: { key, slots, col, min, max }, over: null }); },
+      onDragEnd: () => this.setState({ drag: null, over: null }),
+      onClick: () => this.setState(s => ({ selected: s.selected === key ? null : key }))
+    };
+  }
+  renderVals() {
+    const { w, menuOpen, view, doc, dia, added, fitsDone } = this.state;
+    const isMobile = w < 768;
+    // Todos (só no celular): os quatro médicos na grade com rolagem lateral, e a semana de todos na lista
+    const todosOn = isMobile && this.state.todos;
+    const mobAll = todosOn && view === 'dia';
+    const sideRight = w >= 1440;
+    const tabletDay = !isMobile && w < 1280 && view === 'dia';
+    const grid = view === 'dia' || (view === 'semana' && !isMobile);
+    const day = DAY.concat(added);
+    // primeiro horário remarcável de cada dia: dias passados nenhum, hoje a partir de 10:00, amanhã todos
+    const minFor = di => di < HOJE ? 99 : di === HOJE ? NOW_IDX : 0;
+    // fim do expediente na grade (Configuração da Agenda): sábado até 12:00, demais dias até 18:00
+    const maxFor = di => di === 5 ? toIdx('12:00') : 20;
+    let heads, items, nCols;
+    if (view === 'dia') {
+      const docs = isMobile && !todosOn ? [doc] : [0, 1, 2, 3];
+      const today = dayAppts(dia, day);
+      nCols = docs.length;
+      heads = docs.map((d, k) => ({ col: String(k + 2), title: DOCS[d].name, color: 'var(--ink)', hasAv: true, padL: 'var(--s3)', ini: iniciais(DOCS[d].name.replace(/^Dra?\.\s*/, '')), avBg: AV[d][0], avFg: AV[d][1], meta: `${DOCS[d].spec}, ${DOCS[d].room} · ${today.filter(a => a[0] === d && noShow(a)).length} consultas` }));
+      items = today.filter(a => docs.includes(a[0])).map(a => ({ col: docs.indexOf(a[0]) + 2, a, key: apptKey(dia, a[0], a), min: minFor(dia), max: maxFor(dia) }));
+    } else {
+      nCols = 6;
+      const wa = weekAppts(doc, day);
+      heads = WEEK.map(([d, n], k) => ({ col: String(k + 2), title: `${d} ${n}`, hasAv: false, padL: 'var(--s4)', color: k === HOJE ? 'var(--blue)' : 'var(--ink)', meta: `${wa.filter(a => a[0] === k && noShow(a)).length} consultas` }));
+      items = wa.map(a => ({ col: a[0] + 2, a, key: apptKey(a[0], doc, a), min: minFor(a[0]), max: maxFor(a[0]) }));
+    }
+    const blocks = items.map(({ col, a, key, min, max }) => this.block(col, a, key, min, max));
+    // remarcar só para intervalo livre na mesma coluna e que ainda não passou
+    const movedNow = this.state.moved || {};
+    const occ = items.map(({ col, a, key }) => ({ col, key, i: movedNow[key] ?? toIdx(a[1]), n: a[2] }));
+    const fits = (d, i) => { const t = Math.min(i, 20 - d.slots); return t >= d.min && t + d.slots <= d.max && !occ.some(o => o.col === d.col && o.key !== d.key && o.i < t + d.slots && t < o.i + o.n) ? t : -1; };
+    const { drag, over } = this.state;
+    const rows = Array.from({ length: 20 }, (_, i) => ({ row: String(i + 2), label: i % 2 ? '' : toTime(i), color: 'var(--muted)', z: drag ? '3' : 'auto', // fio cinza em cada horário: cheio na hora, tracejado e mais leve na meia hora
+      line: drag && over === i ? '2px solid var(--blue)' : i % 2 ? '1px dashed color-mix(in srgb, var(--hair) 70%, transparent)' : '1px solid var(--hair)', onOver: e => { const d = this.state.drag; if (!d) return; if (fits(d, i) < 0) { try { e.dataTransfer.dropEffect = 'none'; } catch (x) {} if (this.state.over !== null) this.setState({ over: null }); return; } e.preventDefault(); if (this.state.over !== i) this.setState({ over: i }); }, onDrop: e => { e.preventDefault(); const d = this.state.drag; if (!d) return; const t = fits(d, i); if (t < 0) return this.setState({ drag: null, over: null }); this.setState(st => ({ moved: { ...(st.moved || {}), [d.key]: t }, drag: null, over: null })); } }));
+    // now: 09:32
+    const nowMin = 92;
+    const nowRow = Math.floor(nowMin / 30) + 2;
+    const nowOffset = ((nowMin % 30) / 30 * 56).toFixed(1) + 'px';
+    // horários livres hoje à tarde (13:00–18:00, meias horas da grade) nos 4 médicos, com encaixes e remarcações
+    const busy = new Set();
+    day.filter(a => a[5] !== 'hole' && a[5] !== 'off').forEach(a => { const i0 = movedNow[apptKey(HOJE, a[0], a)] ?? toIdx(a[1]); for (let j = i0; j < i0 + a[2]; j++) busy.add(a[0] + ':' + j); });
+    const free = [0, 1, 2, 3].reduce((n, d) => n + Array.from({ length: 10 }, (_, j) => j + 10).filter(j => !busy.has(d + ':' + j)).length, 0);
+    // contagens do dia saem da própria grade
+    const shown = dayAppts(dia, day), nAppts = shown.filter(noShow).length, nHoles = shown.length - nAppts;
+    const weekCount = di => [0, 1, 2, 3].reduce((n, d) => n + weekAppts(d, day).filter(a => a[0] === di && noShow(a)).length, 0);
+    const views = [['dia','Dia'],['semana','Semana'],['mes','Mês']], SEG_W = isMobile ? [50, 74, 52] : [72, 88, 72];   // celular: mais estreito para caber ao lado do Hoje
+    const vi = views.findIndex(v => v[0] === view);
+    const pend = FITS.map((f, k) => ({ ...f, k })).filter(f => !fitsDone.includes(f.k));
+    // month: Nov 2026 starts Sunday
+    const month = Array.from({ length: 35 }, (_, i) => {
+      const dnum = i + 1;
+      const inMonth = dnum <= 30;
+      const sunday = i % 7 === 0;
+      const isToday = dnum === 20;
+      const past = dnum < 20;
+      // semana de 16 a 21 vem da mesma fonte das visões Dia e Semana; o resto do mês é estimado
+      const inWeek = dnum >= 16 && dnum <= 21;
+      const count = inMonth && !sunday ? (inWeek ? weekCount(dnum - 16) : i % 7 === 6 ? 14 : 30 + ((dnum * 7) % 11)) : 0;
+      const occ = inMonth && !sunday ? Math.min(100, Math.round(count / (i % 7 === 6 ? 16 : 44) * 100)) : 0;
+      return {
+        count, day: inMonth ? String(dnum) : '', showInfo: inMonth && !sunday && !isMobile,
+        info: `${count} consultas`, occ: occ + '%', occOp: past ? .4 : 1,
+        bg: inMonth ? (sunday ? 'var(--surface)' : 'var(--ice)') : 'var(--surface)', hover: inWeek ? 'var(--ice-2)' : inMonth && !sunday ? 'var(--ice)' : 'var(--surface)',
+        color: isToday ? 'var(--blue)' : inMonth && !sunday ? 'var(--ink)' : 'var(--muted)', weight: isToday ? 600 : 500,
+        // só os dias com agenda carregada (16 a 21) abrem a visão Dia
+        ring: isToday ? 'inset 0 0 0 2px var(--blue)' : 'none', cursor: inWeek ? 'pointer' : 'default',
+        onClick: () => inWeek && this.setState({ view: 'dia', dia: dnum - 16 })
+      };
+    });
+    const wa = (todosOn ? [0, 1, 2, 3].flatMap(d => weekAppts(d, day).map(a => a.concat(d))).sort((x, y) => x[0] - y[0] || x[1].localeCompare(y[1])) : weekAppts(doc, day)).filter(noShow);
+    const monthTotal = month.reduce((n, m) => n + m.count, 0);
+    // navegação: na visão Dia anda pelos dias da semana carregada (16 a 21); semana e mês só têm a atual
+    const canPrev = view === 'dia' && dia > 0, canNext = view === 'dia' && dia < WEEK.length - 1;
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
+      collapsed: !!this.props.collapsed,
+      // cabeçalho no meio do vão entre o topo e as setas: 24px de respiro + ~7px de entrelinha do título em cima, 24 + 8px embaixo
+      headGap: isMobile ? '0' : 'var(--s2)',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      cabBox: (isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s3);row-gap:var(--s2)' : 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)') + `;margin-bottom:${isMobile ? '0' : 'var(--s2)'}`,
+      cabTit: isMobile ? 'display:contents' : 'display:flex;flex-direction:column;gap:var(--s2)',
+      cabSub: isMobile ? 'grid-column:1 / -1;position:relative;top:6px;justify-content:space-between;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;white-space:nowrap;' : 'position:relative;top:-6px;',  // a partir de 768px o Novo agendamento sobe 6px, só ele (o layout não se mexe)
+       btnPad: isMobile ? 'var(--s2) 18px' : 'var(--s2) 26px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      // horário furado vai num badge ao lado, sem o ponto separador, tudo numa linha
+      temFuro: view === 'dia' && nHoles > 0, furoLabel: `${nHoles} ${nHoles === 1 ? 'horário furado' : 'horários furados'}`,
+      subtitle: view === 'dia' ? `${nAppts} consultas em 4 salas` : view === 'semana' ? `${todosOn ? 'Todos os médicos' : DOCS[doc].name} · ${wa.length} consultas na semana` : `Novembro de 2026 · ${monthTotal.toLocaleString('pt-BR')} consultas marcadas`,
+      // celular: a data desce para a linha de baixo, inteira e sem recuo (antes passava da borda e era cortada)
+      segAqui: isMobile, segLa: !isMobile, navGap: isMobile ? '4px' : 'var(--s2)', navTop: isMobile ? '12px' : '0', hojePad: isMobile ? 'var(--s2) 10px' : 'var(--s2) var(--s5)',
+      dataML: isMobile ? '0' : 'var(--s2)', dataLinha: isMobile ? 'flex-basis:100%;margin-top:var(--s3)' : '',
+      rangeLabel: view === 'dia' ? `${WEEK_LONG[dia]}, ${WEEK[dia][1]} de novembro` : view === 'semana' ? '16 a 21 de novembro' : 'Novembro de 2026',
+      prevOff: !canPrev, nextOff: !canNext, prevOp: canPrev ? '1' : '.4', nextOp: canNext ? '1' : '.4', prevCur: canPrev ? 'pointer' : 'default', nextCur: canNext ? 'pointer' : 'default',
+      todayOp: view === 'dia' && dia === HOJE ? '.4' : '1',
+      goPrev: () => canPrev && this.setState({ dia: dia - 1, selected: null }), goNext: () => canNext && this.setState({ dia: dia + 1, selected: null }),
+      goToday: () => this.setState({ view: 'dia', dia: HOJE, selected: null }),
+      // Dia e Mês mais estreitos que Semana; a pílula acesa acompanha a largura e a posição de cada um
+      views: views.map(([k, label], i) => ({ label, w: SEG_W[i] + 'px', color: i === vi ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ view: k }) })),
+      segW: SEG_W[vi] + 'px',
+      segX: `translateX(${SEG_W.slice(0, vi).reduce((a, b) => a + b, 0)}px)`,
+      showDocSelect: view === 'semana' && !isMobile,
+      docValue: String(doc),
+      docOptions: DOCS.map((d, i) => ({ value: String(i), label: d.name })),
+      onDocSelect: e => this.setState({ doc: +e.target.value }),
+      mobileDocs: isMobile && view !== 'mes',
+      docChips: [0, 1, 2].flatMap(c => [{ all: true }].concat(DOCS.map((d, i) => ({ i, d }))).map(o => {
+        const on = o.all ? todosOn : !todosOn && o.i === doc, nome = o.all ? 'Todos' : o.d.name.replace(/^Dra?\. /, ''), [avBg, avFg] = o.all ? ['', ''] : corAvatar(nome);
+        return { label: nome, isAll: !!o.all, isDoc: !o.all, ini: o.all ? '' : iniciais(nome), avBg: on ? 'var(--surface)' : avBg, avFg, pad: o.all ? '0 18px 0 16px' : '0 18px 0 6px', on: String(on), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1',
+          bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', onClick: () => this.setState(o.all ? { todos: true } : { todos: false, doc: o.i }) };
+      })),
+      layoutCols: sideRight ? 'minmax(0,1fr) 340px' : 'minmax(0,1fr)',
+      isGrid: grid, isWeekList: view === 'semana' && isMobile, isMonth: view === 'mes',
+      // tablet: três médicos por vez, com rolagem lateral só dentro do calendário
+      gridCols: mobAll ? `56px repeat(4, calc((100% - 56px - 8px) * .8))` : tabletDay ? `56px repeat(${nCols}, calc((100% - 56px - 16px) / 3))` : `56px repeat(${nCols}, minmax(0,1fr))`,
+      gridOv: tabletDay || mobAll ? 'auto' : 'visible', gridSnap: tabletDay || mobAll ? 'x proximity' : 'none', gridMinW: '0', gridBleed: '0', gridBleedPad: '0',
+      heads, rows, blocks,
+      showNow: view === 'dia' && dia === HOJE,
+      nowRow: String(nowRow), nowOffset, nowLabel: '09:32', nowCols: '2 / -1',
+      weekList: WEEK.map(([d, n], k) => ({ title: `${d}, ${n} de novembro`, color: k === HOJE ? 'var(--blue)' : 'var(--ink)', count: `${wa.filter(a => a[0] === k).length} consultas`, items: wa.filter(a => a[0] === k).map(a => ({ time: a[1], patient: a[3], type: a.length > 6 ? `${a[4]} · ${DOCS[a[6]].name}` : a[4] })) })),
+      weekdays: isMobile ? ['D','S','T','Q','Q','S','S'] : ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],
+      month, cellH: isMobile ? '48px' : '104px', cellPad: isMobile ? '8px' : '12px', monthPad: isMobile ? '12px' : '20px', monthGap: isMobile ? '4px' : '8px',
+      freeCount: String(free),
+      freeLabel: 'horários livres hoje à tarde',
+      // no computador o badge sobe para a linha da legenda, ao lado de Cancelada
+      freeLegenda: w >= 1024, freeAside: w >= 768 && w < 1024, freeCard: w < 768,
+      fitCount: `${pend.length} ${pend.length === 1 ? 'pedido' : 'pedidos'}`,
+      fits: pend.map(f => ({ name: f.name, want: f.want, pref: f.pref, ...TIPO_ENC[f.tipo || 0], slot: f.slot, doc: DOCS[f.doc].name, docBg: AV[f.doc][0], docFg: AV[f.doc][1], docIni: iniciais(DOCS[f.doc].name.replace(/^Dra?\.\s*/, '')), ini: iniciais(f.name), avBg: corAvatar(f.name)[0], avFg: corAvatar(f.name)[1], onFit: () => this.setState(s => ({ fitsDone: s.fitsDone.concat(f.k), added: s.added.concat([[f.doc, f.slot, 1, f.name, f.type, 'ok']]), view: 'dia', dia: HOJE })) })),
+      fitsEmpty: pend.length === 0,
+      waitlist: WAIT.map(([name, meta, since, old]) => ({ name, meta, since, esp: meta.split(' · ')[0], conv: meta.split(' · ')[1] || '', convMask: 'url(icones/preenchido/' + (meta.split(' · ')[1] === 'Particular' ? 'carteira' : 'building-2') + '.svg?v=2) center/14px 14px no-repeat', ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], sinceFg: old ? 'var(--warn)' : 'var(--muted)' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

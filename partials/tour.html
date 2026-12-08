@@ -1,0 +1,64 @@
+<!-- Kyon Med · marcação do tour guiado. Lida por js/tour.js; nada aqui roda sozinho.
+     Estilo inline com os tokens de css/app-base.css. Os data-t marcam onde o JS escreve.
+     Sem anel no alvo: quem separa é o véu (.62) e a elevação --elev-lg do próprio alvo. Movimento todo no JS. -->
+<template id="kyon-tour">
+  <!-- hover dos botões: o JS leva este <style> para o <head>. O fundo de repouso fica inline (vale mesmo com o JS antigo em cache);
+       o :hover vence com !important. Azul escurece para --blue-h, como nos botões azuis das telas; Voltar vai a --ice-2;
+       os sem fundo ganham pílula cinza --ice, com 16px de respiro lateral. Pular (canto esquerdo do balão) recua 12px para o texto ficar onde estava;
+       o secundário do cartão não recua (encostaria no azul): fica 12px depois dele (8px + o espaço entre os botões) e tem a altura do azul, 52px. -->
+  <style data-t="estilo">
+    [data-kyon-tour] button{transition:background-color var(--t-micro),color var(--t-micro)}
+    [data-kyon-tour] [data-t="pular"]{border-radius:var(--r-pill);padding-left:var(--s5)!important;padding-right:var(--s5)!important;margin-left:calc(-1 * var(--s3))}
+    [data-kyon-tour] [data-t="c-secundario"]{border-radius:var(--r-pill);padding-left:var(--s6)!important;padding-right:var(--s6)!important}
+    [data-kyon-tour] [data-t="c-secundario"]{min-height:52px!important;margin-left:var(--s1)}
+    /* no boas-vindas o "Agora não" é um pouco mais estreito que o "Fechar" da conclusão */
+    [data-kyon-tour][data-tipo="abertura"] [data-t="c-secundario"]{padding-left:var(--s5)!important;padding-right:var(--s5)!important}
+    html:not([data-kt-teclado]) [data-kyon-tour] button:focus-visible{box-shadow:none}
+    [data-kyon-tour] .kt-gira{transform-origin:14px 14px;animation:kt-gira 1.3s linear infinite}
+    @keyframes kt-gira{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){[data-kyon-tour] .kt-gira{animation:none}}
+    /* Voltar a 4px do Próximo (desfaz parte do gap da linha) e um pouco mais largo */
+    [data-kyon-tour] [data-t="voltar"]{padding-left:var(--s5)!important;padding-right:var(--s5)!important;margin-right:calc(var(--s1) - var(--s2))}
+    /* mesma linha de base de caixa: o azul (16px) e o cinza (15px) ficam com topo e base iguais */
+    [data-kyon-tour] [data-t="c-primario"],[data-kyon-tour] [data-t="c-secundario"]{vertical-align:bottom}
+    @media (hover:hover){
+      [data-kyon-tour] [data-t="proximo"]:hover,[data-kyon-tour] [data-t="c-primario"]:hover{background:var(--blue-h)!important}
+      [data-kyon-tour] [data-t="voltar"]:hover{background:var(--ice-2)!important}
+      [data-kyon-tour] [data-t="pular"]:hover,[data-kyon-tour] [data-t="c-secundario"]:hover{background:var(--ice)!important;color:var(--ink)!important}
+    }
+  </style>
+  <div data-t="veu" aria-hidden="true" style="position:fixed;inset:0;z-index:1000;background:rgba(17,19,21,.62)"></div>
+
+  <div data-t="balao" role="dialog" aria-modal="true" aria-labelledby="kt-titulo" aria-describedby="kt-frase" tabindex="-1"
+       style="position:fixed;left:0;top:0;z-index:1002;width:328px;max-width:calc(100vw - 32px);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:var(--s5) var(--s5) 0 calc(var(--s5) + 8px);display:flex;flex-direction:column;outline:0">
+    <span data-t="seta" aria-hidden="true" style="position:absolute;left:0;top:0;width:16px;height:16px;background:var(--surface);border-radius:3px;transform:rotate(45deg)"></span>
+    <span data-t="contador" style="position:absolute;top:var(--s5);right:var(--s5);font-size:var(--fs-cap);line-height:20px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums"></span>
+    <div data-t="miolo" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)">
+      <img data-t="b-ilu" src="" alt="" aria-hidden="true" width="48" height="48" style="display:block;width:48px;height:48px;margin-bottom:6px">
+      <h2 id="kt-titulo" data-t="titulo" style="margin:0;font-size:var(--fs-card);line-height:1.3;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty"></h2>
+      <p id="kt-frase" data-t="frase" style="margin:0;font-size:var(--fs-body);line-height:1.5;color:var(--text);text-wrap:pretty"></p>
+    </div>
+    <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding:var(--s4) 0 var(--s3)">
+      <button type="button" data-t="pular" style="min-height:44px;padding:var(--s2) var(--s1);margin-right:auto;border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;line-height:1.25;cursor:pointer">Pular</button>
+      <button type="button" data-t="voltar" style="min-height:44px;padding:var(--s2) var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;line-height:1.25;cursor:pointer">Voltar</button>
+      <button type="button" data-t="proximo" style="min-height:44px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;line-height:1.25;cursor:pointer">Próximo</button>
+    </div>
+    <span aria-hidden="true" style="position:relative;display:block;height:3px;margin-bottom:var(--s4);background:var(--ice-2);border-radius:var(--r-pill);overflow:hidden">
+      <span data-t="barra" style="display:block;height:100%;background:var(--blue);border-radius:var(--r-pill);transform-origin:left;transform:scaleX(0);transition:transform .3s var(--e-soft)"></span>
+    </span>
+  </div>
+
+  <div data-t="cartao" role="dialog" aria-modal="true" aria-labelledby="kt-c-titulo" aria-describedby="kt-c-frase" tabindex="-1"
+       style="position:fixed;left:50%;top:50%;z-index:1002;width:420px;max-width:calc(100vw - 32px);transform:translate(-50%,-50%);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);outline:0">
+    <span data-t="c-ilu" style="position:relative;display:block;width:64px;height:64px;flex:none;margin-bottom:6px">
+      <img data-t="c-ilu-img" src="" alt="" aria-hidden="true" width="64" height="64" style="display:block;width:64px;height:64px">
+      <svg data-t="check" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" style="position:absolute;right:-6px;bottom:-6px;display:none"><circle cx="14" cy="14" r="13" fill="var(--ok-bg)" stroke="var(--surface)" stroke-width="2"/><path data-t="traco" pathLength="1" stroke-dasharray="1" d="M8.5 14.5l3.8 3.8L19.5 10.5" stroke="var(--ok)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <!-- conclusão que leva a conectar o WhatsApp: ícone normal do WhatsApp (icones/whatsapp.png em máscara) no fundo da ilustração (sem o círculo branco) e selo amarelo girando, "aguardando conectar" -->
+      <span data-t="c-glifo" aria-hidden="true" style="position:absolute;left:3px;top:3px;width:58px;height:58px;border-radius:16px;background:var(--ice-2);display:none"><span style="position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;background:var(--blue);-webkit-mask:url(icones/whatsapp.png) center/34px 34px no-repeat;mask:url(icones/whatsapp.png) center/34px 34px no-repeat"></span></span>
+      <svg data-t="aguarda" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" style="position:absolute;right:-6px;bottom:-6px;display:none"><circle cx="14" cy="14" r="13" fill="var(--warn-bg)" stroke="var(--surface)" stroke-width="2"/><circle cx="14" cy="14" r="6" stroke="var(--warn)" stroke-opacity=".25" stroke-width="2.2"/><path class="kt-gira" d="M14 8a6 6 0 0 1 6 6" stroke="var(--warn)" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </span>
+    <h2 id="kt-c-titulo" data-t="c-titulo" style="margin:12px 0 0;font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance;white-space:pre-line"></h2>
+    <p id="kt-c-frase" data-t="c-frase" style="margin:6px 0 6px;font-size:var(--fs-body);color:var(--text);text-wrap:pretty"></p>
+    <button type="button" data-t="c-primario" style="margin-top:var(--s3);min-height:52px;padding:var(--s2) var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;line-height:1.25;cursor:pointer"></button><!-- colados: sem o espaço da quebra de linha, o cinza encosta no azul --><button type="button" data-t="c-secundario" style="min-height:44px;padding:var(--s2) var(--s1);border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;line-height:1.25;cursor:pointer"></button>
+  </div>
+</template>

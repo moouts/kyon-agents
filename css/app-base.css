@@ -1,0 +1,574 @@
+/* Kyon Med · app-base.css
+   Fonte única dos tokens e do reset. Carregar antes de app-responsive.css e app-platform.css.
+   As telas são Design Components com estilo inline: aqui ficam só tokens, reset e foco.
+   Componente (botão, card, badge) continua inline em cada tela, lendo estes tokens.
+   Tema: js/tema.js no <head> aplica data-theme antes de pintar. */
+
+:root,[data-kyon-tour],[data-sempre-claro]{
+  --sub:#6B7189; --muted-2:#6B7189; --agora:#9A9FB3; --agora-fio:#E0E3E9; --hover-linha:color-mix(in oklab, var(--ice) 62%, var(--surface)); --link-h:var(--blue-h); --pin-fixo-op:.64;
+  /* marca */
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  /* neutros */
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --vidro-bg:rgba(255,255,255,.4); --vidro-solido:rgba(255,255,255,.96); --vidro-blur:blur(20px) saturate(1.8); --vidro-blur-fechado:blur(36px) saturate(1.8); --vidro-bg-barra:rgba(255,255,255,.26); --vidro-bg-barra-aberta:rgba(255,255,255,.18); --vidro-bg-forte:rgba(255,255,255,.72); --vidro-video-bg:rgba(255,255,255,.6); --vidro-video-in:rgba(255,255,255,.42); --vidro-video-btn:rgba(22,34,74,.07); --vidro-video-btn-h:rgba(22,34,74,.13); --vidro-video-fio:rgba(22,34,74,.09); --vidro-video-muted:#4A5068; --vidro-video-ativo-bg:rgba(0,100,255,.13); --vidro-video-ativo-fg:#0042AD; --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.65); --vidro-fio-topo:inset 0 .5px 0 rgba(255,255,255,.65); --vidro-borda:0 0 0 1px rgba(22,34,74,.06); --vidro-sombra:0 8px 32px rgba(22,34,74,.065); --vidro-sombra-barra:0 8px 32px rgba(22,34,74,.05); --sb-hover:rgba(22,34,74,.06); --sb-atual:rgba(0,100,255,.12); --ink-h:color-mix(in oklab, var(--ink) 70%, var(--muted)); --fio-casca:rgba(224,227,234,.65); --surface:#FFFFFF;
+  /* estado */
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  /* card branco: fio de 1px por dentro e sombra projetada suave */
+  --sombra-card:inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.065); --fio-card:inset 0 0 0 1px #E7EBF3;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  /* tintas fixas de pessoa (bolinha de iniciais, badge do médico): uma por nome, com versão escura */
+  --tinta-azul-bg:#E0E7FD; --tinta-azul-fg:#0042AD; --tinta-verde-bg:#DCFCE7; --tinta-verde-fg:#15803D;
+  --tinta-roxo-bg:#EDE7FE; --tinta-roxo-fg:#6D28D9; --tinta-laranja-bg:#FFEDD5; --tinta-laranja-fg:#C2410C;
+  --tinta-rosa-bg:#FCE7F3; --tinta-rosa-fg:#BE185D; --tinta-ceu-bg:#E0F2FE; --tinta-ceu-fg:#0369A1;
+  /* raio */
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  /* foco e elevação */
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.08);
+  --elev-xl:0 28px 64px rgba(16,24,40,.11);
+  /* espaço */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  /* tipografia */
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  /* movimento */
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  /* nomes esperados por app-responsive.css e app-platform.css */
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+  /* texto e ícone sobre preenchimento colorido, e bloco invertido (toast, barra de seleção) */
+  --on-accent:#FFFFFF; --inverse:#111315; --on-inverse:#FFFFFF;
+  /* camadas: usar sempre estes nomes. A barra lateral fica abaixo de modal e toast. */
+  --z-content:0; --z-topbar:10; --z-veil:20; --z-sidebar:30; --z-tip:40; --z-sheet:50; --z-modal:60; --z-toast:70;
+  color-scheme:light;
+}
+
+/* Tema escuro do Kyon Med (e do Kyon Agents): js/tema.js põe data-theme="dark" na raiz quando o dispositivo está no modo escuro
+   ou quando a pessoa escolhe Modo escuro no menu da conta. Só a cor muda; raio, espaço, peso e tamanho são os mesmos. */
+:root[data-theme="dark"],[data-theme="dark"]{
+  --sub:var(--muted); --muted-2:#6B7189; --agora:#6B7189; --agora-fio:#6B7189; --hover-linha:color-mix(in oklab, var(--surface), #fff 3.5%); --pin-fixo-op:.52; --link-h:#6FA5FF;
+  --blue:#0064FF; --kyon:#0064FF; --blue-h:#2E7DFF; --blue-2:#2E7DFF; --night:#1B2440;
+  --ink:#F4F6FF; --ink-soft:#8089A3; --text:#DCE2F2; --muted:#9AA4C2;
+  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --vidro-bg:rgba(18,24,41,.44); --vidro-bg-barra:rgba(18,24,41,.3); --vidro-bg-barra-aberta:rgba(18,24,41,.22); --vidro-bg-forte:rgba(26,33,54,.72); --vidro-video-bg:rgba(18,24,41,.58); --vidro-video-in:rgba(255,255,255,.045); --vidro-video-btn:rgba(255,255,255,.1); --vidro-video-btn-h:rgba(255,255,255,.17); --vidro-video-fio:rgba(255,255,255,.09); --vidro-video-muted:#A3ABC2; --vidro-video-ativo-bg:rgba(0,100,255,.5); --vidro-video-ativo-fg:#FFFFFF; --vidro-solido:rgba(18,24,41,.96); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.08); --vidro-fio-topo:inset 0 .5px 0 rgba(255,255,255,.08); --vidro-borda:0 0 0 1px rgba(0,0,0,.35); --vidro-sombra:0 8px 32px rgba(0,0,0,.09); --vidro-sombra-barra:0 8px 32px rgba(0,0,0,.07); --sb-hover:rgba(255,255,255,.07); --sb-atual:rgba(0,100,255,.24); --fio-casca:rgba(39,47,74,.3); --surface:#121829;
+  --ok:#3DD17A; --ok-text:#5BD08A; --ok-bg:#10301F;
+  --warn:#F2B84B; --warn-bg:#33270A;
+  --danger:#FF6B6B; --danger-text:#FF8A8A; --danger-bg:#3A1518;
+  --info:#6FA6FF; --new-bg:#17254A;
+  --sombra-card:inset 0 0 0 1px #161D31,0 8px 32px rgba(0,0,0,.09); --fio-card:inset 0 0 0 1px #161D31;
+  --whats-dark:#1E9E52; --whats-bg:#0F2A1B;
+  --tinta-azul-bg:#1B2B57; --tinta-azul-fg:#A9C2FF; --tinta-verde-bg:#12331F; --tinta-verde-fg:#7EE2A4;
+  --tinta-roxo-bg:#2B2152; --tinta-roxo-fg:#C9B8FF; --tinta-laranja-bg:#3B2512; --tinta-laranja-fg:#FDBA74;
+  --tinta-rosa-bg:#3D1832; --tinta-rosa-fg:#F9A8D4; --tinta-ceu-bg:#0F2C40; --tinta-ceu-fg:#8BD5FF;
+  --inverse:#DCE2F2; --on-inverse:#111315;
+  --ring:0 0 0 3px rgba(0,100,255,.45);
+  --elev-lg:0 12px 32px rgba(0,0,0,.16);
+  --elev-xl:0 28px 64px rgba(0,0,0,.19);
+  color-scheme:dark;
+}
+:root[data-theme="dark"] a{color:var(--blue-h)}
+/* logo: as duas variantes no HTML, o tema mostra uma; ilustração troca de arquivo. Nunca filtro. */
+img[data-tema="escuro"]{display:none}
+img[data-tema="claro"]{display:block}
+:root[data-theme="dark"] img[data-tema="claro"]{display:none}
+:root[data-theme="dark"] img[data-tema="escuro"]{display:block}
+/* Kyon Pay no título (escuro): símbolo original e "Pay" branco, composição do kyon-pay-curta.png */
+[data-pay-escuro]{display:none}
+:root[data-theme="dark"] [data-pay-escuro]{display:inline-block}
+:root[data-theme="dark"] img[src^="marca/kyon-med-fundo-claro.png"]{content:url(../marca/kyon-med-fundo-escuro.png?v=20261121c)}
+:root[data-theme="dark"] img[src^="marca/kyon-pay-fundo-claro.png"]{content:url(../marca/kyon-pay-fundo-escuro.png?v=20261121c)}
+:root[data-theme="dark"] img[src="ilustracoes/agenda.svg"]{content:url(../ilustracoes/escuro/agenda.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/estoque.svg"]{content:url(../ilustracoes/escuro/estoque.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/whatsapp.svg"]{content:url(../ilustracoes/escuro/whatsapp.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/pacientes.svg"]{content:url(../ilustracoes/escuro/pacientes.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/consultas.svg"]{content:url(../ilustracoes/escuro/consultas.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/formularios.svg"]{content:url(../ilustracoes/escuro/formularios.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/chat.svg"]{content:url(../ilustracoes/escuro/chat.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/pagamentos.svg"]{content:url(../ilustracoes/escuro/pagamentos.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/faturamento.svg"]{content:url(../ilustracoes/escuro/faturamento.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/relatorios.svg"]{content:url(../ilustracoes/escuro/relatorios.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/exames.svg"]{content:url(../ilustracoes/escuro/exames.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/arquivos.svg"]{content:url(../ilustracoes/escuro/arquivos.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/busca.svg"]{content:url(../ilustracoes/escuro/busca.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/conexao.svg"]{content:url(../ilustracoes/escuro/conexao.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/concluido.svg"]{content:url(../ilustracoes/escuro/concluido.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/novidades.svg"]{content:url(../ilustracoes/escuro/novidades.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/boas-vindas.svg"]{content:url(../ilustracoes/escuro/boas-vindas.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/triagem.svg"]{content:url(../ilustracoes/escuro/triagem.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/agentes.svg"]{content:url(../ilustracoes/escuro/agentes.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/usuarios.svg"]{content:url(../ilustracoes/escuro/usuarios.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/clinica.svg"]{content:url(../ilustracoes/escuro/clinica.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/certificado.svg"]{content:url(../ilustracoes/escuro/certificado.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/slots.svg"]{content:url(../ilustracoes/escuro/slots.svg)}
+/* tour guiado sempre claro, mesmo com o produto no escuro: o balão e o cartão (data-kyon-tour, js/tour.js) repetem os tokens do claro
+   (seletor do bloco :root acima) e ficam com as ilustrações claras */
+[data-kyon-tour]{color:var(--text);color-scheme:light}
+/* painel da TV (Painel TV.dc.html): sempre claro, com o logo de fundo claro, mesmo com o produto no escuro */
+[data-sempre-claro]{color:var(--text);color-scheme:light}
+:root[data-theme="dark"] [data-sempre-claro] img[src^="marca/"]{content:normal}
+:root[data-theme="dark"] [data-kyon-tour] img[src^="ilustracoes/"]{content:normal}
+
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+/* campo sem borda própria (busca dentro da pílula, campo da conversa): sem o anel, que virava um retângulo azul dentro do invólucro */
+:is(input,textarea)[style*="border: 0"]:focus-visible,:is(input,textarea)[style*="border:0"]:focus-visible{box-shadow:none!important;outline:0!important}
+/* texto selecionado e cursor dos campos no azul da marca; o retorno ao toque dos botões vem de js/interacao.js */
+/* select com a seta do sistema: seta própria, um pouco maior (18px) e mais para dentro (12px da borda), igual no celular e no computador */
+select[data-seta]{-webkit-appearance:none;appearance:none;padding-right:40px!important;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23596079' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:18px 18px!important}
+:root[data-theme="dark"] select[data-seta]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA4C2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important}
+/* filtros do Molde Lista (Período, Chave…): hover na tinta das pílulas, a seta escurece; transição curta */
+[data-filtro]{transition:background-color .16s}
+[data-filtro] [data-filtro-seta]{transition:background-color .16s}
+@media (hover:hover){
+  [data-filtro="0"]:hover{background:color-mix(in oklab, var(--surface), var(--blue) 7%)!important}
+  [data-filtro="1"]:hover{background:color-mix(in oklab, var(--new-bg), var(--blue) 12%)!important}
+  [data-filtro]:hover [data-filtro-seta]{background:var(--ink)!important}
+}
+/* select com seta: hover com fundo de linha (--hover-linha), contorno um pouco mais firme e a seta escurece; transição curta */
+select[data-seta]{cursor:pointer;transition:background-color .16s,border-color .16s}
+@media (hover:hover){
+  select[data-seta]:hover:not(:disabled):not(:focus){background-color:var(--hover-linha)!important;border-color:color-mix(in oklab, var(--line), var(--muted) 16%)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111315' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important}
+  :root[data-theme="dark"] select[data-seta]:hover:not(:disabled):not(:focus){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4F6FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important}
+}
+/* Checkbox: o mesmo do "Manter conectado" do login (kyonmed.com/login), em todas as telas.
+   20 × 20, canto 6, contorno de 1,5px; marcado, azul com o check branco de 13px que cresce com mola. Vale para
+   input[type=checkbox] e para botões role="checkbox" (o conteúdo deles some: o check vem do fundo). */
+input[type="checkbox"],[role="checkbox"]{appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box!important;display:inline-grid!important;place-items:center;width:20px!important;height:20px!important;min-width:20px;padding:0!important;flex:none!important;border-radius:6px!important;border:1.5px solid var(--chk-borda,#C8CEDB)!important;box-shadow:none!important;background:var(--surface,#fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E") center/0 0 no-repeat!important;cursor:pointer;transition:background-color .18s,border-color .18s,background-size .22s cubic-bezier(.2,.8,.2,1.3)!important}
+input[type="checkbox"]{margin:0!important}
+input[type="checkbox"]:checked,[role="checkbox"][aria-checked="true"]{background-color:var(--blue)!important;border-color:var(--blue)!important;background-size:13px 13px!important}
+[role="checkbox"]>*{display:none!important}
+input[type="checkbox"]:focus-visible,[role="checkbox"]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input[type="checkbox"]:active,[role="checkbox"]:active{scale:.92}
+input[type="checkbox"]:disabled{opacity:.5;cursor:default}
+[data-theme="dark"] input[type="checkbox"],[data-theme="dark"] [role="checkbox"]{--chk-borda:#3A4566}
+@media (prefers-reduced-motion:reduce){input[type="checkbox"],[role="checkbox"]{transition:none!important}input[type="checkbox"]:active,[role="checkbox"]:active{scale:1}}
+/* Botões dos pop-ups (role=dialog/alertdialog), no celular e no computador:
+   - o botão cinza ao lado do principal de 52px fica com a mesma altura;
+   - hover: cinza escurece para --ice-2, azul para --blue-h, branco para --ice, vermelho escurece de leve (só com mouse);
+   - aperto: fundo um tom abaixo junto do scale do interacao.js; foco de teclado com anel azul. */
+:is([role="dialog"],[role="alertdialog"]) div:has(> button[style*="height: 52px"]) > button:is([style*="height: 4"],[style*="min-height: 4"]):not([aria-label]):not([style^="width"]):not([style*=" width:"]){height:52px!important;min-height:52px!important}
+:is([role="dialog"],[role="alertdialog"]) button[style*="border-radius: var(--r-pill)"]{transition:background-color .16s,color .16s,box-shadow .16s,filter .16s!important}
+@media (hover:hover){
+  :is([role="dialog"],[role="alertdialog"]) button[style*="background: var(--ice)"]:hover{background:var(--ice-2)!important}
+  :is([role="dialog"],[role="alertdialog"]) button[style*="background: var(--surface)"][style*="border-radius: var(--r-pill)"]:hover{background:var(--ice)!important}
+  :is([role="dialog"],[role="alertdialog"]) button[style*="background: var(--blue)"]:hover{background:var(--blue-h)!important}
+  :is([role="dialog"],[role="alertdialog"]) button:is([style*="background: var(--danger)"],[style*="background: var(--danger-text)"]):hover{filter:brightness(.92)}
+}
+:is([role="dialog"],[role="alertdialog"]) button[style*="background: var(--ice)"]:active{background:var(--ice-2)!important}
+:is([role="dialog"],[role="alertdialog"]) button[style*="background: var(--blue)"]:active{background:var(--blue-h)!important}
+:is([role="dialog"],[role="alertdialog"]) button[style*="border-radius: var(--r-pill)"]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+::selection{background:color-mix(in oklab,var(--blue) 22%,transparent)}
+:where(input,textarea,[contenteditable]){caret-color:var(--blue)}
+:where(button,a,[role="button"],[role="tab"],[role="menuitem"],[role="option"],[role="switch"],summary,label){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* toque (celular, iPad, tablet): sem o menu de toque longo do sistema e sem selecionar texto ao apertar botões e abas, como num app */
+@media (hover:none){:where(button,[role="button"],[role="tab"],[data-aba]){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+/* Cabeçalho das telas (título, subtítulo, ações): a partir de 768px fica no meio do vão, 24px de respiro em cima (padding da tela)
+   e 32px até o bloco seguinte. data-cab é o que falta sobre o gap da coluna de cada tela (24 → 8, 20 → 12, 48 → -16). */
+@media (min-width:768px){[data-cab="8"]{margin-bottom:8px}[data-cab="12"]{margin-bottom:12px}[data-cab="16"]{margin-bottom:16px}[data-cab="-16"]{margin-bottom:-16px}}
+
+/* Esqueleto de carregamento. Único no produto: js/esqueleto.js monta o HTML, a forma é esta.
+   Geometria do shell atual: topo de 64px (compacto abaixo de 768, largo a partir daí), barra de abas de 56px + área segura
+   no rodapé com os itens numa faixa central de até 600px, sem trilho. Conteúdo: cabeçalho da tela e painéis com linhas de lista
+   (avatar, duas linhas, selo), em 1,6 : 1 a partir de 1180px. Blocos em --ice-2; dentro de painel branco, --ice.
+   Carregando: um brilho diagonal largo atravessa a tela inteira de uma vez (no contêiner, herdado pelos blocos, com o fundo preso à janela)
+   e os blocos respiram de leve, como a miniatura de imagem enviando no Claude. Nada nasce invisível: se a animação parar, o esqueleto
+   continua legível (respiro entre 1 e .7). Fios do esqueleto só em --line, nunca o --hair: nada de traço escuro. */
+@property --sk-x{syntax:"<length-percentage>";inherits:true;initial-value:-70vw}
+@keyframes kyon-sk-sweep{from{--sk-x:-70vw}to{--sk-x:170vw}}
+@keyframes kyon-sk-respiro{0%,100%{opacity:1}50%{opacity:.7}}
+@keyframes kyon-sk-out{to{opacity:0;visibility:hidden}}
+.kyon-sk{--sk-brilho:rgba(255,255,255,.55);position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:var(--ice);pointer-events:none;transition:opacity .2s;animation:kyon-sk-sweep 1.8s cubic-bezier(.45,.05,.35,1) infinite,kyon-sk-out .2s linear 10s forwards}
+[data-theme="dark"] .kyon-sk,.kyon-sk[data-theme="dark"]{--sk-brilho:rgba(255,255,255,.07)}
+.kyon-sk.is-saindo{opacity:0}
+.kyon-sk i{display:block;flex:none}
+.kyon-sk__b{--sk-c:var(--ice-2);background-color:var(--sk-c);background-image:linear-gradient(115deg,transparent 22%,var(--sk-brilho) 50%,transparent 78%);background-size:70vw 100vh;background-repeat:no-repeat;background-attachment:fixed;background-position:var(--sk-x) 0;border-radius:var(--r-sm);animation:kyon-sk-respiro 1.8s ease-in-out infinite}
+/* topo */
+.kyon-sk__top{flex:none;height:64px;display:flex;align-items:center;gap:var(--s4);padding:0 var(--s6);background:var(--surface);border-bottom:1px solid var(--fio-casca)}
+.kyon-sk__top img{display:block;flex:none}
+.kyon-sk__top--trilho{padding-left:5.5px}
+.kyon-sk .kyon-sk__busca{height:44px;flex:0 1 420px;min-width:0;border-radius:var(--r-md)}
+.kyon-sk__dir{margin-left:auto;display:flex;align-items:center;gap:var(--s3)}
+.kyon-sk__bola{width:28px;height:28px;border-radius:var(--r-pill)}
+.kyon-sk__fio{width:1px;height:28px;background:var(--line)}
+.kyon-sk__pilula{height:44px;width:286px;border-radius:22px}
+.kyon-sk__conta{display:flex;align-items:center;gap:var(--s3);margin-left:3px}
+.kyon-sk__seta{width:16px;height:16px;border-radius:6px;margin-right:12px}
+.kyon-sk__avatar{width:40px;height:40px;border-radius:var(--r-pill)}
+.kyon-sk__nome{display:flex;flex-direction:column;gap:8px}
+.kyon-sk__l{height:10px;border-radius:5px}
+/* corpo */
+.kyon-sk__body{flex:1;min-height:0;width:100%;max-width:1600px;margin:0 auto;padding:24px 32px 32px;display:flex;flex-direction:column;gap:var(--s8);overflow:hidden}
+.kyon-sk__head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5)}
+.kyon-sk__txt{display:flex;flex-direction:column;min-width:0;flex:1;padding-bottom:2px}
+.kyon-sk__title{height:23px;width:260px;max-width:70%;margin-top:7px;border-radius:12px}
+.kyon-sk__sub{height:12px;width:340px;max-width:90%;margin-top:22px;border-radius:6px}
+.kyon-sk__acoes{display:flex;gap:var(--s3)}
+.kyon-sk__btn{width:185px;height:52px;border-radius:var(--r-pill)}
+.kyon-sk__btn--claro{--sk-c:var(--surface);width:170px}
+.kyon-sk__grade{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s6)}
+.kyon-sk__painel{min-height:0;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sombra-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);overflow:hidden}
+.kyon-sk__painel .kyon-sk__b{--sk-c:var(--ice)}
+.kyon-sk__ptop{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}
+.kyon-sk__ptit{display:flex;flex-direction:column;gap:8px}
+.kyon-sk__chips{display:flex;gap:var(--s2)}
+.kyon-sk__chip{height:30px;width:84px;border-radius:var(--r-pill)}
+.kyon-sk__linha{display:flex;align-items:center;gap:var(--s4);min-height:44px}
+.kyon-sk__linha + .kyon-sk__linha{border-top:1px solid var(--line);padding-top:var(--s4)}
+.kyon-sk__txt2{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.kyon-sk__selo{width:84px;height:26px;border-radius:var(--r-pill)}
+/* barra de abas */
+.kyon-sk__abas{flex:none;height:calc(72px + env(safe-area-inset-bottom));padding:0 max(var(--s3),(100% - 600px) / 2) env(safe-area-inset-bottom);display:flex;justify-content:space-between;background:var(--surface);box-shadow:var(--vidro-fio-topo)}
+@media (min-width:768px){.kyon-sk__abas{height:calc(80px + env(safe-area-inset-bottom));padding-left:max(var(--s6),(100% - 600px) / 2);padding-right:max(var(--s6),(100% - 600px) / 2)}}
+.kyon-sk__aba{min-width:48px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:11px;box-sizing:border-box;gap:6px}
+.kyon-sk__aba .kyon-sk__ico{width:24px;height:24px;border-radius:7px}
+.kyon-sk__aba .kyon-sk__l{height:9px;width:38px;border-radius:5px}
+.kyon-sk__aba.is-atual .kyon-sk__b{--sk-c:color-mix(in oklab,var(--blue) 28%,var(--surface))}
+/* navegador do computador: trilho de 72px à esquerda, de cima a baixo, no lugar da barra de abas */
+.kyon-sk--trilho{padding-left:72px}
+.kyon-sk--planta{display:block;overflow:hidden}
+.kyon-sk__c{position:absolute;display:block;box-sizing:border-box}
+.kyon-sk__sino{width:20px;height:20px;border-radius:6px;margin-right:12px}
+.kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;overflow:hidden;background:linear-gradient(var(--surface),var(--surface)) 0 0/100% 63px no-repeat,linear-gradient(var(--fio-casca),var(--fio-casca)) 0 63px/100% 1px no-repeat}
+/* a barra flutua: coluna de 60px com raio 16, a 8px das bordas; as peças de dentro nas mesmas coordenadas da Sidebar (itens em x 14) */
+/* esqueleto da barra: flat, uma cor só e opaca (o tom do vidro sobre o fundo), sem sombra; a faixa branca do topo e o fio dela não aparecem por trás */
+/* tela sem topo e sem faixa (Sala de Telemedicina): o trilho do esqueleto sem a faixa branca de 64px nem o fio dela */
+.kyon-sk__trilho--sem-faixa{background:none}
+.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:60px;border-radius:16px;background:color-mix(in srgb, var(--ice), var(--surface) 28%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.65)}
+:root[data-theme="dark"] .kyon-sk__trilho::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.04)}
+/* Rede Neural, primeira visita: painel de conversas no mesmo vidro flat do trilho (272px a 8px das bordas, raio 24) e a conversa com a caixa embaixo */
+.kyon-sk__ia{flex:1;min-height:0;display:flex}
+.kyon-sk__ianav{flex:none;width:272px;margin:8px;border-radius:24px;background:color-mix(in srgb, var(--ice), var(--surface) 28%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.65);display:flex;flex-direction:column;padding:20px 12px 16px;overflow:hidden;box-sizing:border-box}
+:root[data-theme="dark"] .kyon-sk__ianav{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.04)}
+.kyon-sk__ianav .kyon-sk__b{background-image:none}
+.kyon-sk__iamarca{display:flex;align-items:center;gap:10px;height:24px;padding-left:12px;margin-bottom:8px}
+.kyon-sk__iamarca img,.kyon-sk__iacab img{flex:none;width:28.416px;height:20px;max-width:none}
+.kyon-sk__iabtns{display:flex;gap:8px;margin:12px 4px 12px}
+.kyon-sk .kyon-sk__ianova{flex:1;height:42px;border-radius:var(--r-pill)}
+.kyon-sk__iaq{width:42px;height:42px;border-radius:14px}
+.kyon-sk__ialista{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
+.kyon-sk__iagrupo{width:40px;height:9px;border-radius:5px;margin:14px 12px 11px;--sk-c:color-mix(in oklab,var(--blue) 28%,var(--surface))}
+.kyon-sk__iaitem{height:63px;padding:0 12px;display:flex;flex-direction:column;justify-content:center;gap:9px;flex:none}
+.kyon-sk__iape{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.kyon-sk__iarow{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px}
+.kyon-sk__iarow .kyon-sk__ico{width:20px;height:20px;border-radius:6px}
+.kyon-sk__iain .kyon-sk__iarow{height:auto;padding:0;gap:8px}
+.kyon-sk__iacol{flex:1;min-width:0;display:flex;flex-direction:column}
+.kyon-sk__iain{flex:1;min-height:0;display:flex;flex-direction:column;padding:21px 32px 24px;overflow:hidden}
+.kyon-sk__iacab{display:flex;align-items:center;gap:10px;height:44px}
+.kyon-sk__iabeta{width:52px;height:24px;border-radius:var(--r-sm)}
+.kyon-sk__iacard{margin-top:28px;max-width:870px;border-radius:24px;background:var(--surface);box-shadow:var(--fio-card,inset 0 0 0 1px var(--line));padding:24px 18px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box}
+.kyon-sk__iacard .kyon-sk__b{--sk-c:var(--ice)}
+.kyon-sk__iacx{display:flex;flex-direction:column;gap:10px;padding:16px 14px;border-radius:var(--r-md);background:var(--ice)}
+.kyon-sk__iacx .kyon-sk__b{--sk-c:var(--ice-2)}
+.kyon-sk__iafio{height:1px;background:var(--line);margin:6px 0}
+.kyon-sk__iaesp{flex:1;min-height:12px}
+.kyon-sk__iacaixa{flex:none;height:50px;border-radius:20px;background:color-mix(in srgb, var(--surface) 72%, var(--ice));box-shadow:inset 0 0 0 1px var(--line)}
+.kyon-sk__iasugs{flex:none;display:flex;gap:8px;margin-top:12px;overflow:hidden}
+.kyon-sk__iasug{height:40px;border-radius:12px;--sk-c:color-mix(in srgb, var(--surface) 72%, var(--ice))}
+@media (min-width:768px) and (max-width:1179px){.kyon-sk .kyon-sk__iasug{flex:1 1 auto}}
+@media (max-width:767px){.kyon-sk__iain{padding:16px 16px 16px}.kyon-sk__iacard{margin-top:24px}}
+.kyon-sk__trilho .kyon-sk__b{background-image:none}
+.kyon-sk__trilho img{position:absolute;top:20px;left:23.92px;display:block;width:28.416px;height:20px;max-width:none}
+.kyon-sk__item{position:absolute;left:14px;width:48px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center}
+.kyon-sk__item.is-atual{background:var(--sb-atual,var(--active))}
+.kyon-sk__trilho .kyon-sk__ico{width:20px;height:20px;border-radius:6px}
+.kyon-sk__item.is-atual .kyon-sk__ico{--sk-c:color-mix(in oklab,var(--blue) 28%,var(--surface))}
+.kyon-sk__sep{position:absolute;left:14px;width:48px;height:1px;background:var(--sb-divisoria)}
+@media (max-width:1179px){.kyon-sk__grade{grid-template-columns:minmax(0,1fr)}.kyon-sk__painel--lado{display:none}}
+@media (max-width:767px){
+  .kyon-sk__top{padding:0 var(--s3) 0 var(--s5)}
+  .kyon-sk__body{padding:24px 20px 20px;gap:var(--s8)}
+  .kyon-sk__acoes .kyon-sk__btn{flex:1;width:auto;height:52px}
+  .kyon-sk__head{flex-direction:column;align-items:stretch;gap:46px}
+  .kyon-sk__title{margin-top:9px}
+  .kyon-sk__sub{margin-top:20px}
+  .kyon-sk__icone{width:44px;height:44px;display:grid;place-items:center}
+  .kyon-sk__icone .kyon-sk__b{width:20px;height:20px;border-radius:6px}
+  .kyon-sk__acoes{width:100%}
+  .kyon-sk__painel{padding:var(--s5)}
+  .kyon-sk__chips,.kyon-sk .kyon-sk__selo{display:none}
+}
+/* troca do esqueleto para a tela: o conteúdo nasce no lugar que o esqueleto desenhou e só acende; a entrada que sobe (motion.js) volta para o que aparece rolando depois */
+/* Badges de status: tinta clara e suave por trás, texto e ícone cheio na mesma cor, em semibold.
+   As cores de estado ganham, só dentro do badge, um fundo mais leve; o texto segue com contraste de leitura. */
+[data-badge]{font-weight:600!important;letter-spacing:-.005em}
+:root:not([data-theme="dark"]) [data-badge]{--ok-bg:#E9F7EE;--warn-bg:#FFF2E2;--warn:#B85C00;--danger-bg:#FDEEEC;--new-bg:#E7F0FE;--blue-h:#0057E0;--ice:#F1F3F8}
+/* Barra de abas (menu shell) em vidro fosco: o conteúdo que passa por baixo aparece desfocado. Sem suporte, sólido a 96%. */
+/* topo no celular (abaixo de 768px): rola junto com a tela, não fica preso no alto (as telas o embrulham em position:sticky) */
+div:has(> .sc-host > [data-kyon-shell="topbar"]){position:relative!important;top:auto!important}
+/* folha do menu: vidro por cima da tela (o fundo vem do painel da Sidebar), até o rodapé, já que a barra de abas sai;
+   com ela aberta o topo volta a ficar preso no alto, no mesmo vidro e sem o fio de baixo (Topbar: topoBg/topoFio), com o X que fecha */
+/* em todas as larguras a folha cobre a tela inteira, como no celular (o right em clamp das telas, que fazia o painel de 380px, fica sem efeito) */
+#menu-movel,[data-menu-dialog]{background:transparent!important;border-right:0!important;bottom:0!important;right:0!important}
+html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]),html:has([data-menu-dialog]) div:has(> .sc-host > [data-kyon-shell="topbar"]){position:sticky!important;top:0!important}
+/* Rede Neural no tablet/iPad e nos apps: o topo flutua por cima da conversa e sobe com ela (--ia-topo-y, no Medical AI); com o menu aberto volta a 0 */
+html [data-topo-rola="true"][data-sem-topo]:has(> .sc-host > [data-kyon-shell="topbar"]){position:absolute!important;top:calc(-1 * var(--ia-topo-y, 0px))!important}
+/* Rede Neural no tablet e nos apps: o topo que flutua sobre a conversa fica sem faixa branca e sem fio embaixo (nada de corte); busca e clínica em --surface para não sumirem no cinza */
+[data-topo-rola="true"] > .sc-host > header[data-kyon-shell="topbar"]:not([data-topo-vidro="true"]){background:transparent!important;border-bottom-color:transparent!important;--ice:var(--surface)}
+/* Rede Neural: com a folha entrando de lado, o topo perde o fundo na hora (sem a transição de .2s), para o vidro não aparecer cortado embaixo dele */
+html:has([data-folha-lado]) header[data-kyon-shell="topbar"]{transition:none!important}
+/* a trava de rolagem do menu vale só no html: overflow no body também faria dele um contêiner de rolagem e o topo (sticky) não grudaria com a página rolada */
+html:has(#menu-movel) body,html:has([data-menu-dialog]) body{overflow:visible!important}
+/* entrada da folha: o painel de vidro desce e acende (em todas as larguras), e os grupos do menu entram em cascata.
+   A animação vai no próprio painel de vidro ([data-sb-vidro]): opacidade num ancestral cortaria o desfoque durante a entrada. */
+/* folha do Menu: o vidro desce 14px e acende; os grupos sobem em cascata */
+@keyframes kyon-folha-desce-y{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes kyon-folha-item-y{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+:is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{animation:kyon-folha-desce-y .36s cubic-bezier(.32,.72,0,1) both}
+:is(#menu-movel,[data-menu-dialog]) nav > *{animation:kyon-folha-item-y .42s cubic-bezier(.32,.72,0,1) both}
+/* Rede Neural (pedido do usuário): a folha entra da direita para a esquerda e os grupos chegam em cascata vindo da direita */
+@keyframes kyon-folha-lado{from{transform:translateX(100%)}to{transform:none}}
+@keyframes kyon-folha-item-x{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+/* :is(#kyon-x,…) iguala a especificidade de :is(#menu-movel,[data-menu-dialog]) para esta regra ganhar */
+:is(#kyon-x,[data-folha-lado]) [data-sb-vidro]{animation:kyon-folha-lado .42s cubic-bezier(.32,.72,0,1) both}
+:is(#kyon-x,[data-folha-lado]) nav > *{animation-name:kyon-folha-item-x;animation-duration:.46s}
+@media (prefers-reduced-motion:reduce){:is(#kyon-x,[data-folha-lado]) [data-sb-vidro],:is(#kyon-x,[data-folha-lado]) nav > *{animation:none}}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(1){animation-delay:.04s}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(2){animation-delay:.08s}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(3){animation-delay:.12s}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(4){animation-delay:.16s}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(5){animation-delay:.2s}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(n+6){animation-delay:.24s}
+/* vidro do topo com o menu aberto: numa camada atrás do conteúdo, não no header (que contém a barra de abas fixa) */
+[data-kyon-shell="topbar"]{position:relative;isolation:isolate}
+[data-kyon-shell="topbar"]::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .2s;background:var(--vidro-solido)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-kyon-shell="topbar"]::before{background:var(--vidro-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+}
+[data-topo-vidro="true"]::before{opacity:1}
+/* logo do topo: com o menu aberto o logo completo entra por cima do símbolo, no mesmo ponto e na mesma escala (24/221),
+   revelado da esquerda para a direita por uma janela que desliza: a caixa anda para a direita e o logo dentro dela anda o mesmo
+   para a esquerda, então ele fica parado e só a janela abre. Só transform e opacidade (roda no compositor, não trava quando o
+   menu está montando); a borda da janela é um degradê de 16px. O símbolo some só depois de coberto e volta antes de o logo sair. */
+[data-logo-troca] [data-logo-caixa]{position:absolute;top:0;left:0;width:180.74px;height:28.018px;overflow:hidden;pointer-events:none;opacity:0;
+  transform:translate3d(-130.64px,0,0);-webkit-mask-image:linear-gradient(90deg,#000 164.74px,transparent);mask-image:linear-gradient(90deg,#000 164.74px,transparent);
+  transition:transform .24s cubic-bezier(.4,0,.2,1),opacity 0s linear .24s}
+[data-logo-troca] [data-logo-mov]{position:absolute;top:0;left:0;width:164.74px;height:28.018px;transform:translate3d(130.64px,0,0);transition:transform .24s cubic-bezier(.4,0,.2,1)}
+[data-logo-troca] [data-logo-nome]{pointer-events:none}
+[data-logo-troca] [data-logo-nome="escuro"],:root[data-theme="dark"] [data-logo-troca] [data-logo-nome="claro"]{display:none!important}
+:root[data-theme="dark"] [data-logo-troca] [data-logo-nome="escuro"]{display:block!important}
+[data-logo-troca] [data-logo-simb]{transition:opacity 0s linear .2s}
+[data-logo-troca="true"] [data-logo-caixa]{opacity:1;transform:translate3d(0,0,0);transition:transform .56s cubic-bezier(.22,1,.36,1),opacity 0s}
+[data-logo-troca="true"] [data-logo-mov]{transform:translate3d(0,0,0);transition:transform .56s cubic-bezier(.22,1,.36,1)}
+[data-logo-troca="true"] [data-logo-simb]{opacity:0;transition:opacity 0s linear .12s}
+/* Kyon Pay (Topbar marca="pay"): mesma revelação, com a janela na largura do logo Kyon Pay (1444 × 258 a 24/221 = 156,814) */
+[data-logo-troca] [data-logo-qual="pay"],[data-logo-marca="pay"] [data-logo-qual="med"]{visibility:hidden}
+[data-logo-marca="pay"] [data-logo-qual="pay"]{visibility:visible}
+[data-logo-marca="pay"] [data-logo-caixa]{width:172.814px;transform:translate3d(-122.714px,0,0);-webkit-mask-image:linear-gradient(90deg,#000 156.814px,transparent);mask-image:linear-gradient(90deg,#000 156.814px,transparent)}
+[data-logo-marca="pay"] [data-logo-mov]{width:156.814px;transform:translate3d(122.714px,0,0)}
+[data-logo-troca="true"][data-logo-marca="pay"] [data-logo-caixa],[data-logo-troca="true"][data-logo-marca="pay"] [data-logo-mov]{transform:translate3d(0,0,0)}
+/* CRM no celular: título, busca e filtros por cima da lista, no vidro da barra de abas (a lista passa por baixo) */
+[data-crm-cab="vidro"]{background:var(--vidro-solido);box-shadow:var(--vidro-fio)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-crm-cab="vidro"]{background:var(--vidro-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+  /* busca e filtros no vidro: tinta translúcida, como na barra lateral, não o gelo chapado (que fica fosco por cima do desfoque) */
+  [data-crm-cab="vidro"]{--ice:var(--sb-hover);--ice-2:rgba(22,34,74,.1);--new-bg:var(--sb-atual)}
+  :root[data-theme="dark"] [data-crm-cab="vidro"]{--ice-2:rgba(255,255,255,.12)}
+}
+@media (prefers-reduced-motion:reduce){
+  :is(#menu-movel,[data-menu-dialog]) [data-sb-vidro],:is(#menu-movel,[data-menu-dialog]) nav > *{animation:none}
+  [data-logo-troca] *{transition:none!important}
+}
+/* barra de abas: sem fio cinza; só o fio branco de cima (--vidro-fio-topo), sem fio nas laterais nem embaixo, na borda da tela */
+[data-kyon-shell="tabbar"]{background:var(--vidro-solido)!important;border-top:0!important;box-shadow:var(--vidro-fio-topo)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-kyon-shell="tabbar"]{background:var(--vidro-bg)!important;-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+}
+:root[data-theme="dark"] [data-kyon-shell="tabbar"]{border-top:0!important;box-shadow:var(--vidro-fio-topo)}
+/* rótulos da barra lateral ao abrir: entram com fade e um deslize curto */
+@keyframes kyon-sb-rotulo{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-kyon-shell="sidebar"] *{animation:none!important}}
+/* barra lateral em vidro: hover e item atual translúcidos, para conversar com o fundo desfocado (não chapados) */
+[data-kyon-shell="sidebar"] [data-sb-vidro="true"]{--ice:var(--sb-hover);--new-bg:var(--sb-atual)}
+/* com barra de abas (--abas no html) a raiz não fica presa a 100%: o respiro do body vem depois do fim do conteúdo, nada some atrás da barra */
+html[style*="--abas"] body,html[style*="--abas"] #dc-root,html[style*="--abas"] #dc-root>.sc-host{height:auto!important;min-height:100%}
+/* folha do Menu: item atual e hover também em tinta translúcida, nunca o azul chapado */
+:is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{--ice:var(--sb-hover);--new-bg:var(--sb-atual)}
+/* celular: a folha é um vidro só, do alto da tela ao rodapé; o topo fica por cima dela, transparente, sem a camada própria e sem fio embaixo */
+/* o painel sobe por baixo do topo até o alto da tela (celular, tablet/iPad e apps) */
+:is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{margin-top:-64px;padding-top:64px}
+html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]),html:has([data-menu-dialog]) div:has(> .sc-host > [data-kyon-shell="topbar"]){z-index:calc(var(--z-sheet,50) + 1)!important}
+/* a folha é um vidro só em todas as larguras: o topo fica por cima dela, transparente, sem a camada própria */
+[data-topo-vidro="true"]::before{opacity:0!important}
+html.kyon-sk-entrada.motion-ok :is([data-rv],[data-tfa],[data-tx]):not(.is-on){translate:none!important}
+/* Marcador do runtime (support.js) para componente importado que ainda não chegou: sem a caixa cinza de borda escura,
+   no visual do esqueleto. Topo e barra lateral nascem na cor deles, com o fio claro. */
+html .sc-placeholder{background:var(--ice-2);border:0;border-radius:var(--r-sm)}
+html [data-sc-name="Topbar"] .sc-placeholder{background:var(--surface);border-radius:0;border-bottom:1px solid var(--fio-casca)}
+html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
+@media (prefers-reduced-motion:reduce){.kyon-sk{animation:kyon-sk-out .2s linear 10s forwards}.kyon-sk__b{background-image:none;animation:none}}
+/* tela com cabeçalho próprio no celular (Rede Neural): o topo some, a barra de abas (dentro do Topbar) fica */
+[data-sem-topo="true"]{height:0}
+/* tela sem o topo também no computador (Sala de Telemedicina): a faixa branca do topo atrás da barra lateral some */
+html:has([data-sem-faixa]) [data-sb-faixa]{display:none}
+[data-sem-topo="true"] [data-kyon-shell="topbar"]{height:0!important;border:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-sem-topo="true"] [data-kyon-shell="topbar"] > :not(nav):not(:has(nav)){display:none!important}
+
+/* bolinha piscando (gravação ativada, ao vivo): data-pisca; prefers-reduced-motion desliga */
+@keyframes kyon-pisca{0%,100%{opacity:1}50%{opacity:.2}}
+[data-pisca]{animation:kyon-pisca 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){[data-pisca]{animation:none}}
+
+/* Molde Lista, linha única (pills-baixo no computador de 1180 a 1439px): a busca da extrema direita recolhe na lupa e abre ao clicar;
+   com texto digitado fica aberta. As pílulas ao lado encolhem e rolam de lado enquanto ela está aberta. */
+[data-busca-recolhe="true"]{width:40px!important;min-width:40px;padding:0 12px!important;overflow:hidden;cursor:pointer!important;transition:width .24s cubic-bezier(.2,.7,.2,1),background .16s}
+[data-busca-recolhe="true"]:hover{background:var(--ice-2)!important}
+[data-busca-recolhe="true"] input{opacity:0;transition:opacity .16s}
+[data-busca-recolhe="true"]:is(:focus-within,[data-cheia="true"]){width:280px!important;padding:0 var(--s4)!important;cursor:text!important}
+[data-busca-recolhe="true"]:is(:focus-within,[data-cheia="true"]):hover{background:var(--surface)!important}
+[data-busca-recolhe="true"]:is(:focus-within,[data-cheia="true"]) input{opacity:1}
+/* barra lateral do computador no escuro: fio do vidro um pouco mais discreto que o da barra de abas */
+/* sombra projetada da barra lateral do computador um pouco mais leve que a do vidro (--vidro-sombra-barra: .05 no claro, .07 no escuro) */
+[data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 .5px rgba(255,255,255,.65);--vidro-sombra:var(--vidro-sombra-barra)}
+:root[data-theme="dark"] [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 .5px rgba(255,255,255,.04)}
+/* escuro: desfoque sem saturate na barra lateral e no painel da Rede Neural; com zoom no navegador o saturate tingia o vidro de azul */
+:root[data-theme="dark"] :is([data-kyon-shell="sidebar"] [data-sb-vidro],[data-ia-nav="true"]){--vidro-blur:blur(20px);--vidro-blur-fechado:blur(36px)}
+
+/* Toggles (role=switch): uma animação só em todas as telas. Trilho = [data-tg="44"|"48"], bolinha = [data-tg-knob].
+   A bolinha anda com mola (passa um tiquinho e volta), o trilho troca de cor junto, e ao apertar a bolinha estica
+   para o lado em que vai. A posição vem do aria-checked; o transform/justify do molde fica sem efeito. */
+[data-tg]{position:relative!important;--tg-k:20px;--tg-x:18px;transition:background-color .28s cubic-bezier(.32,.72,0,1)!important}
+[data-tg="48"]{--tg-k:22px;--tg-x:20px}
+[data-tg-knob]{position:absolute!important;top:3px!important;left:3px!important;width:var(--tg-k)!important;height:var(--tg-k)!important;--tg-s:0px;transform:translateX(var(--tg-p,0px))!important;box-shadow:0 1px 2px rgba(16,24,40,.1),0 2px 6px rgba(16,24,40,.08);transition:transform .42s cubic-bezier(.34,1.42,.64,1),width .24s cubic-bezier(.32,.72,0,1),box-shadow .2s!important;will-change:transform}
+[role="switch"][aria-checked="true"] [data-tg-knob],[role="switch"][aria-checked="true"][data-tg] > [data-tg-knob]{--tg-p:calc(var(--tg-x) - var(--tg-s))}
+[role="switch"]:not([aria-disabled="true"]):active [data-tg-knob]{--tg-s:5px;width:calc(var(--tg-k) + 5px)!important}
+:root[data-theme="dark"] [data-tg-knob]{box-shadow:0 1px 2px rgba(0,0,0,.24),0 2px 6px rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:reduce){[data-tg],[data-tg-knob]{transition:none!important}[role="switch"]:active [data-tg-knob]{--tg-s:0px;width:var(--tg-k)!important}}
+
+/* Balão de mensagem com perninha (CRM WhatsApp, Rede Neural): data-balao="esq" (recebida) ou "dir" (enviada).
+   A perninha é um ::after na cor do próprio balão (background:inherit), recortada por máscara; cobre o canto de baixo. */
+[data-balao]{position:relative}
+[data-balao]::after{content:'';position:absolute;bottom:-2px;width:19px;height:23px;background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='23' viewBox='0 0 19 23'%3E%3Cpath d='M7 0C7 12 5 19 0 23C4 22.5 11 19.5 14.7 16.8L19 16.8L19 0Z'/%3E%3C/svg%3E") no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='23' viewBox='0 0 19 23'%3E%3Cpath d='M7 0C7 12 5 19 0 23C4 22.5 11 19.5 14.7 16.8L19 16.8L19 0Z'/%3E%3C/svg%3E") no-repeat;pointer-events:none}
+[data-balao="esq"]::after{left:-7px}
+[data-balao="dir"]::after{right:-7px;transform:scaleX(-1)}
+
+/* Sala de Telemedicina: vidro por cima do vídeo do paciente (prontuário, barra de controles, selos); claro no claro, escuro no escuro */
+/* fio do vidro meio pixel mais fino que o dos cards (1px → .5px), pedido do usuário; a cor segue o --vidro-fio de cada tema */
+:root{--tele-fio:inset 0 0 0 .5px rgba(255,255,255,.65)}
+:root[data-theme="dark"]{--tele-fio:inset 0 0 0 .5px rgba(255,255,255,.08)}
+[data-tele-vidro]{background:var(--vidro-solido);box-shadow:var(--tele-fio),var(--vidro-sombra)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-tele-vidro]{background:var(--vidro-video-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+  /* barra de controles da chamada um pouco mais transparente que os outros vidros do vídeo, pedido do usuário */
+  [data-tele-vidro="barra"]{background:var(--vidro-video-bg-barra)}
+}
+/* barra de controles, card da paciente e selo de tempo e conexão sem o fio branco, pedido do usuário (só a sombra do vidro) */
+/* botões da barra de controles um pouco mais claros que os do prontuário (--vidro-video-btn) */
+:root{--vidro-video-bg-barra:rgba(255,255,255,.48);--vidro-video-btn-barra:rgba(22,34,74,.045)}
+:root[data-theme="dark"]{--vidro-video-bg-barra:rgba(18,24,41,.46);--vidro-video-btn-barra:rgba(255,255,255,.07)}
+[data-tele-vidro="barra"],[data-tele-vidro="selo"]{box-shadow:var(--vidro-sombra)}
+/* Sala de Telemedicina: a barra lateral fica sobre o vídeo, então ganha o vidro da barra de controles (--vidro-video-bg-barra) e ícones em --vidro-video-muted clareado 14% (contraste sem pesar), nos dois temas; no claro o fio branco fica mais discreto */
+html:has([data-tele-sala]) [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-bg-barra:var(--vidro-video-bg-barra);--vidro-bg-barra-aberta:var(--vidro-video-bg-barra);--muted:color-mix(in oklab, var(--vidro-video-muted), var(--surface) 14%)}
+html:not([data-theme="dark"]):has([data-tele-sala]) [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 .5px rgba(255,255,255,.28)}
+/* onda do registro de áudio: as barras ao vivo sobem e descem; prefers-reduced-motion desliga */
+@keyframes kyon-onda{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+[data-onda]>span{transform-origin:center}
+@keyframes kyon-cursor{0%,45%{opacity:1}55%,100%{opacity:0}}
+[data-cursor]{animation:kyon-cursor 1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){[data-onda]>span,[data-cursor]{animation:none!important}}
+
+/* Linha com fio de cima (data-fio-some): no hover somem o fio dela e o da linha de baixo,
+   para o fundo do hover não ficar entre dois traços (Agenda de hoje do Dashboard) */
+@media (hover:hover){[data-fio-some]:hover,[data-fio-some]:hover+[data-fio-some]{border-top-color:transparent!important}}
+@media (hover:none){[data-fio-some]:active,[data-fio-some]:active+[data-fio-some]{border-top-color:transparent!important}}
+/* card com linhas clicáveis e respiro embaixo: o hover (e a seleção) da última linha desce até a borda arredondada sem mexer no respiro.
+   data-fim-linha="1" no card (ou no item da última pergunta), --fim com o respiro de baixo do card */
+[data-fim-linha="1"]>:last-child{position:relative;clip-path:inset(0 0 calc(-1 * var(--fim,8px)) 0 round 0 0 var(--r-card) var(--r-card))}
+[data-fim-linha="1"]>:last-child::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--fim,8px);background:inherit;transition:inherit;pointer-events:auto}
+
+/* Rede Neural no computador: o painel de conversas fixo no mesmo vidro da barra lateral (fechada), com hover e item atual translúcidos */
+[data-ia-nav="true"]{--ice:var(--sb-hover);--ice-2:rgba(22,34,74,.11);--new-bg:var(--sb-atual);background:var(--vidro-solido);box-shadow:var(--vidro-fio),var(--vidro-sombra)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-ia-nav="true"]{background:var(--vidro-bg-barra);-webkit-backdrop-filter:var(--vidro-blur-fechado);backdrop-filter:var(--vidro-blur-fechado)}
+}
+:root[data-theme="dark"] [data-ia-nav="true"]{--vidro-fio:inset 0 0 0 1px rgba(255,255,255,.04)}
+
+/* divisórias entre os grupos da barra lateral (e do trilho do esqueleto): no claro o --line; no escuro mais apagado (55%) */
+:root{--sb-divisoria:color-mix(in oklab, var(--line), var(--muted) 9%)}
+:root[data-theme="dark"]{--sb-divisoria:color-mix(in oklab, var(--line) 55%, transparent)}
+/* busca do topo no escuro: o texto de exemplo na mesma cor da especialidade da conta ("Cardiologia", --muted) */
+:root[data-theme="dark"] [data-busca-topo]::placeholder{color:var(--muted);opacity:1}
+/* menu da conta do topo, no claro: sem o fio e com a sombra um pouco mais forte (--elev-xl) */
+:root:not([data-theme="dark"]) [role="menu"][aria-label="Conta"][data-pop]{border-color:transparent!important;box-shadow:var(--elev-xl)!important}
+/* painel da Rede Neural no escuro: hover dos botões (Nova conversa, Recolher) em tinta translúcida um pouco mais forte que o repouso */
+:root[data-theme="dark"] [data-ia-nav="true"]{--ice-2:rgba(255,255,255,.13)}
+
+/* grade de 4 cards (KPIs): 4 numa linha quando cabem (180px cada); se não, 2 em cima e 2 embaixo, nunca 3 + 1. --g4 é o gap da grade.
+   A coluna mínima é ¼ da largura quando ¼ ≥ 180px; abaixo disso vira ½ (a conta com * 1000 escolhe um dos dois). No celular fica como era. */
+[data-grade4]{--g4:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(calc((100% - 3 * var(--g4)) / 4),min(calc((100% - var(--g4)) / 2),calc((var(--g4min,180px) - (100% - 3 * var(--g4)) / 4) * 1000)))),1fr))!important}
+/* Grade de 3 cards (Kyon Pay, saldos): os 3 numa linha quando cabem 320px cada, senão um embaixo do outro, nunca 2 + 1 */
+[data-grade3]{--g3:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(calc((100% - 2 * var(--g3)) / 3),calc((320px - (100% - 2 * var(--g3)) / 3) * 1000))),1fr))}
+@media (max-width:767px){[data-grade4]{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important}}
+
+/* barra da seleção do Molde Lista (data-bulk): abre o próprio espaço (sem empurrar a tabela de uma vez), a barra desce e acende, os botões entram em cascata */
+@keyframes kyon-bulk-abre{from{grid-template-rows:0fr;margin-bottom:calc(-1 * var(--bulk-gap,16px))}to{grid-template-rows:1fr;margin-bottom:0}}
+@keyframes kyon-bulk-barra{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kyon-bulk-item{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+[data-bulk]{display:grid;grid-template-rows:1fr;animation:kyon-bulk-abre .38s cubic-bezier(.32,.72,0,1) both}
+[data-bulk-in]{min-height:0;overflow:hidden;padding:4px;margin:-4px}
+[data-bulk-barra]{transform-origin:50% 0;animation:kyon-bulk-barra .44s cubic-bezier(.32,.72,0,1) both}
+[data-bulk-barra]>*{animation:kyon-bulk-item .32s cubic-bezier(.2,.75,.15,1) both}
+[data-bulk-barra]>:nth-child(2){animation-delay:.05s}
+[data-bulk-barra]>:nth-child(3){animation-delay:.09s}
+[data-bulk-barra]>:nth-child(4){animation-delay:.13s}
+[data-bulk-barra]>:nth-child(n+5){animation-delay:.17s}
+@media (prefers-reduced-motion:reduce){[data-bulk],[data-bulk-barra],[data-bulk-barra]>*{animation:none}}
+
+/* Fio do card por cima do conteúdo: o fio de 1px do card branco (inset na sombra) fica por baixo dos filhos,
+   então o fundo do hover de uma linha cobria o fio e parecia sair do card. Uma camada ::after repete o fio
+   por cima de tudo (sem eventos), e o hover fica dentro do contorno. */
+[style*="var(--sombra-card"]:not([style^="position"]):not([style*=" position:"]){position:relative}
+[style*="var(--sombra-card"]::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--fio-card);pointer-events:none;z-index:1}
+[style*="var(--sombra-card"][style*="position: static"]::after{display:none}
+
+/* Rede Neural no celular: o histórico de conversas abre numa folha de tela inteira no vidro da folha do Menu
+   (--vidro-bg + --vidro-blur, fio branco por dentro, hover e item atual translúcidos) e entra da esquerda para a direita;
+   a barra de abas sai enquanto ela está aberta (abasFora no Topbar) */
+@keyframes kyon-folha-esq{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes kyon-folha-esq-item{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+[data-ia-folha="true"]{--ice:var(--sb-hover);--ice-2:rgba(22,34,74,.11);--new-bg:var(--sb-atual);background:var(--vidro-solido);box-shadow:var(--vidro-fio);animation:kyon-folha-esq .42s cubic-bezier(.32,.72,0,1) both}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-ia-folha="true"]{background:var(--vidro-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+}
+:root[data-theme="dark"] [data-ia-folha="true"]{--ice-2:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+[data-ia-folha="true"]>*{animation:kyon-folha-esq-item .46s cubic-bezier(.32,.72,0,1) .06s both}
+@media (prefers-reduced-motion:reduce){[data-ia-folha="true"],[data-ia-folha="true"]>*{animation:none}}
+
+/* texto de badge que encolhe com o card: dentro de um container (container-type:inline-size), abaixo de 320px de conteúdo
+   o [data-txt-longo] dá lugar ao [data-txt-curto] (Kyon Pay, cards de saldo) */
+[data-txt-curto]{display:none}
+@container (max-width:319px){[data-txt-longo]{display:none}[data-txt-curto]{display:inline}}
+
+/* Sala de Telemedicina, prontuário: entra deslizando da direita com mola (no telefone deitado, de baixo) e o conteúdo chega em cascata; sai mais rápido pelo mesmo lado. Animação no próprio vidro (nunca opacidade num ancestral, que cortaria o desfoque) */
+@keyframes kyon-pront-entra{from{opacity:0;transform:translateX(32px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kyon-pront-sai{from{opacity:1;transform:none}to{opacity:0;transform:translateX(32px) scale(.97)}}
+@keyframes kyon-pront-entra-y{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes kyon-pront-sai-y{from{opacity:1;transform:none}to{opacity:0;transform:translateY(40px)}}
+@keyframes kyon-pront-item{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+[data-pront="entra"]{animation:kyon-pront-entra .46s cubic-bezier(.32,.72,0,1) both;transform-origin:right center}
+[data-pront="sai"]{animation:kyon-pront-sai .26s cubic-bezier(.4,0,.9,.6) both;transform-origin:right center;pointer-events:none}
+[data-pront="entra"][data-pront-lado="baixo"]{animation-name:kyon-pront-entra-y}
+[data-pront="sai"][data-pront-lado="baixo"]{animation-name:kyon-pront-sai-y}
+[data-pront="entra"] > *{animation:kyon-pront-item .42s cubic-bezier(.32,.72,0,1) .05s both}
+[data-pront="entra"] > :nth-child(2){animation-delay:.1s}
+[data-pront="entra"] > :nth-child(3){animation-delay:.15s}
+@media (prefers-reduced-motion:reduce){[data-pront],[data-pront] > *{animation:none!important}}
+
+/* Sala de Telemedicina: com o menu aberto sobre o vídeo, o X do topo em tinta translúcida (os botões do vídeo), não o --ice chapado */
+html:has([data-tele-sala]) header[data-kyon-shell="topbar"] button[aria-label="Fechar menu"]{--ice:var(--vidro-video-btn);--ice-2:var(--vidro-video-btn-h);color:var(--ink)!important}
+
+/* Sala de Telemedicina: quando a barra lateral do computador abre (288px), o card da paciente desliza para o lado e fica à mesma folga da borda dela (20px); mesmos tempos da barra (abre .28s, recolhe .2s) */
+[data-tele-paciente]{transition:transform .2s cubic-bezier(.32,.72,0,1),opacity .24s,visibility .24s}
+html:has([data-kyon-shell="sidebar"] [data-sb-aberta="true"]) [data-tele-paciente]{transform:translateX(228px);transition-duration:.28s}
+@media (prefers-reduced-motion:reduce){[data-tele-paciente]{transition:none}}

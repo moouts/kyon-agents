@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:var(--elev-lg);
+  --elev-xl:var(--elev-xl);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+<script src="./image-slot.js"></script>
+</helmet>
+<header data-kyon-shell="topbar" data-topo-vidro="{{ topoVidro }}" data-tour-nome="{{ userName }}" style="height:64px;box-sizing:border-box;background:{{ topoBg }};border-bottom:1px solid {{ topoFio }};transition:background-color .2s,border-color .2s;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text)">
+  <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
+    <div style="height:100%;display:flex;align-items:center;gap:var(--s1);padding:0 var(--s3) 0 var(--s5)">
+      <div style="display:flex;align-items:center;gap:var(--s3);flex:1;min-width:0">
+        <!-- símbolo; com o menu aberto o logo completo entra por cima, no mesmo ponto e na mesma escala, revelado por uma janela que desliza (só transform, regra [data-logo-troca] em css/app-base.css) -->
+        <a href="Gestor Dashboard.dc.html" aria-label="Kyon Agents, ir para o início" data-logo-troca="{{ logoAbertoC }}" data-logo-marca="{{ logoMarca }}" style="position:relative;display:block;flex:none;width:34.1px;height:24px"><img data-logo-simb="" src="marca/kyon-simbolo-azul.png?v=20261121c" alt="Kyon Med" width="34" height="24" loading="eager" fetchpriority="high" style="position:absolute;top:0;left:0;display:block;width:34.1px;height:24px;max-width:none"></img><span data-logo-caixa="" aria-hidden="true"><span data-logo-mov=""><sc-if value="{{ temPay }}" hint-placeholder-val="{{ false }}"><img data-logo-nome="claro" data-logo-qual="pay" src="marca/kyon-pay-fundo-claro.png?v=20261121c" alt="" aria-hidden="true" width="157" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:156.814px;height:28.018px;max-width:none"></img><img data-logo-nome="escuro" data-logo-qual="pay" src="marca/kyon-pay-fundo-escuro.png?v=20261121c" alt="" aria-hidden="true" width="157" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:156.814px;height:28.018px;max-width:none"></img></sc-if><img data-logo-nome="claro" data-logo-qual="med" src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="" aria-hidden="true" width="165" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:164.74px;height:28.018px;max-width:none"></img><img data-logo-nome="escuro" data-logo-qual="med" src="marca/kyon-med-fundo-escuro.png?v=20261121c" alt="" aria-hidden="true" width="165" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:164.74px;height:28.018px;max-width:none"></img></span></span></a>
+      </div>
+      <button aria-label="Buscar" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--text);transition:background .16s" style-hover="background:var(--ice)">
+        <span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/search.svg) center/20px 20px no-repeat;mask:url(icones/search.svg) center/20px 20px no-repeat"></span>
+      </button>
+      <button aria-label="Notificações" style="position:relative;width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--text);--bf:0" style-hover="--bf:1;--nb:color-mix(in oklab, var(--blue), var(--blue-h) 50%)">
+        <span style="position:relative;width:20px;height:20px"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--bf,0));transition:opacity .16s;-webkit-mask:url(icones/bell.svg) center/20px 20px no-repeat;mask:url(icones/bell.svg) center/20px 20px no-repeat"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--bf);transition:opacity .16s;-webkit-mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat;mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat"></span></span>
+        <span style="position:absolute;top:5px;right:4px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--nb,var(--blue));transition:background .16s;color:var(--on-accent,#FFFFFF);font-size:13px;font-weight:500;line-height:18px;text-align:center">3</span>
+      </button>
+      <!-- conta (Marcelo Andrade) no canto direito; some com o menu aberto, que usa o espaço para o logo completo e o X -->
+      <sc-if value="{{ contaC }}" hint-placeholder-val="{{ true }}">
+        <div style="position:relative;min-width:0;display:flex;align-items:center;gap:var(--s1);margin-left:var(--s1)">
+        <!-- ícones do menu da conta: já carregados e decodificados com a página (uma camada de máscara por ícone num ponto invisível), para não piscarem ao abrir o menu -->
+        <span aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;-webkit-mask:{{ preIcones }};mask:{{ preIcones }};background:currentColor"></span>
+        <button data-tour="ajuda" ref="{{ acctBtnRef }}" onClick="{{ toggleAcct }}" aria-label="{{ userName }}" aria-haspopup="menu" aria-expanded="{{ acctExpanded }}" style="height:48px;display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;font:inherit;text-align:left;min-width:0;transition:background .16s" style-hover="background:var(--ice);--crm-bg:var(--ice-2)">
+          <span title="Arraste uma foto de perfil" style="position:relative;width:40px;height:40px;flex:none;border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);display:grid;place-items:center;font-size:14px;font-weight:600">{{ userInitials }}<image-slot id="{{ avatarId }}" shape="circle" placeholder="Foto" style="position:absolute;inset:0;display:block;width:40px;height:40px;color:transparent"></image-slot></span>
+          <sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">
+            <span style="display:flex;flex-direction:column;min-width:0;line-height:1.25">
+              <span title="{{ userName }}" style="font-size:14.5px;font-weight:500;color:var(--ink);white-space:nowrap">{{ userShort }}</span>
+              <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap">{{ metaCurto }}<sc-if value="{{ false }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:4px;height:20px;margin:1px 0;padding:0 7px 0 5px;border-radius:6px;font-size:12px;font-weight:600;line-height:1;background:var(--crm-bg,var(--ice));color:var(--muted);transition:background .16s"><span aria-hidden="true" style="width:13px;height:13px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat;mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat"></span>{{ crmTxt }}</span></sc-if></span>
+            </span>
+          </sc-if>
+          <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+        </button>
+        <sc-if value="{{ acctOpen }}" hint-placeholder-val="{{ false }}">
+          <!-- menu da conta 4px acima da borda de baixo do topo (64px): o wrapper tem 48px centrado em 63px de conteúdo + 1px de fio -->
+          <div ref="{{ acctMenuRef }}" role="menu" aria-label="Conta" data-pop="" style="position:absolute;right:0;top:calc(100% + (63px - 100%) / 2 - 4px);z-index:50;width:280px;padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-fr);box-shadow:var(--elev-lg);display:flex;flex-direction:column;gap:2px">
+            <sc-for list="{{ acctLinks }}" as="al" hint-placeholder-count="4">
+              <a role="menuitem" href="{{ al.href }}" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s3);border-radius:var(--r-md);color:var(--text);font-size:15px;--mi-ic:var(--muted);transition:background .16s,color .16s" style-hover="background:var(--ice);color:color-mix(in oklab, var(--text) 55%, var(--muted));--mi-ic:color-mix(in oklab, var(--muted) 65%, var(--surface))"><span style="width:18px;height:18px;background:var(--mi-ic);transition:background .16s;-webkit-mask:{{ al.mask }};mask:{{ al.mask }}"></span>{{ al.label }}</a>
+            </sc-for>
+            <!-- aparência: começa no modo do dispositivo (prefers-color-scheme) e só fica fixo depois que a pessoa escolhe (js/tema.js) -->
+            <div role="group" aria-label="Aparência" data-tema-sel="" style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:var(--s1);padding:4px;border-radius:17px;background:var(--ice)">
+              <span aria-hidden="true" style="position:absolute;top:4px;left:4px;width:calc(50% - 5px);height:40px;border-radius:13px;background:var(--surface);box-shadow:0 1px 2px rgba(16,24,40,.065),0 2px 8px rgba(16,24,40,.05);transform:{{ temaX }};transition:transform .26s cubic-bezier(.32,.72,0,1)"></span>
+              <sc-for list="{{ temas }}" as="tm" hint-placeholder-count="2">
+                <button type="button" role="menuitemradio" aria-checked="{{ tm.on }}" onClick="{{ tm.pick }}" style="position:relative;height:40px;border:0;padding:0 var(--s2);background:transparent;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap;color:{{ tm.fg }};cursor:pointer;transition:color .16s"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ tm.mask }};mask:{{ tm.mask }}"></span>{{ tm.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ menuAberto }}" hint-placeholder-val="{{ false }}">
+        <button aria-label="Fechar menu" onClick="{{ onMenu }}" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:var(--ice);cursor:pointer;display:grid;place-items:center;color:var(--text);transition:background .16s" style-hover="background:var(--ice-2)">
+          <span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/x.svg) center/20px 20px no-repeat;mask:url(icones/x.svg) center/20px 20px no-repeat"></span>
+        </button>
+      </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+    <div ref="{{ headRef }}" style="height:100%;display:grid;grid-template-columns:{{ wideCols }};align-items:center;gap:var(--s4);padding:0 var(--s6) 0 {{ widePadL }}">
+      <sc-if value="{{ wideLogo }}" hint-placeholder-val="{{ false }}">
+        <a href="Gestor Dashboard.dc.html" aria-label="Kyon Agents, ir para o início" data-logo-troca="{{ logoAberto }}" style="position:relative;display:block;flex:none;width:34.1px;height:24px;margin-right:var(--s1)"><img data-logo-simb="" src="marca/kyon-simbolo-azul.png?v=20261121c" alt="Kyon Med" width="34" height="24" loading="eager" fetchpriority="high" style="position:absolute;top:0;left:0;display:block;width:34.1px;height:24px;max-width:none"></img><span data-logo-caixa="" aria-hidden="true"><span data-logo-mov=""><img data-logo-nome="claro" src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="" aria-hidden="true" width="165" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:164.74px;height:28.018px;max-width:none"></img><img data-logo-nome="escuro" src="marca/kyon-med-fundo-escuro.png?v=20261121c" alt="" aria-hidden="true" width="165" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:164.74px;height:28.018px;max-width:none"></img></span></span></a>
+      </sc-if>
+      <label style="height:44px;max-width:420px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s2) 0 var(--s4);opacity:{{ buscaOp }};visibility:{{ buscaVis }};transition:opacity .2s,visibility .2s,border-color .16s,background .16s;background:var(--ice);border:1px solid transparent;border-radius:var(--r-md);cursor:text;transition:border-color .16s,background .16s" style-hover="background:var(--ice-2)">
+        <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
+        <input data-busca-topo="" placeholder="{{ searchPh }}" aria-keyshortcuts="{{ atalhoAria }}" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--text)"></input>
+        <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}"><span style="flex:none;height:26px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--surface);color:var(--muted);font-size:13px;font-weight:500;line-height:26px;white-space:nowrap">{{ atalho }}</span></sc-if>
+      </label>
+      <div style="display:flex;align-items:center;justify-content:flex-end;gap:var(--s3);min-width:0">
+        <button aria-label="Notificações" style="position:relative;width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--text);--bf:0" style-hover="--bf:1;--nb:color-mix(in oklab, var(--blue), var(--blue-h) 50%)">
+          <span style="position:relative;width:20px;height:20px"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--bf,0));transition:opacity .16s;-webkit-mask:url(icones/bell.svg) center/20px 20px no-repeat;mask:url(icones/bell.svg) center/20px 20px no-repeat"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--bf);transition:opacity .16s;-webkit-mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat;mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat"></span></span>
+          <span style="position:absolute;top:5px;right:4px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--nb,var(--blue));transition:background .16s;color:var(--on-accent,#FFFFFF);font-size:13px;font-weight:500;line-height:18px;text-align:center">3</span>
+        </button>
+        <span style="width:1px;height:28px;background:var(--line);flex:none"></span>
+        <button data-tour="clinica-seletor" title="{{ clinic }}" style="height:44px;flex:none;min-width:0;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4) 0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);cursor:pointer;font:inherit;color:var(--ink);--cl-tx:var(--text);--cl-ic:var(--muted);transition:background var(--t-micro)" style-hover="background:var(--ice-2);--cl-tx:color-mix(in oklab, var(--text) 55%, var(--muted));--cl-ic:color-mix(in oklab, var(--muted) 65%, var(--ice-2))">
+          <span style="width:18px;height:18px;flex:none;background:var(--cl-ic,var(--muted));transition:background var(--t-micro);-webkit-mask:url(icones/building-2.svg) center/18px 18px no-repeat;mask:url(icones/building-2.svg) center/18px 18px no-repeat"></span>
+          <sc-if value="{{ clinicLabel }}" hint-placeholder-val="{{ true }}"><span style="font-size:14.5px;font-weight:500;color:var(--cl-tx,var(--text));transition:color var(--t-micro);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:{{ clinicMax }}">{{ clinicTxt }}</span></sc-if>
+          <span style="width:16px;height:16px;flex:none;background:var(--cl-ic,var(--muted));transition:background var(--t-micro);-webkit-mask:url(icones/chevrons-up-down.svg) center/16px 16px no-repeat;mask:url(icones/chevrons-up-down.svg) center/16px 16px no-repeat"></span>
+        </button>
+        <div style="position:relative;min-width:0;display:flex;align-items:center;gap:var(--s1)">
+        <!-- ícones do menu da conta: já carregados e decodificados com a página (uma camada de máscara por ícone num ponto invisível), para não piscarem ao abrir o menu -->
+        <span aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;-webkit-mask:{{ preIcones }};mask:{{ preIcones }};background:currentColor"></span>
+        <button data-tour="ajuda" ref="{{ acctBtnRef }}" onClick="{{ toggleAcct }}" aria-label="{{ userName }}" aria-haspopup="menu" aria-expanded="{{ acctExpanded }}" style="height:48px;display:flex;align-items:center;gap:var(--s3);padding:4px var(--s3) 4px 4px;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;font:inherit;text-align:left;min-width:0;transition:background .16s" style-hover="background:var(--ice);--crm-bg:var(--ice-2)">
+          <span title="Arraste uma foto de perfil" style="position:relative;width:40px;height:40px;flex:none;border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);display:grid;place-items:center;font-size:14px;font-weight:600">{{ userInitials }}<image-slot id="{{ avatarId }}" shape="circle" placeholder="Foto" style="position:absolute;inset:0;display:block;width:40px;height:40px;color:transparent"></image-slot></span>
+          <sc-if value="{{ nomeConta }}" hint-placeholder-val="{{ true }}">
+            <span style="display:flex;flex-direction:column;min-width:0;line-height:1.25">
+              <span title="{{ userName }}" style="font-size:14.5px;font-weight:500;color:var(--ink);white-space:nowrap">{{ userShort }}</span>
+              <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap">{{ metaTxt }}<sc-if value="{{ crmTemCrm }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:4px;height:20px;margin:1px 0;padding:0 7px 0 5px;border-radius:6px;font-size:12px;font-weight:600;line-height:1;background:var(--crm-bg,var(--ice));color:var(--muted);transition:background .16s"><span aria-hidden="true" style="width:13px;height:13px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat;mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat"></span>{{ crmTxt }}</span></sc-if></span>
+            </span>
+          </sc-if>
+          <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+        </button>
+        <sc-if value="{{ acctOpen }}" hint-placeholder-val="{{ false }}">
+          <!-- menu da conta 4px acima da borda de baixo do topo (64px): o wrapper tem 48px centrado em 63px de conteúdo + 1px de fio -->
+          <div ref="{{ acctMenuRef }}" role="menu" aria-label="Conta" data-pop="" style="position:absolute;right:0;top:calc(100% + (63px - 100%) / 2 - 4px);z-index:50;width:280px;padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-fr);box-shadow:var(--elev-lg);display:flex;flex-direction:column;gap:2px">
+            <sc-for list="{{ acctLinks }}" as="al" hint-placeholder-count="4">
+              <a role="menuitem" href="{{ al.href }}" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s3);border-radius:var(--r-md);color:var(--text);font-size:15px;--mi-ic:var(--muted);transition:background .16s,color .16s" style-hover="background:var(--ice);color:color-mix(in oklab, var(--text) 55%, var(--muted));--mi-ic:color-mix(in oklab, var(--muted) 65%, var(--surface))"><span style="width:18px;height:18px;background:var(--mi-ic);transition:background .16s;-webkit-mask:{{ al.mask }};mask:{{ al.mask }}"></span>{{ al.label }}</a>
+            </sc-for>
+            <!-- aparência: começa no modo do dispositivo (prefers-color-scheme) e só fica fixo depois que a pessoa escolhe (js/tema.js) -->
+            <div role="group" aria-label="Aparência" data-tema-sel="" style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:var(--s1);padding:4px;border-radius:17px;background:var(--ice)">
+              <span aria-hidden="true" style="position:absolute;top:4px;left:4px;width:calc(50% - 5px);height:40px;border-radius:13px;background:var(--surface);box-shadow:0 1px 2px rgba(16,24,40,.065),0 2px 8px rgba(16,24,40,.05);transform:{{ temaX }};transition:transform .26s cubic-bezier(.32,.72,0,1)"></span>
+              <sc-for list="{{ temas }}" as="tm" hint-placeholder-count="2">
+                <button type="button" role="menuitemradio" aria-checked="{{ tm.on }}" onClick="{{ tm.pick }}" style="position:relative;height:40px;border:0;padding:0 var(--s2);background:transparent;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap;color:{{ tm.fg }};cursor:pointer;transition:color .16s"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ tm.mask }};mask:{{ tm.mask }}"></span>{{ tm.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        </div>
+        <!-- menu aberto: o X fecha, no canto direito, depois da conta, num círculo -->
+        <sc-if value="{{ menuAberto }}" hint-placeholder-val="{{ false }}">
+          <button aria-label="Fechar menu" onClick="{{ onMenu }}" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:var(--ice);cursor:pointer;display:grid;place-items:center;color:var(--text);transition:background .16s" style-hover="background:var(--ice-2)">
+            <span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/x.svg) center/20px 20px no-repeat;mask:url(icones/x.svg) center/20px 20px no-repeat"></span>
+          </button>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+    <!-- barra de abas (Responsivo Shell): a navegação do app em todas as larguras, no lugar da barra lateral. 56px + área segura,
+         ícone 24px, rótulo 13px; cada item na largura do nome, mínimo 48px, vãos iguais; em tela larga os itens ficam numa faixa
+         central de até 600px. Fica no bloco da Topbar (z 10): acima do conteúdo; a folha do menu (z 50) termina acima dela. -->
+    <sc-if value="{{ temAbas }}" hint-placeholder-val="{{ true }}">
+    <nav ref="{{ navRef }}" aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc({{ abasH }} + env(safe-area-inset-bottom));padding:0 calc(max({{ abasLado }}, (100% - {{ abasMax }}) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max({{ abasLado }}, (100% - {{ abasMax }}) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line);transform:{{ abasY }};transition:transform .28s cubic-bezier(.32,.72,0,1)">
+      <span ref="{{ indRef }}" data-aba-ind="" aria-hidden="true" style="position:absolute;top:{{ abasIndTop }};left:0;width:64px;height:56px;border-radius:var(--r-md);background:var(--sb-atual, var(--active));opacity:0;pointer-events:none"></span>
+      <sc-for list="{{ abas }}" as="t" hint-placeholder-count="5">
+        <sc-if value="{{ t.link }}" hint-placeholder-val="{{ true }}">
+          <a href="{{ t.href }}" onClick="{{ t.onClick }}" data-aba="{{ t.i }}" data-on="{{ t.on }}" data-tour="{{ t.tour }}" aria-current="{{ t.atual }}" style="position:relative;min-width:48px;padding:0 var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};text-decoration:none;transition:color .16s">
+            <span data-aba-ico="" aria-hidden="true" style="position:relative;width:24px;height:24px"><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fc }};transition:opacity .2s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fo }};transition:opacity .2s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span><sc-if value="{{ t.pay }}" hint-placeholder-val="{{ false }}"><span data-pay-ic="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22.752px;height:27px;background:currentColor;-webkit-mask:url(marca/kyon-pay-menu.png?v=20261121c) center/100% 100% no-repeat;mask:url(marca/kyon-pay-menu.png?v=20261121c) center/100% 100% no-repeat"></span></sc-if></span>{{ t.label }}
+            <sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:13px;line-height:18px;text-align:center">{{ t.badge }}</span></sc-if>
+          </a>
+        </sc-if>
+        <sc-if value="{{ t.botao }}" hint-placeholder-val="{{ false }}">
+          <button type="button" data-aba="{{ t.i }}" data-on="{{ t.on }}" data-tour="menu" ref="{{ menuBtnRef }}" onClick="{{ t.onClick }}" aria-expanded="{{ menuExpanded }}" aria-haspopup="dialog" style="position:relative;min-width:48px;padding:0 var(--s1);border:0;background:transparent;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};transition:color .16s">
+            <span data-aba-ico="" aria-hidden="true" style="position:relative;width:24px;height:24px"><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fc }};transition:opacity .2s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fo }};transition:opacity .2s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span></span>{{ t.label }}
+          </button>
+        </sc-if>
+      </sc-for>
+    </nav>
+    </sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1168,&quot;height&quot;:64},&quot;compact&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;menuOpen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;clinic&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Clínica Vitta Cardio, Moema&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;userName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Marcelo Andrade&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;userMeta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Gestor · Rede Vitta Saúde&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onMenu&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const kyonCheio = n => (window.kyonIconeCheio ? window.kyonIconeCheio(n) : kyonIcone(n));
+const calmo = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOLA = 'cubic-bezier(.3,1.3,.5,1)';
+// altura da barra de abas: 72px no celular, 80px a partir de 768px
+const abasAlt = w => (w >= 768 ? '80px' : '72px');
+// Mac (navegador ou app instalado) mostra ⌘K; Windows e o resto, Ctrl K
+const MAC = typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '');
+// "Refazer o tour" leva ao roteiro do perfil da tela (js/tour-roteiros.js: tela de início + ?tour=perfil); clínica é o padrão
+const TOUR_INICIO = { clinica: 'Dashboard Clínica.dc.html', gestor: 'Gestor Dashboard.dc.html', paciente: 'Paciente.dc.html', admin: 'Painel Administrativo.dc.html' };
+const tourHref = meta => { const m = meta || ''; const p = /^gestor/i.test(m) ? 'gestor' : /^paciente/i.test(m) ? 'paciente' : /^admin/i.test(m) ? 'admin' : 'gestor'; return TOUR_INICIO[p] + '?tour=' + p; };
+// barra de abas (a navegação do app em todas as larguras): cinco destinos por perfil (Responsivo Shell). [rótulo, ícone, tela, contador, outras telas que acendem a aba]
+// Sem tela é o Menu: abre a folha. Tela fora das abas acende o Menu, que é por onde ela se alcança.
+const ABAS = {
+  clinica: [['Início','house','Dashboard Clínica'],['Agenda','calendar-days','Agenda'],['Conversas','messages-square','CRM WhatsApp',7,['WhatsApp','Atendimentos']],['Pacientes','users','Pacientes',0,['Ficha do Paciente','Prontuário','Prontuario Modal']],['Menu','menu']],
+  gestor: [['Início','house','Gestor Dashboard'],['Clínicas','hospital','Policlínicas',0,['Policlínica']],['Slots','layers','Planos e Slots'],['Agenda','calendar-days','Agenda'],['Menu','menu']],
+  admin: [['Início','house','Painel Administrativo'],['Oncologia','heart-pulse','Oncologia'],['Triagem','list-checks','Oncologia Triagem'],['Agente','brilhos','Agente da Plataforma'],['Menu','menu']]
+  // paciente: a própria tela (Paciente.dc.html) desenha a barra dela, que troca de seção sem recarregar
+};
+// alvos do tour guiado que moravam na barra lateral
+// tablet/iPad e app do computador: mais destinos entre Pacientes (ou a última aba) e o Menu, conforme a largura. [largura mínima, aba]
+const ABAS_MAIS = {
+  clinica: [[768, ['Espera','armchair','Sala de Espera']], [768, ['Telemedicina','video','Telemedicina']], [768, ['Chat','message-square-text','Chat da Equipe']],
+    [1024, ['Rede Neural','brilhos','Medical AI']], [1024, ['Kyon Pay','carteira','Kyon Pay']], [1024, ['Relatórios','chart-column','Relatórios']],
+    [1280, ['Faturamento','receipt-text','Faturamento']], [1280, ['Formulários','clipboard-list','Formulários']]],
+  gestor: [[768, ['Usuários','users-round','Usuários e Permissões']], [768, ['Portfólio','briefcase-business','Portfólio']],
+    [1024, ['Formulários','clipboard-list','Formulários']], [1024, ['IA','brilhos','Integrações de IA']], [1280, ['Chat','message-square-text','Chat da Equipe']], [1280, ['API','code-xml','APIs']]],
+  admin: [[768, ['Carreiras','briefcase','Carreiras']]]
+};
+const listaAbas = (perfil, w) => {
+  const base = ABAS[perfil] || [];
+  if (!base.length) return base;
+  const mais = (ABAS_MAIS[perfil] || []).filter(([min]) => w >= min).map(([, t]) => t);
+  return base.slice(0, -1).concat(mais, base.slice(-1));
+};
+const TOUR_ABA = { Agenda: 'nav-agenda', Conversas: 'nav-whatsapp', Slots: 'nav-slots', Agente: 'nav-agente' };
+// barra de abas só onde a navegação é ela (celular, tablet/iPad, app instalado do Mac e do Windows: js/tema.js); no navegador do computador o trilho lateral da tela navega
+const usaAbas = w => typeof window !== 'undefined' && (window.kyonAbas ? window.kyonAbas(w) : w < 1024);
+const TELAS_PERFIL = { gestor: ['Gestor Dashboard','Policlínicas','Policlínica','Planos e Slots','Portfólio','Usuários e Permissões'], admin: ['Painel Administrativo','Agente da Plataforma','Carreiras','Oncologia','Oncologia Triagem'], paciente: ['Paciente'] };
+const telaAtual = () => typeof window === 'undefined' ? '' : decodeURIComponent(window.location.pathname.split('/').pop() || '').normalize('NFC').replace(/\.dc\.html$/, '');
+const perfilDe = (tela, meta) => Object.keys(TELAS_PERFIL).find(k => TELAS_PERFIL[k].includes(tela)) || (/^gestor/i.test(meta || '') ? 'gestor' : /^admin/i.test(meta || '') ? 'admin' : /^paciente/i.test(meta || '') ? 'paciente' : 'gestor');
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, acct: false, toque: null, tema: typeof window !== 'undefined' && window.kyonTema && window.kyonTema() ? window.kyonTema().modo : 'claro' };
+  menuBtnRef = React.createRef(); acctBtnRef = React.createRef(); acctMenuRef = React.createRef(); navRef = React.createRef(); indRef = React.createRef(); headRef = React.createRef();
+  // começa em false: sem abas próprias (Paciente desenha a barra dela e publica --abas), o Topbar não mexe em nada
+  _abas = false;
+  componentDidMount() {
+    if (this.props.marca) this._marca = setTimeout(() => this.setState({ marcaOn: true }), 420);
+    // w: largura da janela (regras das telas); cw: largura do próprio topo (menor quando um painel fica ao lado, como na Rede Neural)
+    this.onResize = () => { const w = window.innerWidth, h = this.headRef.current, cw = h ? Math.round(h.getBoundingClientRect().width) : w; if (w !== this.state.w || cw !== this.state.cw) this.setState({ w, cw }); };
+    window.addEventListener('resize', this.onResize);
+    // ⌘K no Mac, Ctrl K no Windows: leva à busca do topo
+    this.onAtalho = e => { if ((e.key === 'k' || e.key === 'K') && (MAC ? e.metaKey : e.ctrlKey) && !e.altKey && !e.shiftKey) { const i = document.querySelector('[data-busca-topo]'); if (i && i.getClientRects().length) { e.preventDefault(); i.focus(); i.select(); } } };
+    window.addEventListener('keydown', this.onAtalho);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    if (this.headRef.current) this.ro.observe(this.headRef.current);
+    this.onResize();
+    // o logo completo fica invisível até o menu abrir: decodifica já, para a revelação não esperar a imagem
+    // os ícones do menu da conta também: a máscara só busca a imagem quando o menu aparece, então busca e decodifica já
+    ['user-round','circle-help','party-popper','compass'].forEach(n => { const i = new Image(); i.src = kyonIcone(n); if (i.decode) i.decode().catch(() => {}); });
+    setTimeout(() => { document.querySelectorAll('[data-logo-nome]').forEach(i => { if (i.decode) i.decode().catch(() => {}); }); }, 300);
+    // Esc fecha o menu da conta (foco volta ao botão) e o menu do telefone; clique fora fecha o menu da conta
+    this.onDocKey = e => {
+      if (e.key !== 'Escape') return;
+      if (this.state.acct) { this.closeAcct(true); return; }
+      // a tela pode fechar o menu no mesmo Esc: só alterna se ele continuar aberto depois dela
+      if (this.props.menuOpen) setTimeout(() => { if (this.props.menuOpen && this.props.onMenu) this.props.onMenu(); }, 0);
+    };
+    this.onDocDown = e => {
+      if (!this.state.acct) return;
+      const b = this.acctBtnRef.current, m = this.acctMenuRef.current;
+      if ((b && b.contains(e.target)) || (m && m.contains(e.target))) return;
+      this.closeAcct(false);
+    };
+    document.addEventListener('keydown', this.onDocKey);
+    document.addEventListener('pointerdown', this.onDocDown, true);
+    // tema trocado aqui, em outra aba ou pelo sistema (sem escolha manual): o seletor acompanha
+    this.onTema = e => { const m = e && e.detail ? e.detail.modo : (window.kyonTema ? window.kyonTema().modo : 'claro'); if (m !== this.state.tema) this.setState({ tema: m }); };
+    window.addEventListener('kyon-tema', this.onTema); this.onTema();
+    // voltar pelo histórico (bfcache) traz a tela como estava no toque: a aba tocada apaga e a da tela volta a acender
+    this.onShow = e => { if (e.persisted && this.state.toque != null) this.setState({ toque: null }); };
+    window.addEventListener('pageshow', this.onShow);
+    this.syncAbas();
+    this.pilula();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.pilula());
+  }
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this.onAtalho);
+    clearTimeout(this._marca);
+    clearTimeout(this._ir);
+    window.removeEventListener('pageshow', this.onShow);
+    window.removeEventListener('resize', this.onResize); this.ro && this.ro.disconnect();
+    document.removeEventListener('keydown', this.onDocKey);
+    document.removeEventListener('pointerdown', this.onDocDown, true);
+    window.removeEventListener('kyon-tema', this.onTema);
+    if (this._lock) document.documentElement.style.overflow = document.body.style.overflow = '';
+    if (this._abas) { document.body.style.paddingBottom = ''; document.documentElement.style.removeProperty('--abas'); }
+  }
+  // ---------- troca de aba ----------
+  // Toque: a aba acende na hora (ícone cheio, cor, "pulo" do ícone), a pílula desliza até ela e a tela troca quando a
+  // pílula assenta (220ms). O índice vai para o sessionStorage: o esqueleto e a tela nova acendem a mesma aba e a pílula
+  // entra assentando. Tocar na aba da tela atual sobe a página. Cmd/Ctrl/meio-clique seguem o link normal.
+  irAba(e, i, destino, jaAqui) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const nav = this.navRef.current, el = nav && nav.querySelector('[data-aba="' + i + '"] [data-aba-ico]');
+    if (jaAqui && !this.props.menuOpen) { window.scrollTo({ top: 0, behavior: calmo() ? 'auto' : 'smooth' }); this.pular(el); return; }
+    try { sessionStorage.setItem('kyon-aba', JSON.stringify({ i, tela: destino, t: Date.now() })); } catch (x) {}
+    const href = destino + '.dc.html';
+    if (calmo()) { location.href = href; return; }
+    this.setState({ toque: i });
+    this.pular(el);
+    clearTimeout(this._ir); this._ir = setTimeout(() => { location.href = href; }, 220);
+  }
+  pular(el) {
+    if (!el || !el.animate || calmo()) return;
+    el.animate([{ scale: 1 }, { scale: .8, offset: .35 }, { scale: 1.12, offset: .7 }, { scale: 1 }], { duration: 380, easing: 'ease-out' });
+  }
+  // seleção: quadrado arredondado que cobre a aba inteira (ícone e rótulo), na tinta do item atual da barra lateral (--sb-atual);
+  // mede o item, desliza com mola; sem animação na primeira pintura e quando a janela muda de largura
+  pilula() {
+    const nav = this.navRef.current, ind = this.indRef.current;
+    if (!nav || !ind) return;
+    const on = nav.querySelector('[data-on="1"]');
+    if (!on) { ind.style.opacity = '0'; return; }
+    const iw = Math.max(64, on.offsetWidth + 16);
+    const x = Math.round(on.offsetLeft + on.offsetWidth / 2 - iw / 2), w = nav.offsetWidth;
+    if (x === this._indX && w === this._indW) return;
+    const primeira = this._indX == null, mudouLargura = !primeira && w !== this._indW;
+    ind.style.transition = primeira || mudouLargura || calmo() ? 'none' : 'transform .42s ' + MOLA + ', width .42s ' + MOLA + ', opacity .2s';
+    ind.style.width = iw + 'px';
+    ind.style.transform = 'translateX(' + x + 'px)';
+    ind.style.opacity = '1';
+    if (primeira && !calmo() && ind.animate) {
+      // chegou por toque numa aba: a pílula assenta no lugar (continua o que o toque começou na tela anterior)
+      let veio = false;
+      try { const g = JSON.parse(sessionStorage.getItem('kyon-aba') || 'null'); veio = !!g && Date.now() - g.t < 6000 && g.tela === telaAtual(); if (veio) sessionStorage.removeItem('kyon-aba'); } catch (x) {}
+      if (veio) ind.animate([{ scale: .6, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 360, easing: MOLA });
+    }
+    this._indX = x; this._indW = w;
+  }
+  // componentDidUpdate só recebe prevProps: o estado anterior fica guardado aqui
+  syncAbas() {
+    const on = usaAbas(this.state.w) && !!ABAS[perfilDe(telaAtual(), this.props.userMeta)];
+    // a partir de 768px (tablet/iPad, apps do Mac e do Windows) a barra é um pouco mais alta: 80px
+    const alt = 'calc(' + abasAlt(this.state.w) + ' + env(safe-area-inset-bottom))';
+    if (on === this._abas && (!on || alt === this._abasAlt)) return;
+    this._abas = on; this._abasAlt = alt;
+    // telas que rolam o documento ganham o respiro no body; telas de altura fixa (chat, IA, sala) descontam --abas
+    document.body.style.paddingBottom = on ? alt : '';
+    if (on) document.documentElement.style.setProperty('--abas', alt); else document.documentElement.style.removeProperty('--abas');
+  }
+  componentDidUpdate() {
+    this.syncAbas();
+    this.pilula();
+    if (this.state.acct && !this._acctWas) { const f = this.acctMenuRef.current && this.acctMenuRef.current.querySelector('[role="menuitem"]'); f && f.focus(); }
+    this._acctWas = this.state.acct;
+    // menu do telefone aberto: o corpo não rola; ao fechar, o foco volta ao Menu da barra de abas se ficou perdido
+    const lock = !!this.props.menuOpen;
+    if (lock !== !!this._lock) {
+      this._lock = lock;
+      document.documentElement.style.overflow = document.body.style.overflow = lock ? 'hidden' : '';
+      const a = document.activeElement;
+      if (!lock && this.menuBtnRef.current && (!a || a === document.body || !a.isConnected)) this.menuBtnRef.current.focus();
+    }
+  }
+  closeAcct(refocus) { this.setState({ acct: false }); if (refocus && this.acctBtnRef.current) this.acctBtnRef.current.focus(); }
+  renderVals() {
+    const compact = !!this.props.compact;
+    const open = !!this.props.menuOpen;
+    const roomy = this.state.w >= 1180, cw = this.state.cw || this.state.w;
+    return {
+      compact, wide: !compact, roomy, tight: !roomy, atalho: MAC ? '⌘K' : 'Ctrl K', atalhoAria: MAC ? 'Meta+K' : 'Control+K',
+      // tablet/iPad e apps (topo de 640 a 999px): nome curto da clínica (sem "Clínica" e sem a unidade) e o nome de quem está logado, sem o CRM;
+      // a busca fica mais estreita para caber
+      clinicMax: cw >= 1000 ? '280px' : '140px',
+      clinicLabel: cw >= 640,
+      clinicTxt: cw >= 1000 ? (this.props.clinic ?? 'Clínica Vitta Cardio, Moema') : (this.props.clinic ?? 'Clínica Vitta Cardio, Moema').replace(/^Clínica\s+/, '').replace(/,.*$/, ''),
+      nomeConta: roomy || cw >= 640, crmConta: roomy,
+      searchPh: this.state.w >= 1080 ? 'Buscar paciente, consulta ou documento' : 'Buscar',
+      clinic: this.props.clinic ?? 'Clínica Vitta Cardio, Moema',
+      temaX: this.state.tema === 'escuro' ? 'translateX(calc(100% + 2px))' : 'translateX(0)',
+      temas: [['claro','Modo claro','sun'],['escuro','Modo escuro','moon']].map(([k, label, ic]) => {
+        const on = this.state.tema === k;
+        return { label, on: on ? 'true' : 'false', fg: on ? 'var(--ink)' : 'var(--muted)', mask: 'url(icones/' + (on ? 'preenchido/' : '') + ic + '.svg) center/14px 14px no-repeat',
+          pick: () => { if (window.kyonTema) window.kyonTema(k); this.setState({ tema: k }); } };
+      }),
+      acctOpen: this.state.acct, acctExpanded: this.state.acct ? 'true' : 'false', toggleAcct: () => this.setState(s => ({ acct: !s.acct })),
+      navRef: this.navRef, indRef: this.indRef,
+      menuBtnRef: this.menuBtnRef, headRef: this.headRef, acctBtnRef: this.acctBtnRef, acctMenuRef: this.acctMenuRef, menuExpanded: open ? 'true' : 'false',
+      // menu aberto (ou abasFora, folha de outra tela por cima, como o histórico da Rede Neural no celular): a barra de abas desce e sai; o X do topo fecha o menu
+      menuAberto: open, contaC: !open, abasY: open || this.props.abasFora ? 'translateY(100%)' : 'none',
+      // menu aberto: o topo fica no mesmo vidro da folha do menu e sem o fio de baixo (os dois viram uma peça só)
+      // o vidro fica numa camada ::before do topo (regra [data-topo-vidro] em css/app-base.css): backdrop-filter no próprio header
+      // faria dele o bloco de contenção da barra de abas fixa que mora dentro dele
+      topoVidro: open ? 'true' : 'false', topoBg: open ? 'transparent' : 'var(--surface)', topoFio: open ? 'transparent' : 'var(--fio-casca, #E0E3EA)',
+      // menu aberto: o símbolo vira o logo completo; no topo largo a busca sai para o logo não passar por cima dela
+      logoAberto: open ? 'true' : 'false',
+      // topo compacto com marca="pay" (Kyon Pay): o símbolo vira o logo Kyon Pay logo depois de a tela abrir, com a mesma revelação do menu;
+      // com o menu aberto o logo é o da Kyon Med
+      temPay: this.props.marca === 'pay', logoMarca: open || this.props.marca !== 'pay' ? 'med' : 'pay',
+      logoAbertoC: open || (this.props.marca === 'pay' && this.state.marcaOn) ? 'true' : 'false', buscaOp: open && !compact ? '0' : '1', buscaVis: open && !compact ? 'hidden' : 'visible',
+      preIcones: ['user-round','circle-help','party-popper','compass'].map(n => 'url(' + kyonIcone(n) + ') 0 0/1px 1px no-repeat').join(','),
+      acctLinks: [['Meu Perfil','Administração.dc.html','user'],['Ajuda e documentação','Documentação.dc.html','circle-help'],["What's New",'Novidades.dc.html','party-popper'],['Refazer o tour',tourHref(this.props.userMeta),'compass']].map(([label, href, icon]) => ({ label, href, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat' })),
+      userName: this.props.userName ?? 'Marcelo Andrade',
+      userInitials: (this.props.userName ?? 'Marcelo Andrade').replace(/^Dra?\.\s/, '').split(/\s+/).filter(Boolean).map((p, i, a) => i === 0 || i === a.length - 1 ? p[0] : '').join('').toUpperCase(),
+      avatarId: 'avatar-' + (this.props.userName ?? 'Marcelo Andrade').normalize('NFD').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/\s+/g, '-'),
+      // primeiro nome na barra; o nome completo fica no title
+      userShort: (this.props.userName ?? 'Marcelo Andrade').replace(/^((?:Dra?\.\s)?\S+).*$/, '$1'),
+      userMeta: this.props.userMeta ?? 'Gestor · Rede Vitta Saúde',
+      // topo compacto (celular): só a função, sem a rede ("Gestor"), para o símbolo e a busca não se apertarem
+      metaCurto: String(this.props.userMeta ?? 'Gestor · Rede Vitta Saúde').split(' · ')[0],
+      // CRM num badge cinza com o caduceu, depois da especialidade
+      ...(() => { const m = String(this.props.userMeta ?? 'Gestor · Rede Vitta Saúde'); const i = m.indexOf(' · CRM'); return i < 0 ? { metaTxt: m, temCrm: false, crmTemCrm: false, crmTxt: '' } : { metaTxt: m.slice(0, i), temCrm: true, crmTemCrm: roomy, crmTxt: m.slice(i + 3) }; })(),
+      onMenu: () => this.props.onMenu && this.props.onMenu(),
+      temAbas: usaAbas(this.state.w) && !!ABAS[perfilDe(telaAtual(), this.props.userMeta)],
+      // app (barra de abas) com o topo largo: sem trilho, o símbolo da Kyon abre o topo, antes da busca
+      wideLogo: !compact && usaAbas(this.state.w),
+      // com trilho, a busca fica à mesma distância da barra lateral (borda em 68px) que do topo e da base: 9,5px (68 + 9,5 = 77,5 → 5,5px além da coluna de 72)
+      widePadL: usaAbas(this.state.w) ? 'var(--s6)' : '5.5px', wideCols: !compact && usaAbas(this.state.w) ? 'auto minmax(0,1fr) auto' : 'minmax(0,1fr) auto',
+      // faixa central das abas: 600px com as cinco; cresce 110px por aba a mais
+      // celular 72px com 12px nas laterais; a partir de 768px 80px (quadrado da aba atual centrado) com 24px
+      abasH: abasAlt(this.state.w), abasIndTop: this.state.w >= 768 ? '12px' : '8px', abasLado: this.state.w >= 768 ? 'var(--s6)' : 'var(--s3)',
+      abasMax: (600 + Math.max(0, listaAbas(perfilDe(telaAtual(), this.props.userMeta), this.state.w).length - 5) * 110) + 'px',
+      abas: (() => {
+        const tela = telaAtual(), lista = listaAbas(perfilDe(tela, this.props.userMeta), this.state.w);
+        const aqui = ([, , destino, , outras]) => !!destino && (destino === tela || (outras || []).includes(tela));
+        const temAba = lista.some(aqui), toque = this.state.toque;
+        return lista.map((t, i) => {
+          const [label, icon, destino, n] = t;
+          // tocada agora vence: acende antes de a tela trocar
+          const atual = toque != null ? toque === i : destino ? !open && aqui(t) : (open || !temAba);
+          return { i, label, tour: TOUR_ABA[label] || '', on: atual ? '1' : '0',
+            // Kyon Pay: logo do menu enviado pelo usuário (marca/kyon-pay-menu.png) em uma cor só, a do item, no lugar da carteira
+            pay: label === 'Kyon Pay',
+            mask: label === 'Kyon Pay' ? 'linear-gradient(transparent,transparent)' : 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', maskF: label === 'Kyon Pay' ? 'linear-gradient(transparent,transparent)' : 'url(' + kyonCheio(icon) + ') center/24px 24px no-repeat',
+            fc: atual ? 0 : 1, fo: atual ? 1 : 0,
+            badge: n || false, cor: atual ? 'var(--blue)' : 'var(--muted)',
+            link: !!destino, botao: !destino, href: destino ? destino + '.dc.html' : '', atual: atual && destino ? 'page' : 'false',
+            onClick: destino ? (e => this.irAba(e, i, destino, aqui(t))) : (() => this.props.onMenu && this.props.onMenu()) };
+        });
+      })()
+    };
+  }
+}
+</script>
+</body>
+</html>
