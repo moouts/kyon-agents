@@ -72,8 +72,9 @@ a:hover{color:var(--blue-h)}
         <button onClick="{{ openInvite }}" style="position:relative;top:{{ convTop }};height:52px;padding:0 26px;display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)"><span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Convidar pessoa</button>
       </div>
       <span role="status" aria-live="polite" style="font-size:15px;font-weight:500;color:var(--ok-text)">{{ toast }}</span>
-      <div style="display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:14px;color:var(--muted)">
-        <sc-for list="{{ legend }}" as="l" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;gap:var(--s2)"><span data-badge="" data-badge-ic="none" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 7px;border-radius:var(--r-sm);font-size:13px;font-weight:600;background:{{ l.bg }};color:{{ l.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ l.ic }};mask:{{ l.ic }}"></span>{{ l.k }}</span>{{ l.v }}</span></sc-for>
+      <!-- legenda dos níveis: cada item num card branco (badge + descrição) -->
+      <div style="display:flex;flex-wrap:wrap;gap:var(--s3);font-size:14px;color:var(--muted)">
+        <sc-for list="{{ legend }}" as="l" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;gap:var(--s2);padding:9px var(--s4) 9px 9px;border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sombra-card,inset 0 0 0 1px var(--line))"><span data-badge="" data-badge-ic="none" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 7px;border-radius:var(--r-sm);font-size:13px;font-weight:600;background:{{ l.bg }};color:{{ l.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ l.ic }};mask:{{ l.ic }}"></span>{{ l.k }}</span>{{ l.v }}</span></sc-for>
       </div>
 
       <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
@@ -102,7 +103,7 @@ a:hover{color:var(--blue-h)}
                       <option value="Sem acesso">Sem acesso</option><option value="Leitura">Leitura</option><option value="Operação">Operação</option><option value="Administração">Administração</option>
                     </select>
                     <span aria-hidden="true" style="position:absolute;left:11px;top:13.5px;width:15px;height:15px;pointer-events:none;background:{{ c.fg }};-webkit-mask:{{ c.ic }};mask:{{ c.ic }}"></span>
-                    <span style="position:absolute;right:9px;top:14px;width:14px;height:14px;pointer-events:none;background:{{ c.chev }};-webkit-mask:url(icones/chevron-down.svg) center/14px 14px no-repeat;mask:url(icones/chevron-down.svg) center/14px 14px no-repeat"></span>
+                    <span style="position:absolute;right:13px;top:14px;width:14px;height:14px;pointer-events:none;background:{{ c.chev }};-webkit-mask:url(icones/chevron-down.svg) center/14px 14px no-repeat;mask:url(icones/chevron-down.svg) center/14px 14px no-repeat"></span>
                   </span>
                 </sc-for>
               </div>
