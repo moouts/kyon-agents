@@ -11,6 +11,7 @@ Painel do gestor (carteira de policlínicas, agentes de IA, WhatsApp, slots) ref
 - Policlínicas (Molde Lista, `layout: cards`): pílulas e busca numa linha só sempre que cabem (`pills-baixo` com `linha-min` 0, `recolhe-abaixo` 0 e `busca-min` 150; a busca encolhe antes das pílulas); a cidade num badge cinza com o pino (`map-pin`) abaixo do título, na largura do card; os três pontos sem círculo, só com `--ice` no hover.
 - Portfólio: Exportar relatório sobe 6px a partir de 768px; rodapé dos números em badge com ícone (verde com `trending-up`, cinza com `building-2` e `chart-column`, vermelho com `circle-alert`); o plano (Receita por plano, tabela e lista) num badge colorido sem ícone, nas cores do Dashboard.
 - Planos e Slots: filtros de estado numa linha só, em carrossel que rola de lado e arrasta com o mouse (`arrastaIni`/`arrastaClique`, passados no `renderVals`: método da classe sozinho não chega ao template), com o seletor de policlínica (248px) à direita na mesma linha; no celular o seletor desce, na largura toda. "slots inadimplentes" num badge vermelho com `circle-alert`.
+- Botão principal do cabeçalho a partir de 768px: Nova policlínica, Contratar slots e Exportar relatório sobem 6px; Convidar pessoa (subtítulo em duas linhas) sobe 10px (`top` negativo, sem mexer no resto).
 - Usuários e Permissões: no subtítulo, "A equipe de cada clínica é gerida dentro dela." sempre na linha de baixo.
 - Dados do protótipo são fictícios. Nunca usar nome, e-mail ou telefone real.
 
