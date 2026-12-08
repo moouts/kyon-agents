@@ -240,7 +240,7 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       ctxShort: c.short,
       k1: String(Math.round(6 * t)), k2: String(Math.round(48 * t)), k3: String(Math.round(11 * t)),
-      ctx: { name: c.name, meta: `${c.city} · CNPJ ${c.cnpj}, plano`, plan: c.plan, planBg: PLAN[c.plan][0], planFg: PLAN[c.plan][1], ini: iniClinica(c.name), avBg: corClinica(c.name)[0], avFg: corClinica(c.name)[1] },
+      ctx: { name: c.name, meta: `${c.city.replace(', ', '/')}, CNPJ ${c.cnpj}, plano`, plan: c.plan, planBg: PLAN[c.plan][0], planFg: PLAN[c.plan][1], ini: iniClinica(c.name), avBg: corClinica(c.name)[0], avFg: corClinica(c.name)[1] },
       // Nova policlínica sobe 6px a partir de 768px, sem mexer no resto do cabeçalho
       novaTop: isMobile ? '0' : '-6px',
       ctxAv: isMobile ? '48px' : '64px', ctxAvFs: isMobile ? '17px' : '21px',
