@@ -73,8 +73,8 @@ a:hover{color:var(--blue-h)}
       </div>
       <span role="status" aria-live="polite" style="font-size:15px;font-weight:500;color:var(--ok-text)">{{ toast }}</span>
       <!-- legenda dos níveis: cada item num card branco (badge + descrição) -->
-      <div style="display:flex;flex-wrap:wrap;gap:var(--s3);font-size:14px;color:var(--muted)">
-        <sc-for list="{{ legend }}" as="l" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;gap:var(--s2);padding:9px var(--s4) 9px 9px;border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sombra-card-leve,inset 0 0 0 1px var(--line))"><span data-badge="" data-badge-ic="none" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 7px;border-radius:var(--r-sm);font-size:13px;font-weight:600;background:{{ l.bg }};color:{{ l.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ l.ic }};mask:{{ l.ic }}"></span>{{ l.k }}</span>{{ l.v }}</span></sc-for>
+      <div style="display:flex;flex-wrap:wrap;gap:{{ legGap }};font-size:{{ legFs }};color:var(--muted)">
+        <sc-for list="{{ legend }}" as="l" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;gap:{{ legIn }};white-space:nowrap;padding:{{ legPad }};border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sombra-card-leve,inset 0 0 0 1px var(--line))"><span data-badge="" data-badge-ic="none" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:{{ legBPad }};border-radius:var(--r-sm);font-size:{{ legBFs }};font-weight:600;background:{{ l.bg }};color:{{ l.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ l.ic }};mask:{{ l.ic }}"></span>{{ l.k }}</span>{{ l.v }}</span></sc-for>
       </div>
 
       <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
@@ -90,20 +90,20 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ showMatrix }}" hint-placeholder-val="{{ true }}">
         <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);overflow-x:auto;overscroll-behavior-x:contain;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div role="table" style="min-width:{{ minW }};padding:var(--s2) 0">
-            <div role="row" style="display:grid;grid-template-columns:{{ gridCols }};gap:var(--s3);align-items:end;min-height:56px;padding:0 var(--s6) var(--s2);font-size:13px;font-weight:500;color:var(--muted)">
+            <div role="row" style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ tGap }};align-items:end;min-height:56px;padding:0 {{ tPadX }} var(--s2);font-size:13px;font-weight:500;color:var(--muted)">
               <span role="columnheader">Pessoa</span>
               <sc-for list="{{ clinics }}" as="c" hint-placeholder-count="5"><span role="columnheader" style="line-height:1.3;text-wrap:balance">{{ c }}</span></sc-for>
             </div>
             <sc-for list="{{ people }}" as="p" hint-placeholder-count="5">
-              <div role="row" style="display:grid;grid-template-columns:{{ gridCols }};gap:var(--s3);align-items:center;min-height:68px;padding:var(--s2) var(--s6);border-top:1px solid var(--line)">
-                <span role="cell" style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ p.name }}</span><span style="display:flex;align-items:center;gap:6px;min-width:0"><sc-if value="{{ p.voce }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="flex:none;display:inline-flex;align-items:center;height:22px;padding:0 var(--s2);border-radius:var(--r-sm);font-size:12px;font-weight:600;background:var(--new-bg);color:var(--blue-h)">Você</span></sc-if><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">{{ p.meta }}</span></span></span>
+              <div role="row" style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ tGap }};align-items:center;min-height:68px;padding:var(--s2) {{ tPadX }};border-top:1px solid var(--line)">
+                <span role="cell" style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ p.name }}</span><span style="display:flex;align-items:center;gap:6px;min-width:0"><sc-if value="{{ p.voce }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="position:relative;top:{{ voceTop }};flex:none;display:inline-flex;align-items:center;height:22px;padding:0 var(--s2);border-radius:var(--r-sm);font-size:12px;font-weight:600;background:var(--new-bg);color:var(--blue-h)">Você</span></sc-if><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">{{ p.meta }}</span></span></span>
                 <sc-for list="{{ p.cells }}" as="c" hint-placeholder-count="5">
                   <span role="cell" style="position:relative;display:block">
-                    <select aria-label="{{ c.aria }}" title="{{ c.title }}" disabled="{{ c.locked }}" value="{{ c.v }}" onChange="{{ c.set }}" style="width:100%;height:42px;padding:0 27px 0 31px;border:1px solid {{ c.bd }};border-radius:var(--r-md);background:{{ c.bg }};color:{{ c.fg }};font-size:13px;font-weight:{{ c.fw }};appearance:none;-webkit-appearance:none;cursor:{{ c.cur }};outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)">
+                    <select aria-label="{{ c.aria }}" title="{{ c.title }}" disabled="{{ c.locked }}" value="{{ c.v }}" onChange="{{ c.set }}" style="width:100%;height:42px;padding:{{ selPad }};border:1px solid {{ c.bd }};border-radius:var(--r-md);background:{{ c.bg }};color:{{ c.fg }};font-size:{{ selFs }};font-weight:{{ c.fw }};appearance:none;-webkit-appearance:none;cursor:{{ c.cur }};outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)">
                       <option value="Sem acesso">Sem acesso</option><option value="Leitura">Leitura</option><option value="Operação">Operação</option><option value="Administração">Administração</option>
                     </select>
-                    <span aria-hidden="true" style="position:absolute;left:11px;top:13.5px;width:15px;height:15px;pointer-events:none;background:{{ c.fg }};-webkit-mask:{{ c.ic }};mask:{{ c.ic }}"></span>
-                    <span style="position:absolute;right:13px;top:14px;width:14px;height:14px;pointer-events:none;background:{{ c.chev }};-webkit-mask:url(icones/chevron-down.svg) center/14px 14px no-repeat;mask:url(icones/chevron-down.svg) center/14px 14px no-repeat"></span>
+                    <span aria-hidden="true" style="position:absolute;left:{{ icL }};top:{{ icT }};width:{{ icS }};height:{{ icS }};pointer-events:none;background:{{ c.fg }};-webkit-mask:{{ c.ic }};mask:{{ c.ic }};-webkit-mask-size:{{ icS }};mask-size:{{ icS }}"></span>
+                    <span style="position:absolute;right:{{ chR }};top:14px;width:14px;height:14px;pointer-events:none;background:{{ c.chev }};-webkit-mask:url(icones/chevron-down.svg) center/14px 14px no-repeat;mask:url(icones/chevron-down.svg) center/14px 14px no-repeat"></span>
                   </span>
                 </sc-for>
               </div>
@@ -220,9 +220,20 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       // Convidar pessoa sobe 16px a partir de 768px, sem mexer no resto do cabeçalho
       convTop: isMobile ? '0' : '-16px',
+      // legenda: de 768 a 1199px mais justa (texto 12,5px, respiros menores) para os três caberem numa linha em 1024px
+      legGap: !isMobile && w < 1200 ? 'var(--s2)' : 'var(--s3)', legFs: !isMobile && w < 1200 ? '12.5px' : '14px',
+      legIn: !isMobile && w < 1200 ? '6px' : 'var(--s2)', legPad: !isMobile && w < 1200 ? '6px 10px 6px 6px' : '9px var(--s4) 9px 9px',
+      legBPad: !isMobile && w < 1200 ? '0 10px 0 6px' : '0 var(--s3) 0 7px', legBFs: !isMobile && w < 1200 ? '12px' : '13px',
+      // "Você" 2px abaixo de 768 a 1199px (top, sem mexer no resto)
+      voceTop: !isMobile && w < 1200 ? '2px' : '0',
       legend: [['Leitura','vê tudo, não altera'],['Operação','agenda, pacientes e conversas'],['Administração','tudo, inclusive equipe e financeiro']].map(([k, v]) => { const t = { 'Leitura': ['var(--ice)','var(--text)'], 'Operação': ['var(--new-bg)','var(--blue-h)'], 'Administração': ['var(--tinta-roxo-bg)','var(--tinta-roxo-fg)'] }[k]; return { k, v, bg: t[0], fg: t[1], ic: 'url(icones/preenchido/' + LV[k][2] + '.svg) center/16px 16px no-repeat' }; }),
       isEmpty: empty, showMatrix: !empty && !isMobile, showList: !empty && isMobile,
-      clinics: CLINICS, gridCols: `minmax(180px,1.1fr) repeat(${CLINICS.length},minmax(140px,1fr))`, minW: (180 + CLINICS.length * 148 + 48) + 'px',
+      clinics: CLINICS, // de 768 a 1199px a tabela fica justa (colunas, folgas e selects menores) para caber sem rolar em 1024px; "Administração" inteiro
+      gridCols: !isMobile && w < 1200 ? `minmax(128px,.9fr) repeat(${CLINICS.length},minmax(128px,1fr))` : `minmax(180px,1.1fr) repeat(${CLINICS.length},minmax(154px,1fr))`,
+      minW: (!isMobile && w < 1200 ? 128 + CLINICS.length * 136 + 32 : 180 + CLINICS.length * 166 + 48) + 'px',
+      tGap: !isMobile && w < 1200 ? 'var(--s2)' : 'var(--s3)', tPadX: !isMobile && w < 1200 ? 'var(--s4)' : 'var(--s6)',
+      selPad: !isMobile && w < 1200 ? '0 21px 0 25px' : '0 27px 0 31px', selFs: !isMobile && w < 1200 ? '12.5px' : '13px',
+      icL: !isMobile && w < 1200 ? '9px' : '11px', icT: !isMobile && w < 1200 ? '14.5px' : '13.5px', icS: !isMobile && w < 1200 ? '13px' : '15px', chR: !isMobile && w < 1200 ? '7px' : '13px',
       people: PEOPLE.concat(this.state.invited).map(([name, meta, levels], pi) => {
         // P6-06: o dono da carteira não pode tirar o próprio acesso
         const owner = /^Você · dono/.test(meta);
