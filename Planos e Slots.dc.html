@@ -102,8 +102,8 @@ a:hover{color:var(--blue-h)}
           </span>
           <div role="tablist" aria-label="Estado dos slots" onPointerDown="{{ arrastaIni }}" onClickCapture="{{ arrastaClique }}" style="flex:1 1 0;min-width:0;display:flex;flex-wrap:nowrap;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:2px 0;{{ pilBox }}">
             <sc-for list="{{ filters }}" as="f" hint-placeholder-count="8">
-              <button onClick="{{ f.onClick }}" style="flex:none;white-space:nowrap;height:36px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s;--hov:{{ f.hover }}" style-hover="background:var(--hov)">
-                <span>{{ f.label }}</span><span style="font-variant-numeric:tabular-nums;color:{{ f.countFg }}">{{ f.count }}</span>
+              <button onClick="{{ f.onClick }}" style="flex:none;white-space:nowrap;height:36px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4) 0 6px;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s;--hov:{{ f.hover }}" style-hover="background:var(--hov)">
+                <span style="min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;flex:none;border-radius:var(--r-pill);display:grid;place-items:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;background:{{ f.countBg }};color:{{ f.countFg }}">{{ f.count }}</span><span>{{ f.label }}</span>
               </button>
             </sc-for>
           </div>
@@ -118,7 +118,7 @@ a:hover{color:var(--blue-h)}
               </div>
               <div style="display:flex;flex-direction:column;gap:2px">
                 <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ s.type }}</span>
-                <span style="font-size:15px;color:var(--muted)">{{ s.clinic }}</span>
+                <span data-badge="" data-badge-ic="none" style="align-self:flex-start;max-width:100%;margin-top:6px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 7px;box-sizing:border-box;border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--ice);color:var(--muted)"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/hospital.svg?v=2) center/15px 15px no-repeat;mask:url(icones/preenchido/hospital.svg?v=2) center/15px 15px no-repeat"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.clinic }}</span></span>
               </div>
               <div style="display:flex;align-items:baseline;gap:var(--s2)">
                 <span style="font-size:32px;line-height:1.1;font-weight:600;color:{{ s.priceFg }};letter-spacing:-.025em;font-variant-numeric:tabular-nums;text-decoration:{{ s.strike }}">{{ s.price }}</span>
@@ -126,7 +126,7 @@ a:hover{color:var(--blue-h)}
               </div>
               <div style="display:flex;flex-direction:column;gap:2px;padding-top:var(--s4);border-top:1px solid var(--line);line-height:1.4">
                 <span style="font-size:15px;color:{{ s.whoFg }}">{{ s.who }}</span>
-                <span style="font-size:13px;color:{{ s.noteFg }}">{{ s.note }}</span>
+                <span data-badge="" data-badge-ic="none" style="align-self:flex-start;max-width:100%;margin-top:6px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 7px;box-sizing:border-box;border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ s.noteBg }};color:{{ s.noteFg }}"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:{{ s.noteIc }};mask:{{ s.noteIc }}"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.note }}</span></span>
               </div>
               <sc-if value="{{ s.hasAction }}" hint-placeholder-val="{{ true }}">
                 <button style="align-self:flex-start;height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">{{ s.action }}</button>
@@ -242,7 +242,7 @@ class Component extends DCLogic {
         kStyle: b ? 'height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:var(--danger-bg);color:var(--danger-text)' : 'font-size:15px;color:var(--text)' }; }),
       filters: filters.map(([k, label]) => {
         const on = k === filter;
-        return { label, count: String(k === 'todos' ? byClinic.length : byClinic.filter(s => s[3] === k).length), bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countFg: on ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ filter: k }) };
+        return { label, count: String(k === 'todos' ? byClinic.length : byClinic.filter(s => s[3] === k).length), bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countBg: on ? 'var(--blue)' : 'var(--ice)', countFg: on ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', onClick: () => this.setState({ filter: k }) };
       }),
       clinic, onClinic: e => this.setState({ clinic: e.target.value }),
       // celular: carrossel de borda a borda e o seletor na linha de baixo, na largura toda
@@ -259,7 +259,10 @@ class Component extends DCLogic {
           code, type, clinic: cl, state, bg, fg, action, hasAction: !!action,
           price: free ? brl(0) : brl(PRICE[type]), priceFg: off ? 'var(--muted)' : 'var(--ink)', strike: state === 'Cancelado' ? 'line-through' : 'none',
           who, whoFg: state === 'Disponível' || off ? 'var(--muted)' : 'var(--ink)',
-          note, noteFg: state === 'Inadimplente' ? 'var(--danger-text)' : state === 'Aguardando Pagamento' || state === 'Teste Expirado' ? 'var(--warn)' : 'var(--muted)',
+          note, noteFg: state === 'Inadimplente' ? 'var(--danger-text)' : state === 'Aguardando Pagamento' || state === 'Teste Expirado' ? 'var(--warn)' : /^Pago/.test(note) ? 'var(--ok-text)' : /^Teste até/.test(note) ? 'var(--blue-h)' : 'var(--muted)',
+          // a nota (Renova em, Pago até, Teste até…) num badge com ícone: cinza; Pago até em verde; Teste até em azul; atraso em vermelho, pagamento pendente e teste expirado em amarelo
+          noteBg: state === 'Inadimplente' ? 'var(--danger-bg)' : state === 'Aguardando Pagamento' || state === 'Teste Expirado' ? 'var(--warn-bg)' : /^Pago/.test(note) ? 'var(--ok-bg)' : /^Teste até/.test(note) ? 'var(--new-bg)' : 'var(--ice)',
+          noteIc: 'url(icones/preenchido/' + (/^Renova/.test(note) ? 'calendar-sync' : /^Pago/.test(note) ? 'circle-check' : /^Cancelado/.test(note) ? 'calendar-days' : /atraso/.test(note) ? 'receipt-text' : 'clock') + '.svg?v=2) center/15px 15px no-repeat',
           delay: String(Math.min(i, 5) * .06)
         };
       }),
