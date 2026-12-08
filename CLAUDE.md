@@ -228,3 +228,4 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Gestor Dashboard no celular: subtítulo numa linha só (15px, menor nas telas mais estreitas, `subFs`); Trocar contexto alinhado à coluna do texto do card Contexto ativo (bolinha de 48px + 16px, `trocaMl`).
 - Meu perfil (Administração) no celular: subtítulo numa linha só (`subFs`, menor nas telas estreitas); cards com 20px de respiro e campos com 12px por dentro (`pfPad`/`pfIn`), para o e-mail caber inteiro sem baixar a fonte de 16px (abaixo disso o iPhone dá zoom no campo).
 - Usuários e Permissões no celular: a descrição da legenda quebra dentro do card (`legWs`), que nunca passa da borda da tela.
+- Molde Conexão no celular: o subtítulo perde a quebra fixa (`\n` vira espaço) e o texto corre direto; Testar conexão sobe para o lado do Revelar (48px, `testeCima`), com o resultado do teste na linha de baixo.

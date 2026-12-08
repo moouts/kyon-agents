@@ -119,9 +119,10 @@ a:hover{color:var(--blue-h)}
               <div style="display:flex;gap:var(--s2);flex-wrap:wrap">
                 <span style="flex:1 1 220px;min-width:0;height:48px;display:flex;align-items:center;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;color:var(--text);overflow:hidden;white-space:nowrap;text-overflow:ellipsis">{{ it.secretShown }}</span>
                 <button onClick="{{ it.reveal }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ it.revealLabel }}</button>
+                <sc-if value="{{ testeCima }}" hint-placeholder-val="{{ false }}"><button onClick="{{ it.test }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background-color .16s,box-shadow .16s" style-hover="background:var(--ice);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--line), var(--muted) 16%)">{{ it.testLabel }}</button></sc-if>
               </div>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)">
-                <button onClick="{{ it.test }}" style="height:46px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background-color .16s,box-shadow .16s" style-hover="background:var(--ice);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--line), var(--muted) 16%)">{{ it.testLabel }}</button>
+                <sc-if value="{{ testeBaixo }}" hint-placeholder-val="{{ true }}"><button onClick="{{ it.test }}" style="height:46px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background-color .16s,box-shadow .16s" style-hover="background:var(--ice);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--line), var(--muted) 16%)">{{ it.testLabel }}</button></sc-if>
                 <sc-if value="{{ it.hasTest }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:{{ it.testColor }}">{{ it.testResult }}</span></sc-if>
               </div>
             </div>
@@ -200,7 +201,10 @@ class Component extends DCLogic {
     const connected = st === 'conectado' || st === 'erro';
     const ask = c => this.setState({ confirm: c });
     return {
-      rootRef: this.rootRef, title: p.title || '', sub: p.sub || '', primary: p.primary || 'Conectar',
+      // celular: o subtítulo sem a quebra fixa, o texto corre direto
+      // celular: Testar conexão sobe para o lado do Revelar (o resultado do teste fica embaixo)
+      testeCima: typeof window !== 'undefined' && window.innerWidth < 768, testeBaixo: !(typeof window !== 'undefined' && window.innerWidth < 768),
+      rootRef: this.rootRef, title: p.title || '', sub: (p.sub || '').replace(/\s*\n\s*/g, typeof window !== 'undefined' && window.innerWidth < 768 ? ' ' : '\n'), primary: p.primary || 'Conectar',
       showHeaderCta: connected && !!p.primary,
       // sem título, subtítulo nem botão o cabeçalho não existe
       // estreito (celular): botões dos números mais compactos, para Reconectar e Trocar agente caberem numa linha com os ícones
