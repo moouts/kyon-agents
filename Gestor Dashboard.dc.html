@@ -131,7 +131,7 @@ a:hover{color:var(--blue-h)}
             </sc-for>
           </div>
         </sc-if>
-        <!-- cada número centrado sob o rótulo; no computador as quatro colunas na largura do conteúdo, a primeira na borda esquerda e a última na direita, com folgas iguais; no celular 2 × 2 -->
+        <!-- cada número centrado sob o rótulo, em quatro colunas iguais (cada uma centrada na sua quarta parte); no celular 2 × 2 -->
         <div style="{{ factsBox }};gap:var(--s4) var(--s3);padding-top:var(--s5);border-top:1px solid var(--line)">
           <sc-for list="{{ ctxFacts }}" as="f" hint-placeholder-count="4">
             <div style="display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
@@ -245,7 +245,7 @@ class Component extends DCLogic {
       ctx: { name: c.name, meta: `${c.city.replace(', ', '/')}, CNPJ ${c.cnpj}, plano`, plan: c.plan, planBg: PLAN[c.plan][0], planFg: PLAN[c.plan][1], ini: iniClinica(c.name), avBg: corClinica(c.name)[0], avFg: corClinica(c.name)[1] },
       // Nova policlínica sobe 6px a partir de 768px, sem mexer no resto do cabeçalho
       novaTop: isMobile ? '0' : '-6px',
-      factsBox: isMobile ? 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr))' : 'display:flex;flex-wrap:wrap;justify-content:space-between',
+      factsBox: isMobile ? 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr))' : 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr))',
       ctxAv: isMobile ? '48px' : '64px', ctxAvFs: isMobile ? '17px' : '21px',
       ctxFacts: [['Médicos', String(c.doctors)], ['Slots em uso', `${c.used} de ${c.slots}`], ['Consultas no mês', c.consultas.toLocaleString('pt-BR')], ['Receita estimada', c.rev ? 'R$ ' + c.rev.toLocaleString('pt-BR') : 'Em teste']].map(([k, v], j) => ({ k, v, ic: 'url(icones/' + ['stethoscope', 'layers', 'calendar-check', 'trending-up'][j] + '.svg) center/15px 15px no-repeat' })),
       atalhosSangra: w < 768 ? '-20px' : '0', atalhosResp: w < 768 ? '20px' : '0',
