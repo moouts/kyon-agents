@@ -50,7 +50,8 @@ a:hover{color:var(--blue-h)}
   <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s5)">
     <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px;min-width:0">
       <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">{{ title }}</h1>
-      <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">{{ sub }}</p>
+      <!-- quebra de linha no sub (&#10; no atributo) vira linha nova -->
+      <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty;white-space:pre-line">{{ sub }}</p>
     </div>
     <sc-if value="{{ showHeaderCta }}" hint-placeholder-val="{{ false }}">
       <button onClick="{{ onConnect }}" style="height:52px;padding:0 26px;display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">
