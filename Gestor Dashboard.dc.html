@@ -164,7 +164,7 @@ a:hover{color:var(--blue-h)}
                 <div style="display:flex;justify-content:space-between;font-size:13px;color:{{ c.sub }}"><span>{{ c.doctors }}</span><span style="font-variant-numeric:tabular-nums">{{ c.slots }}</span></div>
                 <div style="height:6px;border-radius:var(--r-pill);background:{{ c.track }};overflow:hidden"><div data-bar="{{ c.delay }}" style="height:100%;width:{{ c.usage }};border-radius:var(--r-pill);background:{{ c.barBg }};transform-origin:left center"></div></div>
               </div>
-              <button onClick="{{ c.onActivate }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:{{ c.actFg }};--acth:{{ c.actH }};cursor:{{ c.actCur }};transition:color var(--t-micro)" style-hover="color:var(--acth)">{{ c.actLabel }}<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ c.actIc }};mask:{{ c.actIc }}"></span></button>
+              <button onClick="{{ c.onActivate }}" style="margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:var(--s2) var(--s4);border:0;border-radius:var(--r-pill);background:{{ c.actBg }};font-size:15px;font-weight:500;line-height:1.25;color:{{ c.actFg }};--acth:{{ c.actH }};cursor:{{ c.actCur }};transition:background var(--t-micro)" style-hover="background:var(--acth)">{{ c.actLabel }}<span aria-hidden="true" style="display:{{ c.actIcD }};width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/circle-check.svg) center/16px 16px no-repeat;mask:url(icones/preenchido/circle-check.svg) center/16px 16px no-repeat"></span></button>
             </article>
           </sc-for>
         </div>
@@ -261,9 +261,11 @@ class Component extends DCLogic {
         sub: i === ctx ? 'color-mix(in oklab, var(--on-accent) 78%, transparent)' : 'var(--muted)',
         track: i === ctx ? 'color-mix(in oklab, var(--on-accent) 26%, transparent)' : 'var(--ice)',
         barBg: i === ctx ? 'var(--on-accent)' : 'var(--blue)',
-        actLabel: i === ctx ? 'Contexto ativo' : 'Ativar contexto', actFg: i === ctx ? 'var(--on-accent)' : 'var(--blue)',
-        actH: i === ctx ? 'var(--on-accent)' : 'var(--link-h)', actCur: i === ctx ? 'default' : 'pointer',
-        actIc: 'url(icones/' + (i === ctx ? 'preenchido/circle-check' : 'arrow-right') + '.svg) center/16px 16px no-repeat',
+        actLabel: i === ctx ? 'Contexto ativo' : 'Ativar contexto', actFg: i === ctx ? 'var(--on-accent)' : 'var(--ink)',
+        // botão cinza (Ativar contexto, sem seta); no card ativo, branco translúcido com o check
+        actBg: i === ctx ? 'color-mix(in oklab, var(--on-accent) 18%, transparent)' : 'var(--ice)',
+        actH: i === ctx ? 'color-mix(in oklab, var(--on-accent) 18%, transparent)' : 'var(--ice-2)', actCur: i === ctx ? 'default' : 'pointer',
+        actIcD: i === ctx ? 'block' : 'none',
         onActivate: () => this.setState({ ctx: i })
       }))
     };
