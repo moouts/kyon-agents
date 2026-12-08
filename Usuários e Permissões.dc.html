@@ -228,7 +228,8 @@ class Component extends DCLogic {
         const owner = /^Você · dono/.test(meta);
         return {
           name, voce: owner, meta: owner ? 'dono da carteira · seu acesso não pode ser reduzido' : meta,
-          cells: levels.map((l0, ci) => { const key = pi + ':' + ci, v = owner ? l0 : (lv[key] ?? l0); return { v, clinic: CLINICS[ci], aria: `${name} em ${CLINICS[ci]}`, locked: owner, cur: owner ? 'not-allowed' : 'pointer', title: owner ? 'Dono da carteira: acesso de Administração fixo' : '', bg: LV[v][0], fg: LV[v][1], ic: 'url(icones/preenchido/' + LV[v][2] + '.svg) center/15px 15px no-repeat', bd: LV[v][3], fw: LV[v][4], chev: LV[v][3] === 'transparent' ? LV[v][1] : 'var(--muted)', set: e => { if (owner) return; const val = e.target.value; this.setState(s => ({ lv: { ...s.lv, [key]: val } })); } }; })
+          // acesso fixo do dono da carteira (não editável): badge cinza (--ice, --muted), só os editáveis levam a cor do nível
+          cells: levels.map((l0, ci) => { const key = pi + ':' + ci, v = owner ? l0 : (lv[key] ?? l0); return { v, clinic: CLINICS[ci], aria: `${name} em ${CLINICS[ci]}`, locked: owner, cur: owner ? 'not-allowed' : 'pointer', title: owner ? 'Dono da carteira: acesso de Administração fixo' : '', bg: owner ? 'var(--ice)' : LV[v][0], fg: owner ? 'var(--muted)' : LV[v][1], ic: 'url(icones/preenchido/' + LV[v][2] + '.svg) center/15px 15px no-repeat', bd: LV[v][3], fw: LV[v][4], chev: owner ? 'var(--muted)' : LV[v][3] === 'transparent' ? LV[v][1] : 'var(--muted)', set: e => { if (owner) return; const val = e.target.value; this.setState(s => ({ lv: { ...s.lv, [key]: val } })); } }; })
         };
       }),
       invite, openInvite: () => this.openInvite(), closeInvite: () => this.closeInvite(), stop: e => e.stopPropagation(),
