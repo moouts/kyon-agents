@@ -57,9 +57,9 @@ a:hover{color:var(--blue-h)}
   </sc-if>
   <div style="flex:1;min-width:0;display:flex;flex-direction:column">
     <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
-      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Clínica Vitta Cardio, Moema" hint-size="100%,64px"></dc-import>
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="{{ ctxNome }}" hint-size="100%,64px"></dc-import>
       <div role="status" data-tour="faixa-contexto" style="min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s1) var(--s2) var(--s1) var(--s5);background:var(--ice);border-bottom:1px solid var(--hair)">
-        <span style="display:flex;align-items:center;gap:var(--s3);min-width:0;font-size:15px;color:var(--ink)"><span style="width:18px;height:18px;flex:none;background:var(--blue-h);-webkit-mask:url(icones/building-2.svg) center/18px 18px no-repeat;mask:url(icones/building-2.svg) center/18px 18px no-repeat"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Operando em <strong style="font-weight:600">Clínica Vitta Cardio, Moema</strong></span></span>
+        <span style="display:flex;align-items:center;gap:var(--s3);min-width:0;font-size:15px;color:var(--ink)"><span style="width:18px;height:18px;flex:none;background:var(--blue-h);-webkit-mask:url(icones/building-2.svg) center/18px 18px no-repeat;mask:url(icones/building-2.svg) center/18px 18px no-repeat"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Operando em <strong style="font-weight:600">{{ ctxNome }}</strong></span></span>
         <a href="Policlínicas.dc.html" style="flex:none;height:40px;padding:0 var(--s4);display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500">Sair do contexto</a>
       </div>
     </div>
@@ -72,8 +72,8 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ isResumo }}" hint-placeholder-val="{{ true }}">
         <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s5)">
           <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
-            <h1 style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Clínica Vitta Cardio, Moema</h1>
-            <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted)">São Paulo, SP · Acesso Completo, na carteira desde 03/2025</p>
+            <h1 style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ ctxNome }}</h1>
+            <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted)">{{ ctxSub }}</p>
           </div>
           <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--ok-bg);color:var(--ok-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Ativa</span>
         </div>
@@ -102,7 +102,7 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
         <button onClick="{{ toResumo }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:32px;padding:0;border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer"><span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/chevron-left.svg) center/16px 16px no-repeat;mask:url(icones/chevron-left.svg) center/16px 16px no-repeat"></span>Resumo da clínica</button>
         <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
-          <h1 style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Kyon Pay · Vitta Moema</h1>
+          <h1 style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Kyon Pay · {{ ctxCurto }}</h1>
           <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">O que entrou, o que está pendente e a sua comissão como gestor, só desta clínica.</p>
         </div>
         <div style="display:grid;grid-template-columns:{{ payCols }};gap:var(--s5)">
@@ -133,8 +133,16 @@ const PAY = [
   ['19/11 11:48','Unimed Nacional','Lote TISS outubro','Repasse','R$ 38.420,00','R$ 1.921,00','Em análise','info'],
   ['18/11 16:30','Juliana Siqueira','Consulta particular','Pix','R$ 450,00','R$ 22,50','Recebido','ok']
 ];
+// policlínica aberta: vem do Abrir de Policlínicas (?c=&cidade=&slot=&desde=) ou do contexto ativo (localStorage['kyon-contexto']); abrir uma policlínica a torna o contexto
+const CTX_PADRAO = { nome: 'Clínica Vitta Cardio, Moema', cidade: 'São Paulo, SP', slot: 'Acesso Completo', desde: '03/2025' };
+const ctxAtual = () => {
+  const q = new URLSearchParams(location.search);
+  if (q.get('c')) { const c = { nome: q.get('c'), cidade: q.get('cidade') || '', slot: q.get('slot') || '', desde: q.get('desde') || '' }; try { localStorage.setItem('kyon-contexto', JSON.stringify(c)); } catch (e) {} return c; }
+  try { const v = JSON.parse(localStorage.getItem('kyon-contexto') || 'null'); if (v && v.nome) return { ...CTX_PADRAO, slot: '', desde: '', ...v }; } catch (e) {}
+  return CTX_PADRAO;
+};
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: null };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: null, ctx: ctxAtual() };
   componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
@@ -164,6 +172,9 @@ class Component extends DCLogic {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      ctxNome: this.state.ctx.nome,
+      ctxCurto: this.state.ctx.nome.replace(/^(Clínica|Policlínica|Instituto|Centro Médico)\s+/, ''),
+      ctxSub: [this.state.ctx.cidade, this.state.ctx.slot && this.state.ctx.slot + (this.state.ctx.desde ? ', na carteira desde ' + this.state.ctx.desde : '')].filter(Boolean).join(' · '),
       isResumo: view === 'resumo', isPay: view === 'pay', toResumo: () => this.setState({ view: 'resumo' }),
       kpiCols: w >= 1280 ? 'repeat(5,minmax(0,1fr))' : w >= 640 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
       summary: [['Médicos','6','4 cardiologistas, 1 endócrino, 1 clínico','var(--muted)','40px'],['Consultas no mês','612','+8% em outubro','var(--ok-text)','40px'],['Receita no mês','R$ 186 mil','Até 20/11','var(--muted)','40px'],['WhatsApp','Conectado','2 números','var(--ok-text)','24px'],['Agente de IA','Ativo','38% de agendamento','var(--muted)','24px']].map(([label, value, note, noteColor, fs]) => ({ label, value, note, noteColor, fs })),

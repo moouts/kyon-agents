@@ -138,7 +138,7 @@ const BLANK = { nome: '', cnpj: '', cidade: '', tel: '', resp: '', email: '', ce
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, flow: false, step: 1, slot: 0, form: { ...BLANK }, err: {}, added: [], toast: '' };
   dlgRef = React.createRef();
-  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
+  componentDidMount() { if (new URLSearchParams(location.search).has('nova')) { history.replaceState(null, '', location.pathname); this.setState({ flow: true, step: 1, slot: 0, form: { ...BLANK }, err: {} }); } this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.removeEventListener('keydown', this.onFlowKey); document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
@@ -203,7 +203,7 @@ class Component extends DCLogic {
       ],
       pills: [{ label: 'Todas', count: ALL.length, on: true }, { label: 'Ativas', count: by('Ativa') }, { label: 'Em teste', count: by('Em teste') }, { label: 'Aguardando pagamento', count: by('Aguardando pagamento') }, { label: 'Inadimplentes', count: by('Inadimplente') }, { label: 'Canceladas', count: by('Cancelada') }],
       toast: this.state.toast,
-      cards: ALL.map(([title, city, badge, tone, med, cons, rec, sl, since]) => ({ title, meta: city, badge, tone, action: 'Abrir', href: 'Policlínica.dc.html', facts: [{ k: 'Médicos', v: String(med) }, { k: 'Consultas no mês', v: cons }, { k: 'Receita estimada', v: rec }, { k: 'Slot', v: sl }, { k: 'Na carteira desde', v: since }] })),
+      cards: ALL.map(([title, city, badge, tone, med, cons, rec, sl, since]) => ({ title, meta: city, badge, tone, action: 'Abrir', href: 'Policlínica.dc.html?' + new URLSearchParams({ c: title, cidade: city, slot: sl, desde: since }), facts: [{ k: 'Médicos', v: String(med) }, { k: 'Consultas no mês', v: cons }, { k: 'Receita estimada', v: rec }, { k: 'Slot', v: sl }, { k: 'Na carteira desde', v: since }] })),
       empty: { title: 'Nenhuma clínica na carteira ainda', text: 'Cada slot contratado habilita a gestão de uma policlínica. Cadastre a primeira e convide o responsável dela.', cta: 'Nova clínica' },
       flow, openFlow: () => this.setState({ flow: true, step: 1, slot: 0, form: { ...BLANK }, err: {} }), closeFlow: () => this.setState({ flow: false }), stop: e => e.stopPropagation(), dlgRef: this.dlgRef,
       flowErr: Object.values(err).filter(Boolean).join(' '),

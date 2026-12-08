@@ -76,7 +76,7 @@ a:hover{color:var(--blue-h)}
           </h1>
           <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Rede Vitta Saúde, 6 policlínicas em 3 estados.</p>
         </div>
-        <button data-tour="nova-clinica" data-tfa=".45" style="position:relative;top:{{ novaTop }};display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+        <button data-tour="nova-clinica" data-tfa=".45" onClick="{{ novaClinica }}" style="position:relative;top:{{ novaTop }};display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
           <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Nova policlínica
         </button>
       </div>
@@ -184,6 +184,9 @@ const CLINICS = [
   { name: 'Instituto Endócrino Paulista', short: 'Endócrino Paulista', city: 'Santo André, SP', plan: 'Growth', slots: 10, used: 9, doctors: 8, rev: 13800, cnpj: '27.330.145/0001-07', consultas: 518 },
   { name: 'Clínica Bem Viver', short: 'Bem Viver', city: 'Curitiba, PR', plan: 'Teste grátis', slots: 6, used: 2, doctors: 4, rev: 0, cnpj: '52.087.316/0001-66', consultas: 41 }
 ];
+// contexto ativo compartilhado entre as telas (Topbar e Policlínica leem): localStorage['kyon-contexto'] = { nome, cidade }
+const salvaCtx = c => { try { localStorage.setItem('kyon-contexto', JSON.stringify({ nome: c.name, cidade: c.city })); } catch (e) {} };
+const ctxSalvo = () => { try { const v = JSON.parse(localStorage.getItem('kyon-contexto') || 'null'); const i = v ? CLINICS.findIndex(c => c.name === v.nome) : -1; return i < 0 ? 0 : i; } catch (e) { return 0; } };
 // bolinha da clínica: iniciais das duas primeiras palavras do nome (sem "Clínica"/"Instituto" e sem a unidade), numa tinta fixa pelo nome
 const TINTAS = ['azul','verde','roxo','laranja','rosa','ceu'];
 const iniClinica = n => n.replace(/^(Clínica|Instituto)\s+/, '').split(/[,·]/)[0].trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
@@ -192,7 +195,7 @@ const PLAN = { Growth: ['var(--new-bg)','var(--blue-h)'], Scale: ['var(--new-bg)
 
 class Component extends DCLogic {
   rootRef = React.createRef();
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, kpiT: 1, ctx: 0, switching: false };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, kpiT: 1, ctx: ctxSalvo(), switching: false };
   componentDidMount() {
     document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
@@ -241,6 +244,8 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       ctxShort: c.short,
+      // Nova policlínica: o fluxo de 4 passos fica em Policlínicas (abre sozinho com ?nova=1)
+      novaClinica: () => { location.href = 'Policlínicas.dc.html?nova=1'; },
       k1: String(Math.round(6 * t)), k2: String(Math.round(48 * t)), k3: String(Math.round(11 * t)),
       ctx: { name: c.name, meta: `${c.city.replace(', ', '/')}, CNPJ ${c.cnpj}, plano`, plan: c.plan, planBg: PLAN[c.plan][0], planFg: PLAN[c.plan][1], ini: iniClinica(c.name), avBg: corClinica(c.name)[0], avFg: corClinica(c.name)[1] },
       // Nova policlínica sobe 6px a partir de 768px, sem mexer no resto do cabeçalho
@@ -252,7 +257,7 @@ class Component extends DCLogic {
       atalhos: [['Formulários','clipboard-list','Formulários','azul'],['WhatsApp','message-square-text','WhatsApp','verde'],['Usuários','users-round','Usuários e Permissões','roxo'],['Agenda','calendar-days','Agenda','laranja'],['Planos & Slots','layers','Planos e Slots','rosa']].map(([label, ic, tela, t]) => ({ label, href: encodeURI(tela + '.dc.html'), ic: 'url(icones/preenchido/' + ic + '.svg?v=2) center/18px 18px no-repeat', bg: 'var(--tinta-' + t + '-bg)', fg: 'var(--tinta-' + t + '-fg)', hov: 'color-mix(in oklab, var(--tinta-' + t + '-bg), var(--tinta-' + t + '-fg) 12%)' })),
       switching, switchLabel: switching ? 'Fechar' : 'Trocar contexto',
       toggleSwitch: () => this.setState(s => ({ switching: !s.switching })),
-      ctxOptions: CLINICS.map((x, i) => ({ name: x.name, city: x.city, bg: i === ctx ? 'var(--blue)' : 'var(--ice)', ink: i === ctx ? 'var(--on-accent)' : 'var(--ink)', sub: i === ctx ? 'color-mix(in oklab, var(--on-accent) 78%, transparent)' : 'var(--muted)', hov: i === ctx ? 'var(--blue)' : 'var(--ice-2)', onClick: () => this.setState({ ctx: i, switching: false }) })),
+      ctxOptions: CLINICS.map((x, i) => ({ name: x.name, city: x.city, bg: i === ctx ? 'var(--blue)' : 'var(--ice)', ink: i === ctx ? 'var(--on-accent)' : 'var(--ink)', sub: i === ctx ? 'color-mix(in oklab, var(--on-accent) 78%, transparent)' : 'var(--muted)', hov: i === ctx ? 'var(--blue)' : 'var(--ice-2)', onClick: () => { salvaCtx(x); this.setState({ ctx: i, switching: false }); } })),
       clients: CLINICS.map((x, i) => ({
         name: x.name, city: x.city, plan: x.plan, bg: i === ctx ? 'color-mix(in oklab, var(--on-accent) 20%, transparent)' : PLAN[x.plan][0], fg: i === ctx ? 'var(--on-accent)' : PLAN[x.plan][1],
         revenue: x.rev ? 'R$ ' + x.rev.toLocaleString('pt-BR') : 'R$ 0',
@@ -272,7 +277,7 @@ class Component extends DCLogic {
         actBg: i === ctx ? 'color-mix(in oklab, var(--on-accent) 18%, transparent)' : 'var(--ice)',
         actH: i === ctx ? 'color-mix(in oklab, var(--on-accent) 18%, transparent)' : 'var(--ice-2)', actCur: i === ctx ? 'default' : 'pointer',
         actIcD: i === ctx ? 'block' : 'none',
-        onActivate: () => this.setState({ ctx: i })
+        onActivate: () => { salvaCtx(x); this.setState({ ctx: i }); }
       }))
     };
   }

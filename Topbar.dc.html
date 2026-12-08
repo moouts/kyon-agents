@@ -353,16 +353,20 @@ class Component extends DCLogic {
     const compact = !!this.props.compact;
     const open = !!this.props.menuOpen;
     const roomy = this.state.w >= 1180, cw = this.state.cw || this.state.w;
+    // clínica do seletor: a da tela (prop) ou o contexto ativo (localStorage['kyon-contexto'], gravado pelo Gestor Dashboard e pela Policlínica)
+    let clinica = this.props.clinic;
+    if (clinica == null) { try { const v = JSON.parse(localStorage.getItem('kyon-contexto') || 'null'); if (v && v.nome) clinica = v.nome; } catch (e) {} }
+    if (clinica == null) clinica = 'Clínica Vitta Cardio, Moema';
     return {
       compact, wide: !compact, roomy, tight: !roomy, atalho: MAC ? '⌘K' : 'Ctrl K', atalhoAria: MAC ? 'Meta+K' : 'Control+K',
       // tablet/iPad e apps (topo de 640 a 999px): nome curto da clínica (sem "Clínica" e sem a unidade) e o nome de quem está logado, sem o CRM;
       // a busca fica mais estreita para caber
       clinicMax: cw >= 1000 ? '280px' : '140px',
       clinicLabel: cw >= 640,
-      clinicTxt: cw >= 1000 ? (this.props.clinic ?? 'Clínica Vitta Cardio, Moema') : (this.props.clinic ?? 'Clínica Vitta Cardio, Moema').replace(/^Clínica\s+/, '').replace(/,.*$/, ''),
+      clinicTxt: cw >= 1000 ? clinica : clinica.replace(/^Clínica\s+/, '').replace(/,.*$/, ''),
       nomeConta: roomy || cw >= 640, crmConta: roomy,
       searchPh: this.state.w >= 1080 ? 'Buscar paciente, consulta ou documento' : 'Buscar',
-      clinic: this.props.clinic ?? 'Clínica Vitta Cardio, Moema',
+      clinic: clinica,
       temaX: this.state.tema === 'escuro' ? 'translateX(calc(100% + 2px))' : 'translateX(0)',
       temas: [['claro','Modo claro','sun'],['escuro','Modo escuro','moon']].map(([k, label, ic]) => {
         const on = this.state.tema === k;
