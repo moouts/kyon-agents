@@ -121,7 +121,7 @@ a:hover{color:var(--blue-h)}
                 <button onClick="{{ it.reveal }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ it.revealLabel }}</button>
               </div>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)">
-                <button onClick="{{ it.test }}" style="height:46px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ it.testLabel }}</button>
+                <button onClick="{{ it.test }}" style="height:46px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background-color .16s,box-shadow .16s" style-hover="background:var(--ice);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--line), var(--muted) 16%)">{{ it.testLabel }}</button>
                 <sc-if value="{{ it.hasTest }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:{{ it.testColor }}">{{ it.testResult }}</span></sc-if>
               </div>
             </div>
