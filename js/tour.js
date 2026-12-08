@@ -1,4 +1,4 @@
-// Kyon Med · tour guiado. Um mecanismo, um roteiro por perfil (js/tour-roteiros.js). Mede, posiciona e anima o balão.
+// Kyon Agents · tour guiado. Um mecanismo, um roteiro por perfil (js/tour-roteiros.js). Mede, posiciona e anima o balão.
 // Movimento só com transform e opacity (o vão do véu viaja por clip-path). Sem anel no alvo: véu .62 com vão no alvo + --elev-lg + um pulso único.
 // Um temporizador por passo (st.t); pular ou fechar cancela tudo.
 import { ROTEIROS } from './tour-roteiros.js';
@@ -103,7 +103,7 @@ function primeiroNome() { const n = document.querySelector('[data-tour-nome]'); 
 function saudacao() { const n = document.querySelector('[data-tour-nome]'), t = n ? n.getAttribute('data-tour-nome') : ''; return /^Dra\.\s/.test(t) ? 'Bem-vinda' : /^Dr\.\s/.test(t) ? 'Bem-vindo' : 'Boas-vindas'; }
 function abertura() {
  const a = st.r.abertura || {}, nome = primeiroNome();
- cartao({ tipo: 'abertura', nome: a.ilu || 'boas-vindas', largura: 380, titulo: a.titulo || `${saudacao()} à Kyon Med${nome ? ',\n' + nome : ''}.`, frase: a.frase, primario: 'Começar', onPrimario: () => ir(0, 1), secundario: 'Agora não', onSecundario: () => fechar('pulado') });
+ cartao({ tipo: 'abertura', nome: a.ilu || 'boas-vindas', largura: 380, titulo: a.titulo || `${saudacao()} à Kyon Agents${nome ? ',\n' + nome : ''}.`, frase: a.frase, primario: 'Começar', onPrimario: () => ir(0, 1), secundario: 'Agora não', onSecundario: () => fechar('pulado') });
 }
 function conclusao() {
  const c = st.r.conclusao;

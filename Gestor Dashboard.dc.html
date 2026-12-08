@@ -106,7 +106,7 @@ a:hover{color:var(--blue-h)}
         </div>
       </div>
 
-      <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+      <section data-tour="contexto-ativo" data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--s4)">
           <div style="display:flex;align-items:center;gap:var(--s4);min-width:0">
           <!-- foto de perfil da clínica em bolinha (sem foto no protótipo: iniciais na tinta fixa do nome) -->
@@ -203,6 +203,9 @@ class Component extends DCLogic {
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
     this.onResize();
+    // tour guiado da Kyon Agents: depois que o esqueleto saiu e a entrada assentou; ?tour=gestor refaz mesmo já visto
+    const forcar = new URLSearchParams(location.search).get('tour') === 'gestor';
+    this.tourT = setTimeout(() => import('./js/tour.js').then(t => { if (forcar || !t.pendente()) t.start('gestor', { forcar }); }).catch(() => {}), 1600);
     import('./motion.js?v=20261122b').then(m => {
       this.motion = m.attach(this.rootRef.current, {
         reduced: !!this.props.reduceMotion,
@@ -231,6 +234,7 @@ class Component extends DCLogic {
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
     this.stop && this.stop();
+    clearTimeout(this.tourT);
   }
   renderVals() {
     const { w, menuOpen, kpiT: t, ctx, switching } = this.state;

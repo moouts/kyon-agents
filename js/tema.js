@@ -87,7 +87,7 @@ window.kyonIconeCheio = function (n) {
   var q = null, run = null;
   try { q = new URLSearchParams(location.search).get('tour'); run = sessionStorage.getItem('kyon-tour-andamento'); } catch (e) {}
   if (!q && !run) return;
-  if (/Dashboard Cl[ií]nica/.test(decodeURIComponent(location.pathname).normalize('NFC'))) return;
+  if (/Dashboard Cl[ií]nica|Gestor Dashboard/.test(decodeURIComponent(location.pathname).normalize('NFC'))) return;
   var me = document.currentScript, src = new URL('tour.js', me && me.src ? me.src : location.href.replace(/[^/]*$/, '') + 'js/').href;
   setTimeout(function () { import(src).then(function (t) { if (q && !t.pendente()) t.start(q, { forcar: true }); }).catch(function () {}); }, 1600);
 })();

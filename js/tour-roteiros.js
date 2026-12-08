@@ -1,4 +1,4 @@
-// Kyon Med · roteiros do tour guiado. Dado, não lógica: trocar um passo de lugar é editar esta lista.
+// Kyon Agents · roteiros do tour guiado. Dado, não lógica: trocar um passo de lugar é editar esta lista.
 // Cada passo: alvo (valor de data-tour), titulo, frase (até 25 palavras), lado preferido do balão
 // ('baixo' | 'cima' | 'direita' | 'esquerda'), ilu (arquivo em ilustracoes/, sem extensão) e, quando o passo mora
 // em outra tela, tela. <perfil>Movel, se existir, substitui o roteiro abaixo de 768px. Abertura usa boas-vindas e conclusão usa concluido, salvo se o roteiro disser outra.
@@ -27,16 +27,31 @@ export const ROTEIROS = {
       { alvo: 'menu', ilu: 'busca', titulo: 'Todo o resto, no menu', frase: 'Agenda e Conversas estão na barra; Rede Neural e as demais áreas da clínica ficam no Menu, a um toque.', lado: 'cima' }
     ]
   },
+  // Kyon Agents: o gestor da carteira de policlínicas. Começa sozinho na primeira visita ao Gestor Dashboard (?tour=gestor refaz).
   gestor: {
     inicio: 'Gestor Dashboard.dc.html',
-    abertura: { frase: 'Vou te mostrar cinco lugares em menos\u00a0de\u00a0um\u00a0minuto.' },
-    conclusao: { frase: 'Adicione a primeira clínica da sua carteira. São quatro passos: dados, slot, responsável e revisão.', acao: 'Adicionar clínica', href: 'Policlínicas.dc.html' },
+    abertura: { frase: 'Vou te mostrar como gerir a sua carteira de policlínicas em menos\u00a0de\u00a0um\u00a0minuto.' },
+    conclusao: { frase: 'Adicione a próxima policlínica da sua carteira. São quatro passos: dados, slot, responsável e revisão.', acao: 'Nova policlínica', href: 'Policlínicas.dc.html?nova=1' },
     passos: [
-      { alvo: 'kpi-slots', ilu: 'slots', titulo: 'Cada slot é uma clínica', frase: 'O slot habilita a gestão de uma policlínica da sua carteira.', lado: 'baixo' },
-      { alvo: 'nova-clinica', ilu: 'clinica', titulo: 'Adicione a primeira clínica', frase: 'Em quatro passos: dados, slot, responsável e revisão.', lado: 'baixo' },
-      { alvo: 'carteira', ilu: 'usuarios', titulo: 'Sua carteira', frase: 'Estado, médicos e receita estimada de cada cliente, em um lugar.', lado: 'cima' },
-      { alvo: 'faixa-contexto', ilu: 'conexao', titulo: 'Entrar na clínica do cliente', frase: 'Ao abrir uma clínica, você opera dentro dela. A faixa no topo mostra em qual você está.', lado: 'baixo', tela: 'Policlínica.dc.html' },
-      { alvo: 'nav-slots', ilu: 'pagamentos', titulo: 'Quando precisar de mais slots', frase: 'Compra, troca e estado de pagamento de cada slot.', lado: 'cima', trilho: { lado: 'direita' } }
+      { alvo: 'contexto-ativo', ilu: 'clinica', titulo: 'Uma policlínica por vez', frase: 'O contexto ativo diz em qual clínica cada ação vale. Troque quando precisar, sem sair da tela.', lado: 'baixo' },
+      { alvo: 'kpi-slots', ilu: 'slots', titulo: 'Cada slot habilita uma policlínica', frase: 'Aqui ficam os slots livres da carteira. Cada um já pode receber uma clínica nova.', lado: 'baixo' },
+      { alvo: 'carteira', ilu: 'relatorios', titulo: 'Sua carteira de clientes', frase: 'Estado, médicos, consultas e receita estimada de cada policlínica. Ativar contexto leva você para dentro dela.', lado: 'cima' },
+      { alvo: 'nav-usuarios', ilu: 'usuarios', titulo: 'Quem acessa o quê', frase: 'Por módulo e por policlínica: sem acesso, leitura, operação ou administração.', lado: 'cima', trilho: { lado: 'direita' } },
+      { alvo: 'menu', ilu: 'agentes', titulo: 'O agente de IA e o resto, no menu', frase: 'Integrações de IA, WhatsApp, Chat da Equipe e as demais áreas da carteira ficam no Menu.', lado: 'cima',
+        trilho: { alvo: 'nav-integracoes-ia', titulo: 'O agente de IA de cada clínica', frase: 'Conecte a chave do provedor por policlínica e acompanhe o uso. Os dados do paciente saem anonimizados.', lado: 'direita' } },
+      { alvo: 'ajuda', ilu: 'busca', titulo: 'Qualquer dúvida, aqui', frase: 'Documentação, novidades e suporte. O tour fica aqui também.', lado: 'baixo' }
+    ]
+  },
+  // gestor no telefone (<768): sem topo largo nem barra lateral; Clínicas, Slots e Agenda na barra de abas, o resto no Menu
+  gestorMovel: {
+    inicio: 'Gestor Dashboard.dc.html',
+    abertura: { frase: 'Vou te mostrar quatro lugares em menos\u00a0de\u00a0um\u00a0minuto.' },
+    conclusao: { frase: 'Adicione a próxima policlínica da sua carteira. São quatro passos: dados, slot, responsável e revisão.', acao: 'Nova policlínica', href: 'Policlínicas.dc.html?nova=1' },
+    passos: [
+      { alvo: 'contexto-ativo', ilu: 'clinica', titulo: 'Uma policlínica por vez', frase: 'O contexto ativo diz em qual clínica cada ação vale. Troque quando precisar.', lado: 'baixo' },
+      { alvo: 'kpi-slots', ilu: 'slots', titulo: 'Cada slot habilita uma policlínica', frase: 'Aqui ficam os slots livres da carteira. Cada um já pode receber uma clínica nova.', lado: 'baixo' },
+      { alvo: 'carteira', ilu: 'relatorios', titulo: 'Sua carteira de clientes', frase: 'Estado, médicos e receita de cada policlínica. Ativar contexto leva você para dentro dela.', lado: 'cima' },
+      { alvo: 'menu', ilu: 'agentes', titulo: 'Todo o resto, no menu', frase: 'Clínicas, Slots e Agenda estão na barra; Usuários, Integrações de IA e WhatsApp ficam no Menu, a um toque.', lado: 'cima' }
     ]
   },
   paciente: {
