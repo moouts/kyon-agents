@@ -66,7 +66,7 @@ a:hover{color:var(--blue-h)}
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
       <dc-import name="Molde Conexão" title="Integrações de IA" sub="Chaves de API de cada policlínica, usadas só pelo agente de IA dela.&#10;A policlínica ativa no topo define qual você está configurando." state="{{ estado }}" primary="Conectar provedor" items="{{ items }}" empty="{{ empty }}" error="{{ error }}" hint-size="100%,560px"></dc-import>
       <sc-if value="{{ showNote }}" hint-placeholder-val="{{ true }}">
-        <div style="display:flex;gap:var(--s3);padding:var(--s4) var(--s5);border-radius:var(--r-fr);background:var(--surface);font-size:15px;color:var(--text);line-height:1.45;text-wrap:pretty"><span style="width:18px;height:18px;flex:none;margin-top:2px;background:var(--muted);-webkit-mask:url(icones/shield-check.svg) center/18px 18px no-repeat;mask:url(icones/shield-check.svg) center/18px 18px no-repeat"></span><span>Dados de paciente nunca saem para um provedor externo sem anonimização. Revelar ou trocar uma chave fica registrado na auditoria.</span></div>
+        <div role="note" style="display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s4) var(--s4) var(--s4) var(--s5);border-radius:var(--r-fr);background:var(--new-bg);font-size:15px;font-weight:500;color:var(--blue-h);line-height:1.45;text-wrap:pretty"><span aria-hidden="true" style="width:18px;height:18px;flex:none;margin-top:2px;background:currentColor;-webkit-mask:url(icones/preenchido/shield-check.svg) center/18px 18px no-repeat;mask:url(icones/preenchido/shield-check.svg) center/18px 18px no-repeat"></span><span style="flex:1;min-width:0">Dados de paciente nunca saem para um provedor externo sem anonimização. Revelar ou trocar uma chave fica registrado na auditoria.</span><button onClick="{{ fecharNota }}" aria-label="Fechar aviso" style="width:32px;height:32px;flex:none;margin:-5px -8px -6px 0;border:0;border-radius:var(--r-pill);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .16s" style-hover="background:color-mix(in oklab, var(--new-bg), var(--blue) 12%)"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button></div>
       </sc-if>
     </main>
   </div>
@@ -103,7 +103,7 @@ class Component extends DCLogic {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
-      estado, showNote: estado !== 'desconectado',
+      estado, showNote: estado !== 'desconectado' && !this.state.notaOff, fecharNota: () => this.setState({ notaOff: true }),
       items: [
         { title: 'OpenAI', meta: 'Agente do WhatsApp desta policlínica', badge: 'Conectado', tone: 'ok', errorBadge: 'Chave recusada', errorTone: 'danger',
           facts: [{ k: 'Modelo em uso', v: 'GPT-4.1' }, { k: 'Consumo em novembro', v: 'R$ 412,80' }, { k: 'Mensagens no mês', v: '6.318' }, { k: 'Limite mensal', v: 'R$ 800,00' }],
